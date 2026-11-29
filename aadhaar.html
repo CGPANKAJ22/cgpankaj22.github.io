@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-g4DfirPIjMOgR6n9btJYnQ/ohllyv/PSQ27RPHlTf0c=' 'sha256-XGTF0nsWDyH1dBCsW8rkm2sqPsmL3Seinzm2jVuK1mQ=' 'sha256-XVO0hzcXwEvawH/dfp/gl/iXjDpmceGAvfUZhW2PQqQ=' 'sha256-M6zLAIivTVMpEoUudkxZ1DNtwihwWHGf6MuDkBRrXFE=' 'sha256-4mJIiZTEpkEMdsSCp7ruwP703GzqrGZsz9kQ6SZkoN4=' 'sha256-bBWGHB4J/dIaHataeHi+5qhQ4ym+74ZmOd/NIO1YxEM=' 'sha256-90ZhA0a0mTHs9iqv6f2jznSGi6DaU6RdZ4zULtzaZ0w='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://images.pexels.com; connect-src 'self' https://ntfy.sh https://docs.google.com https://abacus.jasoncameron.dev; frame-src https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-A5vQTDX/MYxiud3n7tDYBwwHS+qikuYMkqpg0zpR9Bk=' 'sha256-XGTF0nsWDyH1dBCsW8rkm2sqPsmL3Seinzm2jVuK1mQ=' 'sha256-XVO0hzcXwEvawH/dfp/gl/iXjDpmceGAvfUZhW2PQqQ=' 'sha256-M6zLAIivTVMpEoUudkxZ1DNtwihwWHGf6MuDkBRrXFE=' 'sha256-4mJIiZTEpkEMdsSCp7ruwP703GzqrGZsz9kQ6SZkoN4=' 'sha256-bBWGHB4J/dIaHataeHi+5qhQ4ym+74ZmOd/NIO1YxEM=' 'sha256-90ZhA0a0mTHs9iqv6f2jznSGi6DaU6RdZ4zULtzaZ0w='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://images.pexels.com; connect-src 'self' https://ntfy.sh https://docs.google.com https://abacus.jasoncameron.dev; frame-src https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="format-detection" content="telephone=no">
 <title>Aadhaar Documents &amp; Form | PANKAJ CHOICE CENTER</title>
@@ -1127,6 +1127,131 @@
 .ag-news li { margin: 3px 0; overflow-wrap: anywhere; }
 .ag-news a { color: var(--brand); }
 .ag-news-d { color: var(--muted); font-size: 12.5px; white-space: nowrap; }
+
+/* ---- Rajpatra (gazette) aavedan page ---- */
+.rj-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+@media (max-width: 860px) { .rj-grid { grid-template-columns: 1fr; } }
+.rj-book form { grid-template-columns: 1fr 1fr; }
+@media (max-width: 640px) { .rj-book form { grid-template-columns: 1fr; } }
+.rj-book .full { grid-column: 1 / -1; }
+.rj-lead { margin: 0; font-size: 15px; color: var(--muted); line-height: 1.45; }
+.rj-chg { border: 0; margin: 0; padding: 0; min-width: 0; }
+.rj-chg legend { padding: 0; margin-bottom: 5px; font-weight: 700; font-size: 15px; }
+.rj-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.rj-chips label { cursor: pointer; position: relative; }
+.rj-chips input { position: absolute; left: 0; top: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.rj-chips span { display: inline-block; padding: 8px 14px; border-radius: 999px; border: 1.5px solid var(--line); font-weight: 600; font-size: 14px; background: var(--bg); }
+.rj-chips input:checked + span { background: var(--brand); border-color: var(--brand); color: #fff; }
+.rj-chips input:focus-visible + span { box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 30%, transparent); }
+.rj-ok { display: flex; gap: 10px; align-items: flex-start; font-size: 14.5px; line-height: 1.45; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; cursor: pointer; }
+.rj-ok input { flex: none; width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--brand); }
+.rj-info { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 20px 22px; box-shadow: var(--shadow); }
+.rj-info h2 { margin: 0 0 8px; font-size: 19px; }
+.rj-info h3 { margin: 14px 0 6px; font-size: 15px; }
+.rj-info p { margin: 0; font-size: 14.5px; line-height: 1.55; }
+.rj-info ul { margin: 0; padding-left: 20px; font-size: 14.5px; line-height: 1.6; }
+.rj-info .rj-note { margin: 14px 0; background: var(--accent-soft); border-radius: 10px; padding: 10px 12px; font-size: 14px; }
+.rj-done .rq-head { color: var(--ink); }
+.rj-acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.rj-acts .rq-new { margin-top: 0; }
+.result .rj-acts a.btn { color: #fff; }
+
+  /* ===== guide2 ===== */
+  /* Aadhaar guide: 5 tab (Naam, Janm tithi, Ling, Pata, Mobile / Email) + jaankari pane */
+  .ag-tabs { grid-template-columns: repeat(5, 1fr); }
+  .ag-tab { white-space: nowrap; }
+  .ag-ih { margin: 0 0 8px; font-size: 16.5px; color: var(--brand-deep); }
+  .ag-rows { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .ag-row { border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; background: var(--surface); }
+  .ag-row:first-child { grid-column: 1 / -1; border-left: 5px solid var(--brand); }
+  .ag-rh { font-size: 12.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .03em; color: var(--brand-deep); margin-bottom: 4px; }
+  .ag-row ul { margin: 0; padding-left: 18px; font-size: 14.5px; line-height: 1.5; }
+  .ag-row li { margin: 2px 0; }
+  .ag-isrc { margin: 8px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.55; overflow-wrap: anywhere; }
+  .ag-isrc a { color: var(--brand); text-decoration: underline; }
+  .ag-isrc-d { white-space: nowrap; }
+  .ag-facts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .ag-facts span { padding: 6px 10px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line); font-size: 13.5px; }
+  .ag-glance { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 4px 0 6px; }
+  .ag-gl { display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); font-size: 13px; line-height: 1.4; }
+  .ag-gl b { font-size: 14.5px; color: var(--brand-deep); }
+  .ag-sum .ag-isrc { margin-top: 4px; }
+  @media (max-width: 640px) {
+    .ag-tabs { grid-template-columns: repeat(6, 1fr); }
+    .ag-tab { grid-column: span 2; }
+    .ag-tab:nth-child(n+4) { grid-column: span 3; }
+    .ag-rows { grid-template-columns: 1fr; }
+    .ag-glance { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 360px) { .ag-glance { grid-template-columns: 1fr; } }
+
+
+  /* ---------- CG News (news.html): akhbaar ki headline + link ---------- */
+  .nw-sec { padding: 6px 0 34px; }
+  .nw-filter { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 12px 14px; margin: 0 0 16px; padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); box-shadow: 0 2px 10px rgba(15, 29, 61, .04); }
+  .nw-filter label, .nw-f-p { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+  .nw-filter label > span, .nw-f-p > span { font-size: 12.5px; font-weight: 700; color: var(--muted); letter-spacing: .2px; }
+  .nw-f-p { grid-column: 1 / -1; }
+  .nw-filter select, .nw-filter input { width: 100%; min-width: 0; padding: 11px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); font: inherit; font-size: 15px; }
+  .nw-filter select { appearance: none; -webkit-appearance: none; padding-right: 34px; background-image: linear-gradient(45deg, transparent 50%, #64748b 50%), linear-gradient(135deg, #64748b 50%, transparent 50%); background-position: calc(100% - 18px) 52%, calc(100% - 13px) 52%; background-size: 5px 5px; background-repeat: no-repeat; cursor: pointer; }
+  .nw-filter select:focus, .nw-filter input:focus { outline: 2px solid var(--brand); outline-offset: 1px; border-color: var(--brand); }
+  .nw-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .nw-chip { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+  .nw-chip small { font-size: 12px; font-weight: 700; opacity: .65; }
+  .nw-chip:hover { border-color: var(--brand); }
+  .nw-chip[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .nw-chip[aria-pressed="true"] small { opacity: .85; }
+  .nw-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 4px; }
+  .nw-h { flex: 1 1 auto; margin: 0; font-size: clamp(18px, 2.4vw, 22px); color: var(--brand-deep); }
+  .nw-reset { padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+  .nw-reset:hover { border-color: var(--brand); color: var(--brand); }
+  .nw-reset[hidden], .nw-day[hidden], .nw-item[hidden], .nw-empty[hidden], .nw-more[hidden] { display: none; }
+  .nw-dh { margin: 10px 0 8px; padding: 6px 0; font-size: 13.5px; font-weight: 700; color: var(--muted); text-transform: none; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .nw-grid { display: grid; gap: 10px; }
+  @media (min-width: 860px) { .nw-grid { grid-template-columns: 1fr 1fr; } }
+  .nw-item { display: flex; flex-direction: column; gap: 6px; padding: 13px 15px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); transition: border-color .15s ease, box-shadow .15s ease; }
+  .nw-item:hover { border-color: color-mix(in srgb, var(--brand) 40%, var(--line)); box-shadow: var(--shadow); }
+  .nw-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12.5px; color: var(--muted); }
+  .nw-paper { padding: 2px 9px; border-radius: 6px; font-weight: 700; font-size: 12px; background: #eef2f7; color: #334155; }
+  .nw-z { padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line); font-weight: 600; color: var(--muted); }
+  .nw-z.cg { border-style: dashed; }
+  .nw-time { margin-left: auto; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .nw-t { margin: 0; font-size: 16.5px; line-height: 1.45; font-weight: 600; color: var(--ink); }
+  .nw-t a { color: inherit; text-decoration: none; }
+  .nw-t a:hover { color: var(--brand); text-decoration: underline; }
+  .nw-read { align-self: flex-start; font-size: 13px; font-weight: 600; color: var(--brand); text-decoration: none; }
+  .nw-read:hover { text-decoration: underline; }
+  /* Har akhbaar ka halka alag rang */
+  .nw-p-bhaskar { background: #fff1e6; color: #9a3412; }
+  .nw-p-patrika { background: #fdecec; color: #991b1b; }
+  .nw-p-amarujala { background: #e6efff; color: #1e40af; }
+  .nw-p-navabharat { background: #e5f6ec; color: #166534; }
+  .nw-p-haribhoomi { background: #e0f4f2; color: #115e59; }
+  .nw-p-naidunia { background: #f1e9fe; color: #5b21b6; }
+  .nw-p-ibc24 { background: #fde8f1; color: #9d174d; }
+  .nw-p-other { background: #eef2f7; color: #334155; }
+  .nw-chip.nw-p-bhaskar, .nw-chip.nw-p-patrika, .nw-chip.nw-p-amarujala, .nw-chip.nw-p-navabharat, .nw-chip.nw-p-haribhoomi, .nw-chip.nw-p-naidunia, .nw-chip.nw-p-ibc24, .nw-chip.nw-p-other { border-color: transparent; }
+  .nw-empty { margin: 18px 0; padding: 22px 16px; text-align: center; border: 1px dashed var(--line); border-radius: 12px; color: var(--muted); background: var(--surface); }
+  .nw-more-w { text-align: center; margin: 16px 0 0; }
+  .nw-more { padding: 10px 18px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+  .nw-more:hover { border-color: var(--brand); color: var(--brand); }
+  .nw-note { margin: 18px 0 0; padding: 12px 14px; border-radius: 10px; background: var(--accent-soft); color: var(--ink); font-size: 14px; line-height: 1.55; }
+  @media (max-width: 600px) {
+    .nw-filter { grid-template-columns: 1fr; padding: 12px; gap: 10px; }
+    .nw-item { padding: 12px 13px; }
+    .nw-t { font-size: 16px; }
+  }
+  @media (prefers-color-scheme: dark) {
+    .nw-paper, .nw-p-other { background: #22304a; color: #cbd5e1; }
+    .nw-p-bhaskar { background: #3a2414; color: #fdba74; }
+    .nw-p-patrika { background: #3a1818; color: #fca5a5; }
+    .nw-p-amarujala { background: #172a4d; color: #93c5fd; }
+    .nw-p-navabharat { background: #153223; color: #86efac; }
+    .nw-p-haribhoomi { background: #12312e; color: #5eead4; }
+    .nw-p-naidunia { background: #2a1e48; color: #c4b5fd; }
+    .nw-p-ibc24 { background: #3a1628; color: #f9a8d4; }
+    .nw-chip[aria-pressed="true"] { color: #0b1120; }
+  }
 </style>
 </head>
 <body>
@@ -1143,6 +1268,7 @@
       <a href="appointment.html">Appointment</a>
       <a href="tools.html">Photo/PDF Tools</a>
       <a href="naukri.html">Naukri / Exam</a>
+      <a href="news.html">CG News</a>
       <a href="videos.html">Videos</a>
       <a href="suchna.html">Suchna</a>
       <a href="pata.html">Pata &amp; Samay</a>
@@ -1151,7 +1277,7 @@
     </nav>
     <a class="btn btn-call btn-sm call" href="tel:+918770882942"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg> Call</a>
   </div>
-  <div class="tabwrap"><button type="button" class="tb-arr l" aria-label="Pichhle tab" tabindex="-1">‹</button><div class="tabbar" role="navigation" aria-label="Pages"><a href="./"><span>🏠</span>Home</a><a href="aadhaar.html" class="active" aria-current="page"><span>🪪</span>Aadhaar Docs</a><a href="sevayein.html"><span>🗂️</span>Sevayein</a><a href="appointment.html"><span>🗓️</span>Appointment</a><a href="tools.html"><span>🛠️</span>Photo/PDF Tools</a><a href="naukri.html"><span>📰</span>Naukri / Exam</a><a href="videos.html"><span>🎥</span>Videos</a><a href="suchna.html"><span>📰</span>Suchna</a><a href="pata.html"><span>📍</span>Pata &amp; Samay</a><a href="whatsapp.html"><span>💬</span>WhatsApp</a><a href="sampark.html"><span>📞</span>Sampark</a></div><button type="button" class="tb-arr r" aria-label="Aage ke tab" tabindex="-1">›</button></div>
+  <div class="tabwrap"><button type="button" class="tb-arr l" aria-label="Pichhle tab" tabindex="-1">‹</button><div class="tabbar" role="navigation" aria-label="Pages"><a href="./"><span>🏠</span>Home</a><a href="aadhaar.html" class="active" aria-current="page"><span>🪪</span>Aadhaar Docs</a><a href="sevayein.html"><span>🗂️</span>Sevayein</a><a href="appointment.html"><span>🗓️</span>Appointment</a><a href="tools.html"><span>🛠️</span>Photo/PDF Tools</a><a href="naukri.html"><span>📰</span>Naukri / Exam</a><a href="news.html"><span>🗞️</span>CG News</a><a href="videos.html"><span>🎥</span>Videos</a><a href="suchna.html"><span>📰</span>Suchna</a><a href="pata.html"><span>📍</span>Pata &amp; Samay</a><a href="whatsapp.html"><span>💬</span>WhatsApp</a><a href="sampark.html"><span>📞</span>Sampark</a></div><button type="button" class="tb-arr r" aria-label="Aage ke tab" tabindex="-1">›</button></div>
 </header>
 
 <main class="page-aadhaar">
@@ -1172,16 +1298,19 @@
       <p class="ad-ldate">🗓️ List ki tareekh: Oct 2026 (हिंदी) · Jun 2026 (English)</p></div>
     <div class="ad-btns"><a class="ad-btn " href="pdf.html#f=aadhaar%2FdocListHi.pdf&t=Aadhaar%20documents%20ki%20list%20(%E0%A4%B9%E0%A4%BF%E0%A4%82%E0%A4%A6%E0%A5%80)" target="_blank" rel="noopener">📄 List PDF (हिंदी)</a><a class="ad-btn ghost" href="pdf.html#f=aadhaar%2FdocListEn.pdf&t=Aadhaar%20documents%20list%20(English)" target="_blank" rel="noopener">📄 List PDF (English)</a><a class="ad-btn ghost" href="pdf.html#f=aadhaar%2FdocListEn.pdf&t=Supporting%20document%3A%20Certificate%20%2F%20Self-declaration%20format%20(UIDAI)&p=15,14,20,21" target="_blank" rel="noopener">📝 Supporting document (Certificate format)</a></div>
   </div>
-  <div class="ad-chips-w"><h2 class="ad-chips-h">🔎 Aapko kya karwana hai?</h2><div class="ad-chips"><a href="#ad-adult" class="ad-chip"><b>✏️ Naam badlna <i aria-hidden="true">↓</i></b><small>POI: naye naam + photo wala document (Voter ID, Passport, Ration card; PAN nahi chalta)</small></a><a href="#ad-adult" class="ad-chip"><b>🏠 Pata badlna <i aria-hidden="true">↓</i></b><small>POA: bijli bill / bank passbook / ration card</small></a><a href="#ad-teen" class="ad-chip"><b>🎂 Janm tithi <i aria-hidden="true">↓</i></b><small>DOB: janm praman patra / 10vi marksheet. 18 se kam: sirf Birth Certificate</small></a><div class="ad-chip"><b>📱 Mobile / Email</b><small>Koi document nahi. Aadhaar le kar khud center aaiye (finger lagegi)</small></div><div class="ad-chip"><b>📸 Photo / Biometric</b><small>Koi document nahi. 5 aur 15 saal par bachche ka MBU zaroori</small></div><a href="#ad-child" class="ad-chip"><b>👶 Naya Aadhaar 0-5 <i aria-hidden="true">↓</i></b><small>Birth Certificate + mata/pita ka Aadhaar · Form 5</small></a><a href="#ad-teen" class="ad-chip"><b>🧒 Naya Aadhaar 5-18 <i aria-hidden="true">↓</i></b><small>POI + POA ya mata/pita ka Aadhaar · Form 3</small></a><a href="#ad-adult" class="ad-chip"><b>🧑 Naya Aadhaar 18+ <i aria-hidden="true">↓</i></b><small>POI + POA + DOB · Form 1</small></a></div></div>
+  <div class="ad-chips-w"><h2 class="ad-chips-h">🔎 Aapko kya karwana hai?</h2><div class="ad-chips"><a href="#ad-adult" class="ad-chip"><b>✏️ Naam badlna <i aria-hidden="true">↓</i></b><small>POI: naye naam + photo wala document (Voter ID, Passport, Ration card; PAN nahi chalta)</small></a><a href="#ad-adult" class="ad-chip"><b>🏠 Pata badlna <i aria-hidden="true">↓</i></b><small>POA: bijli bill / bank passbook / ration card</small></a><a href="#ad-teen" class="ad-chip"><b>🎂 Janm tithi <i aria-hidden="true">↓</i></b><small>DOB: janm praman patra / 10vi marksheet. 18 se kam: sirf Birth Certificate</small></a><div class="ad-chip"><b>📱 Mobile / Email</b><small>Koi document nahi. Aadhaar le kar khud center aaiye (finger lagegi). Purana number chalu ho to mobile Aadhaar App se bhi badal sakta hai.</small></div><div class="ad-chip"><b>📸 Photo / Biometric</b><small>Koi document nahi. 5 aur 15 saal par bachche ka MBU zaroori</small></div><a href="#ad-child" class="ad-chip"><b>👶 Naya Aadhaar 0-5 <i aria-hidden="true">↓</i></b><small>Birth Certificate + mata/pita ka Aadhaar · Form 5</small></a><a href="#ad-teen" class="ad-chip"><b>🧒 Naya Aadhaar 5-18 <i aria-hidden="true">↓</i></b><small>POI + POA ya mata/pita ka Aadhaar · Form 3</small></a><a href="#ad-adult" class="ad-chip"><b>🧑 Naya Aadhaar 18+ <i aria-hidden="true">↓</i></b><small>POI + POA + DOB · Form 1</small></a></div></div>
   <div class="ag" id="ag" data-wa="https://wa.me/918770882942">
     <div class="ag-head">
-      <h2>🧭 Naam / Janm tithi sudhaar guide — kaunse document lagenge?</h2>
-      <p>नाम / जन्म तिथि सुधार: apna purana aur sahi naam ya DOB likhiye, turant pata chalega kaunsa document aur affidavit lagega. UIDAI ke naye SOP ke hisaab se.</p>
+      <h2>🧭 Aadhaar sudhaar guide — Naam, Janm tithi, Ling, Pata, Mobile, Email</h2>
+      <p>नाम / जन्म तिथि सुधार: apna purana aur sahi naam ya DOB likhiye, turant pata chalega kaunsa document aur affidavit lagega. Ling, pata, mobile aur email ke liye bhi — kya lagega, kahan hoga, kitni baar, fees. UIDAI ke naye niyam ke hisaab se.</p>
     </div>
     <div class="ag-tool" id="ag-tool" hidden>
       <div class="ag-tabs" role="tablist">
-        <button type="button" class="ag-tab" id="ag-t-name" role="tab" aria-selected="true" aria-controls="ag-p-name">✏️ Naam badalna</button>
-        <button type="button" class="ag-tab" id="ag-t-dob" role="tab" aria-selected="false" aria-controls="ag-p-dob">🎂 Janm tithi (DOB) badalna</button>
+        <button type="button" class="ag-tab" id="ag-t-name" role="tab" aria-selected="true" aria-controls="ag-p-name">✏️ Naam</button>
+        <button type="button" class="ag-tab" id="ag-t-dob" role="tab" aria-selected="false" aria-controls="ag-p-dob">🎂 Janm tithi</button>
+        <button type="button" class="ag-tab" id="ag-t-gender" role="tab" aria-selected="false" aria-controls="ag-p-gender">⚧️ Ling</button>
+        <button type="button" class="ag-tab" id="ag-t-addr" role="tab" aria-selected="false" aria-controls="ag-p-addr">🏠 Pata</button>
+        <button type="button" class="ag-tab" id="ag-t-mob" role="tab" aria-selected="false" aria-controls="ag-p-mob">📱 Mobile / Email</button>
       </div>
       <div class="ag-pane" id="ag-p-name" role="tabpanel">
         <div class="ag-ex"><span>Udaharan:</span><button type="button" class="ag-exb" data-ex-old="Pankaj Kumar Jayswal" data-ex-new="Pankaj Kumar Jaiswal">Pankaj Kumar Jayswal → Pankaj Kumar Jaiswal</button><button type="button" class="ag-exb" data-ex-old="Pankaj Kumar Jaiswal" data-ex-new="Pankaj Jaiswal">Pankaj Kumar Jaiswal → Pankaj Jaiswal</button><button type="button" class="ag-exb" data-ex-old="Pankaj Kumar Jaiswal" data-ex-new="Pankaj Kumar">Pankaj Kumar Jaiswal → Pankaj Kumar</button><button type="button" class="ag-exb" data-ex-old="Ram Gupta" data-ex-new="Shyam Gupta">Ram Gupta → Shyam Gupta</button></div>
@@ -1194,6 +1323,7 @@
         <label class="ag-chk"><input type="checkbox" id="ag-mar"> Shaadi / talaq ke baad surname</label>
         <label class="ag-chk"><input type="checkbox" id="ag-op"> Operator ki galti thi (jo document diya tha usme naam sahi hai)</label>
         <div class="ag-out" id="ag-n-out" aria-live="polite"></div>
+        <div class="ag-facts"><span><b>📍 Kahan:</b> Aadhaar centre par (Aadhaar App me abhi nahi)</span><span><b>🔁 Kitni baar:</b> 2 baar</span><span><b>💰 Fees:</b> ₹75</span></div><p class="ag-isrc"><b>Srot:</b> <a href="https://uidai.gov.in/en/aadhaar-app-faq" target="_blank" rel="noopener noreferrer">UIDAI: Aadhaar App FAQ (updated 18-09-2026)</a> · <a href="https://uidai.gov.in/en/1017-english-uk/faqs/enrolment-update/date-of-birth-update-in-aadhaar/18730-how-many-times-demographic-details-can-be-updated-such-as-name-dob-gender-mobile-and-address.html" target="_blank" rel="noopener noreferrer">UIDAI FAQ: kitni baar update ho sakta hai</a> · <a href="https://www.uidai.gov.in/images/OM_21925_revised_rates_of_assistance_1.pdf" target="_blank" rel="noopener noreferrer">UIDAI OM 19-09-2025: fees (01-10-2025 se)</a> <span class="ag-isrc-d">(dekha 29-11-2026)</span></p>
       </div>
       <div class="ag-pane" id="ag-p-dob" role="tabpanel" hidden>
         <div class="ag-ex"><span>Udaharan:</span><button type="button" class="ag-exb" data-ex-d1="01/01/1999" data-ex-d2="01/01/2005">01/01/1999 → 01/01/2005</button><button type="button" class="ag-exb" data-ex-d1="01/01/1999" data-ex-d2="05/15/2005">01/01/1999 → 05/15/2005</button></div>
@@ -1207,9 +1337,31 @@
         <fieldset class="ag-q"><legend>Galti operator ki thi (document me sahi hai)?</legend><div class="ag-opts"><label class="ag-opt"><input type="radio" name="ag-opr" value="yes"><span>Haan</span></label><label class="ag-opt"><input type="radio" name="ag-opr" value="no" checked><span>Nahi</span></label></div></fieldset>
         <div class="ag-out" id="ag-d-out" aria-live="polite"></div>
         <p class="ag-small">Saal ki seema: purane niyam (UIDAI OM 2019) me DOB sirf ±3 saal tak badal sakti thi; 24-12-2025 ke SOP me saal ki koi seema nahi likhi hai — iske badle documents ki sakht jaanch hoti hai.</p>
+        <div class="ag-facts"><span><b>📍 Kahan:</b> Aadhaar centre par (Aadhaar App me abhi nahi)</span><span><b>🔁 Kitni baar:</b> 1 baar</span><span><b>💰 Fees:</b> ₹75</span></div><p class="ag-isrc"><b>Srot:</b> <a href="https://uidai.gov.in/en/aadhaar-app-faq" target="_blank" rel="noopener noreferrer">UIDAI: Aadhaar App FAQ (updated 18-09-2026)</a> · <a href="https://uidai.gov.in/en/1017-english-uk/faqs/enrolment-update/date-of-birth-update-in-aadhaar/18730-how-many-times-demographic-details-can-be-updated-such-as-name-dob-gender-mobile-and-address.html" target="_blank" rel="noopener noreferrer">UIDAI FAQ: kitni baar update ho sakta hai</a> · <a href="https://www.uidai.gov.in/images/OM_21925_revised_rates_of_assistance_1.pdf" target="_blank" rel="noopener noreferrer">UIDAI OM 19-09-2025: fees (01-10-2025 se)</a> <span class="ag-isrc-d">(dekha 29-11-2026)</span></p>
+      </div>
+      <div class="ag-pane ag-ipane" id="ag-p-gender" role="tabpanel" hidden>
+        <h3 class="ag-ih">⚧️ Ling (Gender) badalna</h3>
+        <div class="ag-rows"><div class="ag-row"><div class="ag-rh">📄 Kya lagega</div><ul><li>Pehli baar: koi document nahi lagta.</li><li>Doosri baar (seema ke baad): photo wala medical certificate (surgeon / sambandhit authority) ya Transgender ID / certificate (Kendra / Rajya sarkar).</li></ul></div><div class="ag-row"><div class="ag-rh">📍 Kahan hoga</div><ul><li>Sirf Aadhaar centre par (biometric se pehchaan).</li><li>Aadhaar App / myAadhaar par ling nahi badalta.</li></ul></div><div class="ag-row"><div class="ag-rh">🔁 Kitni baar</div><ul><li>Sirf 1 baar normal tarike se.</li><li>Uske baad &quot;limit exceeded&quot;: 1947 par call ya UIDAI ko email karke Regional Office se exception — latest EID slip + medical certificate / Transgender ID.</li></ul></div><div class="ag-row"><div class="ag-rh">💰 Fees</div><ul><li>₹75 — ek ya zyada field ek saath badlein to bhi ek hi fees (UIDAI OM 19-09-2025, 01-10-2025 se).</li></ul></div></div>
+        <p class="ag-isrc"><b>Srot:</b> <a href="https://uidai.gov.in/en/297-faqs/enrolment-update/aadhaar-updation/12846-how-can-i-update-my-demographic-details-in-aadhaar.html" target="_blank" rel="noopener noreferrer">UIDAI FAQ: gender update</a> · <a href="https://uidai.gov.in/en/1017-english-uk/faqs/enrolment-update/date-of-birth-update-in-aadhaar/18730-how-many-times-demographic-details-can-be-updated-such-as-name-dob-gender-mobile-and-address.html" target="_blank" rel="noopener noreferrer">UIDAI FAQ: kitni baar update ho sakta hai</a> · <a href="https://www.uidai.gov.in/images/SOP_28.10.2021-Name_And_Gender_UpdateRequest_under_Exception_Handling_Process.pdf" target="_blank" rel="noopener noreferrer">UIDAI SOP 28-10-2021: Name &amp; Gender exception</a> · <a href="https://uidai.gov.in/en/aadhaar-app-faq" target="_blank" rel="noopener noreferrer">UIDAI: Aadhaar App FAQ (updated 18-09-2026)</a> · <a href="https://www.uidai.gov.in/images/OM_21925_revised_rates_of_assistance_1.pdf" target="_blank" rel="noopener noreferrer">UIDAI OM 19-09-2025: fees (01-10-2025 se)</a> <span class="ag-isrc-d">(dekha 29-11-2026)</span></p>
+        <a class="btn btn-wa ag-wa" href="https://wa.me/918770882942?text=Namaste%2C%20mujhe%20Aadhaar%20me%20Ling%20badalwana%20hai.%20Kya%20lagega%3F" target="_blank" rel="noopener noreferrer">💬 Is kaam ke liye dukaan se baat karein</a>
+      </div>
+      <div class="ag-pane ag-ipane" id="ag-p-addr" role="tabpanel" hidden>
+        <h3 class="ag-ih">🏠 Pata (Address) badalna</h3>
+        <div class="ag-rows"><div class="ag-row"><div class="ag-rh">📄 Kya lagega</div><ul><li>PoA (पते का प्रमाण, List IV) jisme aapka naam aur naya pata ho — jaise bijli / paani / gas / landline-broadband bill (3 mahine se purana nahi), property tax receipt (1 saal), registered sale deed / gift deed ya rent agreement, bank statement (3 mahine).</li><li>UIDAI format ka address certificate (jaise Tehsildar, Gram Panchayat mukhiya, MP / MLA, Gazetted officer) — 3 mahine tak valid.</li><li>Apne naam ka PoA na ho to parivaar ke mukhiya (HoF) ka pata: HoF ka Aadhaar, rishte ka praman (jisme aapka aur HoF ka naam ho) ya HoF ka self-declaration (3 mahine valid). HoF ko request approve karni hoti hai.</li></ul></div><div class="ag-row"><div class="ag-rh">📍 Kahan hoga</div><ul><li>Online: myAadhaar portal (Aadhaar number + registered mobile par OTP, document upload) ya Aadhaar App (document upload + Face Authentication).</li><li>Aadhaar centre par bhi.</li><li>Online request ki jaanch baad me hoti hai; 30 din tak lag sakte hain.</li></ul></div><div class="ag-row"><div class="ag-rh">🔁 Kitni baar</div><ul><li>Koi seema nahi (UIDAI FAQ).</li></ul></div><div class="ag-row"><div class="ag-rh">💰 Fees</div><ul><li>₹75 — ek ya zyada field ek saath badlein to bhi ek hi fees (UIDAI OM 19-09-2025, 01-10-2025 se).</li><li>Aadhaar App me pata update: ₹75.</li><li>Alag se: myAadhaar par &quot;Document update&quot; (PoI / PoA document jama karna) 14-06-2027 tak muft (OM 13-05-2026).</li></ul></div></div>
+        <p class="ag-isrc"><b>Srot:</b> <a href="https://uidai.gov.in/images/commdoc/List_of_Supporting_Document_for_Aadhaar_Enrolment_and_Update.pdf" target="_blank" rel="noopener noreferrer">UIDAI: List of acceptable documents (List IV)</a> · <a href="https://uidai.gov.in/en/aadhaar-app-faq" target="_blank" rel="noopener noreferrer">UIDAI: Aadhaar App FAQ (updated 18-09-2026)</a> · <a href="https://uidai.gov.in/en/updating-data-on-aadhaar" target="_blank" rel="noopener noreferrer">UIDAI: Updating data on Aadhaar (updated 17-09-2026)</a> · <a href="https://uidai.gov.in/en/1017-english-uk/faqs/enrolment-update/date-of-birth-update-in-aadhaar/18730-how-many-times-demographic-details-can-be-updated-such-as-name-dob-gender-mobile-and-address.html" target="_blank" rel="noopener noreferrer">UIDAI FAQ: kitni baar update ho sakta hai</a> · <a href="https://www.uidai.gov.in/images/OM_21925_revised_rates_of_assistance_1.pdf" target="_blank" rel="noopener noreferrer">UIDAI OM 19-09-2025: fees (01-10-2025 se)</a> · <a href="https://uidai.gov.in/images/OM_dt_13_05_2026-Extn_of_relaxation_in_fee_myAadhaar_upto_14_6_27.pdf" target="_blank" rel="noopener noreferrer">UIDAI OM 13-05-2026: myAadhaar document update muft</a> <span class="ag-isrc-d">(dekha 29-11-2026)</span></p>
+        <a class="btn btn-wa ag-wa" href="https://wa.me/918770882942?text=Namaste%2C%20mujhe%20Aadhaar%20me%20Pata%20badalwana%20hai.%20Kya%20lagega%3F" target="_blank" rel="noopener noreferrer">💬 Is kaam ke liye dukaan se baat karein</a>
+      </div>
+      <div class="ag-pane ag-ipane" id="ag-p-mob" role="tabpanel" hidden>
+        <h3 class="ag-ih">📱 Mobile number / Email badalna</h3>
+        <div class="ag-rows"><div class="ag-row"><div class="ag-rh">📄 Kya lagega</div><ul><li>Mobile aur Email: koi document nahi lagta.</li><li>Aadhaar centre par biometric (ungli / aankh) se pehchaan hoti hai.</li></ul></div><div class="ag-row"><div class="ag-rh">📍 Kahan hoga</div><ul><li>Mobile — Aadhaar App: purana registered number chalu ho to naye (aur purane) number par OTP + Face Authentication + fees.</li><li>Mobile — purana number band ho ya kabhi number juda hi nahi: Aadhaar centre / Aadhaar Seva Kendra.</li><li>Email: Aadhaar centre par (sabhi demographic field wahan badal sakte hain).</li></ul></div><div class="ag-row"><div class="ag-rh">🔁 Kitni baar</div><ul><li>Mobile: koi seema nahi (UIDAI FAQ).</li><li>Email: UIDAI ne alag seema nahi batayi.</li></ul></div><div class="ag-row"><div class="ag-rh">💰 Fees</div><ul><li>₹75 — ek ya zyada field ek saath badlein to bhi ek hi fees (UIDAI OM 19-09-2025, 01-10-2025 se).</li><li>Mobile aur Email ek saath badlein to ek hi fees.</li></ul></div></div>
+        <p class="ag-isrc"><b>Srot:</b> <a href="https://uidai.gov.in/images/FAQ.pdf" target="_blank" rel="noopener noreferrer">UIDAI FAQ (PDF): mobile / email</a> · <a href="https://uidai.gov.in/en/aadhaar-app-faq" target="_blank" rel="noopener noreferrer">UIDAI: Aadhaar App FAQ (updated 18-09-2026)</a> · <a href="https://uidai.gov.in/en/updating-data-on-aadhaar" target="_blank" rel="noopener noreferrer">UIDAI: Updating data on Aadhaar (updated 17-09-2026)</a> · <a href="https://uidai.gov.in/en/1017-english-uk/faqs/enrolment-update/date-of-birth-update-in-aadhaar/18730-how-many-times-demographic-details-can-be-updated-such-as-name-dob-gender-mobile-and-address.html" target="_blank" rel="noopener noreferrer">UIDAI FAQ: kitni baar update ho sakta hai</a> · <a href="https://www.uidai.gov.in/images/OM_21925_revised_rates_of_assistance_1.pdf" target="_blank" rel="noopener noreferrer">UIDAI OM 19-09-2025: fees (01-10-2025 se)</a> <span class="ag-isrc-d">(dekha 29-11-2026)</span></p>
+        <a class="btn btn-wa ag-wa" href="https://wa.me/918770882942?text=Namaste%2C%20mujhe%20Aadhaar%20me%20Mobile%20%2F%20Email%20badalwana%20hai.%20Kya%20lagega%3F" target="_blank" rel="noopener noreferrer">💬 Is kaam ke liye dukaan se baat karein</a>
       </div>
     </div>
-    <details class="ag-sum" id="ag-sum" open><summary>📌 Niyam ka saar (naam aur DOB)</summary>
+    <details class="ag-sum" id="ag-sum" open><summary>📌 Niyam ka saar (sabhi 6 badlav)</summary>
+      <h3>👀 Ek nazar me</h3>
+      <div class="ag-glance"><div class="ag-gl"><b>✏️ Naam</b><span>🔁 2 baar</span><span>📍 Aadhaar centre</span><span>📄 PoI (naye naam wala); bada badlav: Gazette</span></div><div class="ag-gl"><b>🎂 Janm tithi</b><span>🔁 1 baar</span><span>📍 Aadhaar centre</span><span>📄 Birth Certificate / List IV ka DOB document</span></div><div class="ag-gl"><b>⚧️ Ling</b><span>🔁 1 baar</span><span>📍 Aadhaar centre</span><span>📄 Pehli baar koi document nahi</span></div><div class="ag-gl"><b>🏠 Pata</b><span>🔁 Koi seema nahi</span><span>📍 myAadhaar / Aadhaar App / centre</span><span>📄 PoA, ya HoF (parivaar ke mukhiya) ka pata</span></div><div class="ag-gl"><b>📱 Mobile</b><span>🔁 Koi seema nahi</span><span>📍 Aadhaar App (purana number chalu ho) / centre</span><span>📄 Koi document nahi</span></div><div class="ag-gl"><b>📧 Email</b><span>🔁 Alag seema nahi batayi</span><span>📍 Aadhaar centre</span><span>📄 Koi document nahi</span></div></div>
+      <p class="ag-small">Har badlav ki fees: ₹75 (UIDAI OM 19-09-2025, 01-10-2025 se). Ek saath kai field badlein to bhi ek hi fees.</p>
       <div class="ag-sum-g">
         <div><h3>✏️ Naam (SOP 18-09-2026)</h3><ul>
           <li>Naam normal tarike se <b>sirf 2 baar</b> badal sakta hai (Regulation 19). Uske baad "limit exceeded" — exception: 1947 / help@uidai.gov.in, Gazette lagega.</li>
@@ -1228,6 +1380,24 @@
           <li>⚠️ <b>Galat / farzi document</b> (jaise bachcha 0-5 me banwaya par asal me bada tha): fraud — request reject, Aadhaar deactivate ho sakta hai; dobara chalu UIDAI Regional Office, Aadhaar Seva Kendra ya UIDAI ke tay sarkari kendra se — poora biometric update (chehra, iris, ungliyan) + online verify hone wala Birth Certificate (jahan uplabdh) + Annexure-III / III-A affidavit.</li>
           <li>Saal ki seema: purane niyam (UIDAI OM 2019) me sirf ±3 saal; 24-12-2025 ke SOP me saal ki seema nahi likhi — documents ki sakht jaanch hoti hai.</li>
         </ul></div>
+        <div><h3>⚧️ Ling (Gender) badalna</h3><ul>
+          <li><b>Kya lagega:</b> Pehli baar: koi document nahi lagta. Doosri baar (seema ke baad): photo wala medical certificate (surgeon / sambandhit authority) ya Transgender ID / certificate (Kendra / Rajya sarkar).</li>
+          <li><b>Kahan hoga:</b> Sirf Aadhaar centre par (biometric se pehchaan). Aadhaar App / myAadhaar par ling nahi badalta.</li>
+          <li><b>Kitni baar:</b> Sirf 1 baar normal tarike se. Uske baad &quot;limit exceeded&quot;: 1947 par call ya UIDAI ko email karke Regional Office se exception — latest EID slip + medical certificate / Transgender ID.</li>
+          <li><b>Fees:</b> ₹75 — ek ya zyada field ek saath badlein to bhi ek hi fees (UIDAI OM 19-09-2025, 01-10-2025 se).</li>
+        </ul><p class="ag-isrc"><b>Srot:</b> <a href="https://uidai.gov.in/en/297-faqs/enrolment-update/aadhaar-updation/12846-how-can-i-update-my-demographic-details-in-aadhaar.html" target="_blank" rel="noopener noreferrer">UIDAI FAQ: gender update</a> · <a href="https://uidai.gov.in/en/1017-english-uk/faqs/enrolment-update/date-of-birth-update-in-aadhaar/18730-how-many-times-demographic-details-can-be-updated-such-as-name-dob-gender-mobile-and-address.html" target="_blank" rel="noopener noreferrer">UIDAI FAQ: kitni baar update ho sakta hai</a> · <a href="https://www.uidai.gov.in/images/SOP_28.10.2021-Name_And_Gender_UpdateRequest_under_Exception_Handling_Process.pdf" target="_blank" rel="noopener noreferrer">UIDAI SOP 28-10-2021: Name &amp; Gender exception</a> · <a href="https://uidai.gov.in/en/aadhaar-app-faq" target="_blank" rel="noopener noreferrer">UIDAI: Aadhaar App FAQ (updated 18-09-2026)</a> · <a href="https://www.uidai.gov.in/images/OM_21925_revised_rates_of_assistance_1.pdf" target="_blank" rel="noopener noreferrer">UIDAI OM 19-09-2025: fees (01-10-2025 se)</a> <span class="ag-isrc-d">(dekha 29-11-2026)</span></p></div>
+        <div><h3>🏠 Pata (Address) badalna</h3><ul>
+          <li><b>Kya lagega:</b> PoA (पते का प्रमाण, List IV) jisme aapka naam aur naya pata ho — jaise bijli / paani / gas / landline-broadband bill (3 mahine se purana nahi), property tax receipt (1 saal), registered sale deed / gift deed ya rent agreement, bank statement (3 mahine). UIDAI format ka address certificate (jaise Tehsildar, Gram Panchayat mukhiya, MP / MLA, Gazetted officer) — 3 mahine tak valid. Apne naam ka PoA na ho to parivaar ke mukhiya (HoF) ka pata: HoF ka Aadhaar, rishte ka praman (jisme aapka aur HoF ka naam ho) ya HoF ka self-declaration (3 mahine valid). HoF ko request approve karni hoti hai.</li>
+          <li><b>Kahan hoga:</b> Online: myAadhaar portal (Aadhaar number + registered mobile par OTP, document upload) ya Aadhaar App (document upload + Face Authentication). Aadhaar centre par bhi. Online request ki jaanch baad me hoti hai; 30 din tak lag sakte hain.</li>
+          <li><b>Kitni baar:</b> Koi seema nahi (UIDAI FAQ).</li>
+          <li><b>Fees:</b> ₹75 — ek ya zyada field ek saath badlein to bhi ek hi fees (UIDAI OM 19-09-2025, 01-10-2025 se). Aadhaar App me pata update: ₹75. Alag se: myAadhaar par &quot;Document update&quot; (PoI / PoA document jama karna) 14-06-2027 tak muft (OM 13-05-2026).</li>
+        </ul><p class="ag-isrc"><b>Srot:</b> <a href="https://uidai.gov.in/images/commdoc/List_of_Supporting_Document_for_Aadhaar_Enrolment_and_Update.pdf" target="_blank" rel="noopener noreferrer">UIDAI: List of acceptable documents (List IV)</a> · <a href="https://uidai.gov.in/en/aadhaar-app-faq" target="_blank" rel="noopener noreferrer">UIDAI: Aadhaar App FAQ (updated 18-09-2026)</a> · <a href="https://uidai.gov.in/en/updating-data-on-aadhaar" target="_blank" rel="noopener noreferrer">UIDAI: Updating data on Aadhaar (updated 17-09-2026)</a> · <a href="https://uidai.gov.in/en/1017-english-uk/faqs/enrolment-update/date-of-birth-update-in-aadhaar/18730-how-many-times-demographic-details-can-be-updated-such-as-name-dob-gender-mobile-and-address.html" target="_blank" rel="noopener noreferrer">UIDAI FAQ: kitni baar update ho sakta hai</a> · <a href="https://www.uidai.gov.in/images/OM_21925_revised_rates_of_assistance_1.pdf" target="_blank" rel="noopener noreferrer">UIDAI OM 19-09-2025: fees (01-10-2025 se)</a> · <a href="https://uidai.gov.in/images/OM_dt_13_05_2026-Extn_of_relaxation_in_fee_myAadhaar_upto_14_6_27.pdf" target="_blank" rel="noopener noreferrer">UIDAI OM 13-05-2026: myAadhaar document update muft</a> <span class="ag-isrc-d">(dekha 29-11-2026)</span></p></div>
+        <div><h3>📱 Mobile number / Email badalna</h3><ul>
+          <li><b>Kya lagega:</b> Mobile aur Email: koi document nahi lagta. Aadhaar centre par biometric (ungli / aankh) se pehchaan hoti hai.</li>
+          <li><b>Kahan hoga:</b> Mobile — Aadhaar App: purana registered number chalu ho to naye (aur purane) number par OTP + Face Authentication + fees. Mobile — purana number band ho ya kabhi number juda hi nahi: Aadhaar centre / Aadhaar Seva Kendra. Email: Aadhaar centre par (sabhi demographic field wahan badal sakte hain).</li>
+          <li><b>Kitni baar:</b> Mobile: koi seema nahi (UIDAI FAQ). Email: UIDAI ne alag seema nahi batayi.</li>
+          <li><b>Fees:</b> ₹75 — ek ya zyada field ek saath badlein to bhi ek hi fees (UIDAI OM 19-09-2025, 01-10-2025 se). Mobile aur Email ek saath badlein to ek hi fees.</li>
+        </ul><p class="ag-isrc"><b>Srot:</b> <a href="https://uidai.gov.in/images/FAQ.pdf" target="_blank" rel="noopener noreferrer">UIDAI FAQ (PDF): mobile / email</a> · <a href="https://uidai.gov.in/en/aadhaar-app-faq" target="_blank" rel="noopener noreferrer">UIDAI: Aadhaar App FAQ (updated 18-09-2026)</a> · <a href="https://uidai.gov.in/en/updating-data-on-aadhaar" target="_blank" rel="noopener noreferrer">UIDAI: Updating data on Aadhaar (updated 17-09-2026)</a> · <a href="https://uidai.gov.in/en/1017-english-uk/faqs/enrolment-update/date-of-birth-update-in-aadhaar/18730-how-many-times-demographic-details-can-be-updated-such-as-name-dob-gender-mobile-and-address.html" target="_blank" rel="noopener noreferrer">UIDAI FAQ: kitni baar update ho sakta hai</a> · <a href="https://www.uidai.gov.in/images/OM_21925_revised_rates_of_assistance_1.pdf" target="_blank" rel="noopener noreferrer">UIDAI OM 19-09-2025: fees (01-10-2025 se)</a> <span class="ag-isrc-d">(dekha 29-11-2026)</span></p></div>
       </div>
       <div class="ag-poi"><h3>🪪 Naam ke liye PoI (List IV, naam + photo)</h3>
         <ul><li>Valid Indian Passport</li><li>Ration / PDS photo card / e-Ration card</li><li>Voter ID / e-Voter ID</li><li>Driving licence</li><li>Service photo ID (Kendra / Rajya sarkar / PSU)</li><li>Pensioner / Freedom fighter photo ID / PPO</li><li>Kisan photo passbook</li><li>CGHS / ECHS / ESIC / Medi-claim card (Sarkari / PSU)</li><li>MGNREGA job card + Domicile certificate</li><li>Marriage certificate (photo na ho to purane naam ka photo PoI saath me)</li><li>Divorce decree (photo na ho to purane naam ka photo PoI saath me)</li><li>SC / ST / OBC certificate</li><li>Marksheet / Certificate — manyata prapt Board / University</li><li>Transgender ID (Transgender Persons Act 2019)</li><li>Gazette notification (pehla naam / poora naam badalne ke liye)</li><li>UIDAI format ka certificate — NACO / State AIDS officer ya DCPO (vishesh case)</li></ul>
@@ -1438,11 +1608,11 @@
     out.appendChild(c);
   }
   // Tabs
-  var tabs = [$('ag-t-name'), $('ag-t-dob')], panes = [$('ag-p-name'), $('ag-p-dob')];
+  var tabs = Array.prototype.slice.call(box.querySelectorAll('.ag-tab'));
+  var panes = tabs.map(function (t) { return $(t.getAttribute('aria-controls')); });
   tabs.forEach(function (t, i) {
-    if (!t) return;
     t.addEventListener('click', function () {
-      tabs.forEach(function (x, j) { x.setAttribute('aria-selected', i === j ? 'true' : 'false'); panes[j].hidden = i !== j; });
+      tabs.forEach(function (x, j) { x.setAttribute('aria-selected', i === j ? 'true' : 'false'); if (panes[j]) panes[j].hidden = i !== j; });
     });
   });
   function val(name) { var r = box.querySelector('input[name="' + name + '"]:checked'); return r ? r.value : ''; }
@@ -1535,6 +1705,7 @@
       <a href="appointment.html">Appointment</a>
       <a href="tools.html">Photo/PDF Tools</a>
       <a href="naukri.html">Naukri / Exam</a>
+      <a href="news.html">CG News</a>
       <a href="videos.html">Videos</a>
       <a href="suchna.html">Suchna</a>
       <a href="pata.html">Pata &amp; Samay</a>
