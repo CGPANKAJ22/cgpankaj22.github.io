@@ -69,6 +69,10 @@
   body.filling .pv-w:focus-within .x, body.filling .pv-w:focus-within .mv, body.filling .pv-w:hover .x, body.filling .pv-w:hover .mv { display: block; }
   .pv-w [data-t] { outline: none; display: inline-block; min-width: .6em; }
   .pv-n { font-size: 11px; color: var(--mut); margin-top: -10px; }
+  /* Suchna badal sakti hai: patli line (popup nahi, taaki viewer na dhake) */
+  .srcline { padding: 5px 16px; background: #fffbeb; border-bottom: 1px solid #fde68a; color: #78350f; font-size: 12px; line-height: 1.4; }
+  .srcline p { margin: 0; }
+  .srcline a { color: #1238a8; font-weight: 600; }
   @media (max-width: 700px) {
     .pv-bar { flex-wrap: wrap; gap: 8px; padding: 8px 10px; position: static; }
     .pv-t { flex-basis: calc(100% - 50px); }
@@ -86,7 +90,7 @@
     /* Printer kaagaz ke kinare par nahi chhaapta: 8 mm surakshit margin, aur har page kaagaz me poora fit (upar-neeche kuch na kate) */
     @page { margin: 8mm; }
     html, body { margin: 0; padding: 0; background: #fff; }
-    .pv-bar, .pv-tools, .pv-msg, .pv-n, .pv-w .x, .pv-w .mv { display: none !important; }
+    .pv-bar, .srcline, .pv-tools, .pv-msg, .pv-n, .pv-w .x, .pv-w .mv { display: none !important; }
     .pv-pages { padding: 0; gap: 0; display: block; overflow: visible; }
     .pv-pg { max-width: 100%; width: min(100%, calc((100vh - 1mm) * var(--ar, .707))) !important; margin: 0 auto; box-shadow: none; break-inside: avoid; page-break-inside: avoid; break-after: page; page-break-after: always; }
     .pv-pg:last-of-type { break-after: auto; page-break-after: auto; }
@@ -112,6 +116,7 @@
     </div>
   </div>
 </div>
+<div class="srcline"><p class="wrap">ℹ️ Suchna kabhi bhi badal sakti hai. Pakki jaankari ke liye official site par current suchna dekhein: <a href="https://uidai.gov.in/" target="_blank" rel="noopener noreferrer">UIDAI (uidai.gov.in)</a> · <a href="https://uidai.gov.in/en/circulars" target="_blank" rel="noopener noreferrer">UIDAI circulars</a></p></div>
 <div class="pv-tools" id="pv-tools">
   <div class="pv-seg"><button type="button" class="pv-tb on" id="pv-mtext">Likhein</button><button type="button" class="pv-tb" id="pv-mtick">✓ Tick</button></div>
   <div class="pv-seg"><button type="button" class="pv-tb" id="pv-fsm" aria-label="Akshar chhote">A−</button><button type="button" class="pv-tb" id="pv-fsp" aria-label="Akshar bade">A+</button></div>
