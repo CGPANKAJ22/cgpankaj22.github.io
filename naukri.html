@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9lwJWpYSRYnXkvBMAXWX3ylGEY1Eq8rrFG0k8E92/fI=' 'sha256-M6zLAIivTVMpEoUudkxZ1DNtwihwWHGf6MuDkBRrXFE=' 'sha256-4mJIiZTEpkEMdsSCp7ruwP703GzqrGZsz9kQ6SZkoN4=' 'sha256-bBWGHB4J/dIaHataeHi+5qhQ4ym+74ZmOd/NIO1YxEM=' 'sha256-90ZhA0a0mTHs9iqv6f2jznSGi6DaU6RdZ4zULtzaZ0w='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://images.pexels.com; connect-src 'self' https://ntfy.sh https://docs.google.com https://abacus.jasoncameron.dev; frame-src https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9lwJWpYSRYnXkvBMAXWX3ylGEY1Eq8rrFG0k8E92/fI=' 'sha256-XVO0hzcXwEvawH/dfp/gl/iXjDpmceGAvfUZhW2PQqQ=' 'sha256-M6zLAIivTVMpEoUudkxZ1DNtwihwWHGf6MuDkBRrXFE=' 'sha256-4mJIiZTEpkEMdsSCp7ruwP703GzqrGZsz9kQ6SZkoN4=' 'sha256-bBWGHB4J/dIaHataeHi+5qhQ4ym+74ZmOd/NIO1YxEM=' 'sha256-90ZhA0a0mTHs9iqv6f2jznSGi6DaU6RdZ4zULtzaZ0w='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://images.pexels.com; connect-src 'self' https://ntfy.sh https://docs.google.com https://abacus.jasoncameron.dev; frame-src https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="format-detection" content="telephone=no">
 <title>Sarkari Naukri, Pariksha aur Result | PANKAJ CHOICE CENTER</title>
@@ -1096,6 +1096,37 @@
     .ag-tab { font-size: 13.5px; padding: 10px 4px; }
   }
   @media print { .ag-tool { display: none !important; } .ag-sum { display: block; } }
+
+  /* Sevayein: purana design + search (khoj me mili seva khuli dikhe) */
+  #svx-groups [hidden] { display: none !important; }
+  #svx-groups li[data-s] details[open] { background: #fffbeb; border-radius: 10px; }
+
+  /* ===== notice ===== */
+  /* Suchna badal sakti hai: footer ke upar patli line (har page, bina JS bhi) + chhota popup */
+  .srcline { background: #fffbeb; border-top: 1px solid #fde68a; color: #78350f; }
+  .srcline p { margin: 0 auto; padding: 10px 16px; font-size: 13.5px; line-height: 1.5; }
+  .srcline a, .srcpop a { color: #1238a8; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+  .srcpop { position: fixed; right: 18px; bottom: 96px; z-index: 35; display: flex; align-items: flex-start; gap: 8px; max-width: 340px; padding: 10px 10px 10px 14px; background: #fffbeb; color: #78350f; border: 1px solid #fcd34d; border-radius: 12px; box-shadow: 0 10px 28px rgba(15, 29, 61, .18); font-size: 13.5px; line-height: 1.45; }
+  .srcpop[hidden] { display: none; }
+  .srcpop p { margin: 0; flex: 1; }
+  .srcpop-x { flex: none; width: 28px; height: 28px; margin: -2px -2px 0 0; border: 0; border-radius: 50%; background: rgba(120, 53, 15, .1); color: #78350f; font-size: 14px; line-height: 28px; cursor: pointer; }
+  .srcpop-x:hover, .srcpop-x:focus-visible { background: rgba(120, 53, 15, .2); }
+  /* Mobile: Call/WhatsApp patti (neeche) aur chat button (uske upar) dono se upar */
+  @media (max-width: 760px) { .srcpop { left: 10px; right: 10px; max-width: none; bottom: calc(152px + env(safe-area-inset-bottom)); font-size: 13px; } }
+  @media (prefers-reduced-motion: no-preference) { .srcpop:not([hidden]) { animation: srcpop-in .3s ease-out; } }
+  @keyframes srcpop-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  @media print { .srcpop { display: none !important; } }
+
+  /* ===== watch ===== */
+/* watch: UIDAI badlav nigrani (Aadhaar guide) */
+.ag-uwarn { margin: 0 0 12px; padding: 10px 12px; background: #fff7d6; border: 1px solid #e8c547; border-left: 4px solid #d9a400; border-radius: 8px; color: #5a4300; font-size: 14px; line-height: 1.5; }
+.ag-uwarn a { color: #7a4b00; font-weight: 600; text-decoration: underline; }
+.ag-news { margin-top: 12px; padding: 10px 12px; background: #f6f8fc; border: 1px solid #dfe5f1; border-radius: 8px; }
+.ag-news h3 { margin: 0 0 6px; font-size: 15px; }
+.ag-news ul { margin: 0; padding-left: 18px; font-size: 13.5px; line-height: 1.5; }
+.ag-news li { margin: 3px 0; overflow-wrap: anywhere; }
+.ag-news a { color: var(--brand); }
+.ag-news-d { color: var(--muted); font-size: 12.5px; white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -3601,6 +3632,9 @@
   load();
 })();</script>
 </main>
+<div class="srcline"><p class="wrap">ℹ️ Suchna kabhi bhi badal sakti hai. Pakki jaankari ke liye official site par current suchna dekhein: <a href="https://psc.cg.gov.in/" target="_blank" rel="noopener noreferrer">CGPSC</a> · <a href="https://vyapamcg.cgstate.gov.in/" target="_blank" rel="noopener noreferrer">CG Vyapam</a> · har notice ke saath uska official link diya hai</p></div>
+<aside class="srcpop" id="srcpop" role="note" aria-label="Zaroori suchna" hidden><p>ℹ️ Suchna kabhi bhi badal sakti hai. Pakki jaankari ke liye official site par current suchna dekhein: <a href="https://psc.cg.gov.in/" target="_blank" rel="noopener noreferrer">CGPSC</a> · <a href="https://vyapamcg.cgstate.gov.in/" target="_blank" rel="noopener noreferrer">CG Vyapam</a> · har notice ke saath uska official link diya hai</p><button type="button" class="srcpop-x" aria-label="Band karein" title="Band karein">✕</button></aside>
+<script>(function(){var b=document.getElementById('srcpop');if(!b)return;b.querySelector('.srcpop-x').addEventListener('click',function(){b.hidden=true;});setTimeout(function(){b.hidden=false;},1500);})();</script>
 
 <footer>
   <div class="wrap f-grid">
