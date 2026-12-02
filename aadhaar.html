@@ -1295,6 +1295,15 @@
   }
   /* Suchna popup: neeche ki Call / WhatsApp patti aur chat button ke upar, chhota; 12 sec baad apne aap band */
   @media (max-width: 760px) { .srcpop { bottom: calc(150px + env(safe-area-inset-bottom)); left: 12px; right: 76px; padding: 8px 8px 8px 12px; font-size: 12.5px; box-shadow: 0 6px 18px rgba(15, 29, 61, .22); } }
+
+/* Aadhaar poster (src/posters.js) */
+.ps-w{margin:26px 0}.ps-sub{margin:4px 0 14px;color:#4a5160}
+.ps-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.ps-card{margin:0;background:#fff;border:1px solid #e3e7ef;border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px;box-shadow:0 2px 10px rgba(20,30,60,.06)}
+.ps-card img{width:100%;height:auto;display:block;border-radius:8px;border:1px solid #eef0f5}
+.ps-card figcaption{display:flex;flex-direction:column;gap:8px;font-size:14px}
+.ps-btns{display:flex;flex-wrap:wrap;gap:6px}
+@media print{.ps-w{display:none!important}}
 </style>
 </head>
 <body>
@@ -1335,7 +1344,13 @@
     </div>
   </div>
 
-<section class="ad-sec"><div class="wrap">
+<section class="ad-sec"><div class="wrap"><div class="ps-w" id="aadhaar-rates"><h2 class="ad-chips-h">💰 Aadhaar charges & Do's / Don'ts</h2>
+<p class="ps-sub">New UIDAI rates (from 01-10-2025) and tips to keep your Aadhaar safe. Download, print or share the posters on WhatsApp.</p>
+<div class="ps-grid"><figure class="ps-card"><a href="posters/aadhaar-rates-en.png" target="_blank" rel="noopener"><img src="posters/aadhaar-rates-en.png" alt="Aadhaar Service Charges (English)" loading="lazy" width="794" height="1123"></a>
+<figcaption><b>Aadhaar Service Charges (English)</b><span class="ps-btns"><a class="ad-btn sm" href="posters/aadhaar-rates-en.png" download="aadhaar-rates-en.png">⬇️ Image (PNG)</a><a class="ad-btn sm ghost" href="posters/aadhaar-rates-en.pdf" download="aadhaar-rates-en.pdf">⬇️ PDF (A4)</a></span></figcaption></figure><figure class="ps-card"><a href="posters/aadhaar-rates-hi.png" target="_blank" rel="noopener"><img src="posters/aadhaar-rates-hi.png" alt="आधार सेवा शुल्क सूची (हिंदी)" loading="lazy" width="794" height="1123"></a>
+<figcaption><b>आधार सेवा शुल्क सूची (हिंदी)</b><span class="ps-btns"><a class="ad-btn sm" href="posters/aadhaar-rates-hi.png" download="aadhaar-rates-hi.png">⬇️ Image (PNG)</a><a class="ad-btn sm ghost" href="posters/aadhaar-rates-hi.pdf" download="aadhaar-rates-hi.pdf">⬇️ PDF (A4)</a></span></figcaption></figure><figure class="ps-card"><a href="posters/aadhaar-dos-donts-en.png" target="_blank" rel="noopener"><img src="posters/aadhaar-dos-donts-en.png" alt="Aadhaar Do&#39;s &amp; Don&#39;ts (English)" loading="lazy" width="794" height="1123"></a>
+<figcaption><b>Aadhaar Do&#39;s &amp; Don&#39;ts (English)</b><span class="ps-btns"><a class="ad-btn sm" href="posters/aadhaar-dos-donts-en.png" download="aadhaar-dos-donts-en.png">⬇️ Image (PNG)</a><a class="ad-btn sm ghost" href="posters/aadhaar-dos-donts-en.pdf" download="aadhaar-dos-donts-en.pdf">⬇️ PDF (A4)</a></span></figcaption></figure><figure class="ps-card"><a href="posters/aadhaar-dos-donts-hi.png" target="_blank" rel="noopener"><img src="posters/aadhaar-dos-donts-hi.png" alt="आधार: क्या करें, क्या न करें (हिंदी)" loading="lazy" width="794" height="1123"></a>
+<figcaption><b>आधार: क्या करें, क्या न करें (हिंदी)</b><span class="ps-btns"><a class="ad-btn sm" href="posters/aadhaar-dos-donts-hi.png" download="aadhaar-dos-donts-hi.png">⬇️ Image (PNG)</a><a class="ad-btn sm ghost" href="posters/aadhaar-dos-donts-hi.pdf" download="aadhaar-dos-donts-hi.pdf">⬇️ PDF (A4)</a></span></figcaption></figure></div></div>
   <div class="ad-main">
     <div><h2>📋 Official list: which documents are accepted</h2><p>Full UIDAI list of all valid documents for identity (POI), address (POA), relationship (POR) and date of birth (DOB).</p>
       <ul class="ad-gl"><li><b>POI</b> = Proof of identity <span>पहचान का प्रमाण</span></li><li><b>POA</b> = Proof of address <span>पते का प्रमाण</span></li><li><b>POR</b> = Proof of relationship (with the head of family) <span>रिश्ते का प्रमाण</span></li><li><b>DOB</b> = Proof of date of birth <span>जन्म तिथि का प्रमाण</span></li></ul>
