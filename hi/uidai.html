@@ -1335,6 +1335,12 @@
 .uc-src{font-size:12.5px;color:var(--muted,#5b6270)}
 .uc-open{display:inline-block;margin-top:4px;background:#1e4fd8;color:#fff!important;border-radius:10px;padding:8px 12px;font-weight:800;text-decoration:none}
 .uc-note,.uc-empty{margin-top:18px;color:var(--muted,#5b6270);font-size:13.5px}
+
+/* Aadhaar group ke sub-tab (Aadhaar Docs | UIDAI Circular | ECMP / UC) */
+.subtabs{background:#f4f7ff;border-bottom:1px solid var(--line,#e3e7ef);margin:0 0 10px}
+.subtabs .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:thin}
+.subtabs a{flex:none;display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line,#e3e7ef);border-radius:22px;padding:8px 14px;font-weight:700;text-decoration:none;color:#1e3a8a;white-space:nowrap}
+.subtabs a.on{background:#1e4fd8;border-color:#1e4fd8;color:#fff}
 </style>
 </head>
 <body>
@@ -1346,8 +1352,7 @@
     <a class="brand" href="./" style="text-decoration:none">PANKAJ CHOICE CENTER<small>पंकज चॉइस सेंटर</small></a>
     <nav aria-label="मेन्यू" class="many">
       <a href="./">होम</a>
-      <a href="aadhaar.html">आधार दस्तावेज़</a>
-      <a href="uidai.html" class="active" aria-current="page">यूआईडीएआई परिपत्र</a>
+      <a href="aadhaar.html" class="active" aria-current="page">आधार दस्तावेज़</a>
       <a href="sevayein.html">सेवाएँ</a>
       <a href="appointment.html">अपॉइंटमेंट</a>
       <a href="rajpatra.html">राजपत्र</a>
@@ -1363,7 +1368,7 @@
     <!--noi18n--><div class="lang-sw" role="group" aria-label="Language / भाषा"><a href="../uidai.html" hreflang="en" lang="en">English</a><a href="uidai.html" hreflang="hi" lang="hi" class="on" aria-current="true">हिंदी</a></div><!--/noi18n-->
     <a class="btn btn-call btn-sm call" href="tel:+918770882942" aria-label="कॉल"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg> कॉल</a>
   </div>
-  <div class="tabwrap"><button type="button" class="tb-arr l" aria-label="पिछले टैब" tabindex="-1">‹</button><div class="tabbar" role="navigation" aria-label="पेज"><a href="./"><span>🏠</span>होम</a><a href="aadhaar.html"><span>🪪</span>आधार दस्तावेज़</a><a href="uidai.html" class="active" aria-current="page"><span>📢</span>यूआईडीएआई परिपत्र</a><a href="sevayein.html"><span>🗂️</span>सेवाएँ</a><a href="appointment.html"><span>🗓️</span>अपॉइंटमेंट</a><a href="rajpatra.html"><span>📜</span>राजपत्र</a><a href="tools.html"><span>🛠️</span>फ़ोटो/PDF टूल</a><a href="naukri.html"><span>📰</span>नौकरी / परीक्षा</a><a href="news.html"><span>🗞️</span>छत्तीसगढ़ समाचार</a><a href="videos.html"><span>🎥</span>वीडियो</a><a href="suchna.html"><span>📰</span>सूचना</a><a href="pata.html"><span>📍</span>पता और समय</a><a href="whatsapp.html"><span>💬</span>WhatsApp</a><a href="sampark.html"><span>📞</span>संपर्क</a></div><button type="button" class="tb-arr r" aria-label="आगे के टैब" tabindex="-1">›</button></div>
+  <div class="tabwrap"><button type="button" class="tb-arr l" aria-label="पिछले टैब" tabindex="-1">‹</button><div class="tabbar" role="navigation" aria-label="पेज"><a href="./"><span>🏠</span>होम</a><a href="aadhaar.html" class="active" aria-current="page"><span>🪪</span>आधार दस्तावेज़</a><a href="sevayein.html"><span>🗂️</span>सेवाएँ</a><a href="appointment.html"><span>🗓️</span>अपॉइंटमेंट</a><a href="rajpatra.html"><span>📜</span>राजपत्र</a><a href="tools.html"><span>🛠️</span>फ़ोटो/PDF टूल</a><a href="naukri.html"><span>📰</span>नौकरी / परीक्षा</a><a href="news.html"><span>🗞️</span>छत्तीसगढ़ समाचार</a><a href="videos.html"><span>🎥</span>वीडियो</a><a href="suchna.html"><span>📰</span>सूचना</a><a href="pata.html"><span>📍</span>पता और समय</a><a href="whatsapp.html"><span>💬</span>WhatsApp</a><a href="sampark.html"><span>📞</span>संपर्क</a></div><button type="button" class="tb-arr r" aria-label="आगे के टैब" tabindex="-1">›</button></div>
 </header>
 
 <main class="page-uidai">
@@ -1375,7 +1380,7 @@
       <p>UIDAI के सभी परिपत्र, दस्तावेज़ सूची और सूचनाएँ: हर एक का आसान सारांश हिंदी और अंग्रेज़ी में। और जानकारी दबाएँ।</p>
     </div>
   </div>
-<section class="uc-sec"><div class="wrap">
+<nav class="subtabs" aria-label="आधार"><div class="wrap"><a href="aadhaar.html"><span>🪪</span> आधार दस्तावेज़</a><a href="uidai.html" class="on" aria-current="page"><span>📢</span> यूआईडीएआई परिपत्र</a><a href="ecmp.html"><span>💻</span> ईसीएमपी / यूसी अपडेट</a></div></nav><section class="uc-sec"><div class="wrap">
   <div class="uc-top">
     <p>UIDAI के परिपत्र, नामांकन दस्तावेज़ और अधिसूचनाएँ, अपने आप जाँची जाती हैं। कुल 51 दस्तावेज़, 1 नए। हिंदी और अंग्रेज़ी में सारांश के लिए “और जानकारी” दबाएँ।</p>
     <nav class="uc-jump"><a href="#uc-circulars">परिपत्र (28)</a><a href="#uc-enrolment">नामांकन और अपडेट (9)</a><a href="#uc-notifications">अधिसूचना (14)</a></nav>
@@ -2010,7 +2015,6 @@
       <h4>पेज</h4>
       <a href="./">होम</a>
       <a href="aadhaar.html">आधार दस्तावेज़</a>
-      <a href="uidai.html">यूआईडीएआई परिपत्र</a>
       <a href="sevayein.html">सेवाएँ</a>
       <a href="appointment.html">अपॉइंटमेंट</a>
       <a href="rajpatra.html">राजपत्र</a>
