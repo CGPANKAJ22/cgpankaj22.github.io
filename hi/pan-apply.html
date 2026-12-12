@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zT6ziGpVqFFsg+PgFhMArwf2yvRrdmGykHwMKJupDr0=' 'sha256-M6zLAIivTVMpEoUudkxZ1DNtwihwWHGf6MuDkBRrXFE=' 'sha256-wKpZC2NgUjOi6TvLbl7FIfDBXlKKT3Lc03P3gB/iaI0=' 'sha256-bBWGHB4J/dIaHataeHi+5qhQ4ym+74ZmOd/NIO1YxEM=' 'sha256-dJSwhSBFaookbdsVVucPpBWb3hjJSkJZCqx6GKfacTk=' 'sha256-90ZhA0a0mTHs9iqv6f2jznSGi6DaU6RdZ4zULtzaZ0w='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://images.pexels.com; connect-src 'self' https://ntfy.sh https://*.trycloudflare.com https://docs.google.com https://abacus.jasoncameron.dev; frame-src https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zT6ziGpVqFFsg+PgFhMArwf2yvRrdmGykHwMKJupDr0=' 'sha256-M6zLAIivTVMpEoUudkxZ1DNtwihwWHGf6MuDkBRrXFE=' 'sha256-TpfUMiecVDACXyl6nDXDuPE14a1irKGNYDLXZbGEkYo=' 'sha256-bBWGHB4J/dIaHataeHi+5qhQ4ym+74ZmOd/NIO1YxEM=' 'sha256-dJSwhSBFaookbdsVVucPpBWb3hjJSkJZCqx6GKfacTk=' 'sha256-90ZhA0a0mTHs9iqv6f2jznSGi6DaU6RdZ4zULtzaZ0w='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://images.pexels.com; connect-src 'self' https://ntfy.sh https://*.trycloudflare.com https://docs.google.com https://abacus.jasoncameron.dev; frame-src https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="format-detection" content="telephone=no">
 <title>पैन कार्ड ऑनलाइन आवेदन | PANKAJ CHOICE CENTER</title>
@@ -2048,7 +2048,25 @@
       x.send(body);
     });
   }
+  // Seedha bot tak (tunnel, ntfy ke bina): jawab { id }
+  function post(base, body, onProg) {
+    return new Promise(function (res, rej) {
+      var x = new XMLHttpRequest();
+      x.open('POST', base + '/w/up');
+      x.timeout = 180000;
+      x.setRequestHeader('Content-Type', 'application/octet-stream');
+      if (x.upload) x.upload.onprogress = function (ev) { if (ev.lengthComputable) onProg(ev.loaded); };
+      x.onload = function () {
+        if (x.status !== 200) return rej(new Error('http ' + x.status));
+        try { var j = JSON.parse(x.responseText); if (!/^w[a-f0-9]{32}$/.test(j.id)) throw new Error('id'); res(j.id); } catch (e) { rej(e); }
+      };
+      x.onerror = function () { rej(new Error('net')); };
+      x.ontimeout = function () { rej(new Error('timeout')); };
+      x.send(body);
+    });
+  }
   async function upload(list, onProgress) {
+    var base = P.directUrl ? await P.directUrl() : '';
     var key = await crypto.subtle.generateKey({ name: 'AES-GCM', length: 256 }, true, ['encrypt']);
     var topic = 'pccf-' + hex(12); // har aavedan ka apna topic: bot ke relay topic par bheed nahi
     var enc = [];
@@ -2062,7 +2080,10 @@
     for (var j = 0; j < enc.length; j++) {
       var url = P.relayOrigin + '/' + topic + '?filename=d' + j + '.bin';
       var id;
-      try { id = await put(url, enc[j].data, function (n) { onProgress((done + n) / all); }); }
+      var prog = function (n) { onProgress((done + n) / all); };
+      id = '';
+      if (base) { try { id = await post(base, enc[j].data, prog); } catch (e0) { id = ''; } }
+      if (!id) try { id = await put(url, enc[j].data, prog); }
       catch (e) {
         onProgress(done / all, true); // ek baar aur (net ek pal ke liye tuta ho)
         await new Promise(function (r) { setTimeout(r, 2500); });
