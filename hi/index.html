@@ -879,6 +879,28 @@
   @media (max-width: 380px) { .ad-chips { grid-template-columns: 1fr; } }
   /* Naukri: antim tithi */
   .nk-till { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 2px 0 6px; padding: 4px 10px; border-radius: 10px; background: #fff4e5; color: #b45309; border: 1px solid #fdba74; font-size: 13.5px; font-weight: 700; }
+  /* Naukri: category / kya chahiye chips, badge, bahar ka source, University ke hisse */
+  .nk-chips-w { margin: 0 0 10px; }
+  .nk-cl { display: block; margin: 0 0 5px; font-size: 12.5px; font-weight: 700; color: var(--muted); }
+  .nk-chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+  @media (min-width: 720px) { .nk-chips { flex-wrap: wrap; overflow: visible; } }
+  .nk-chip { flex: none; display: inline-flex; align-items: center; gap: 5px; padding: 7px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+  .nk-chip small { font-size: 12px; font-weight: 700; opacity: .65; }
+  .nk-chip:hover { border-color: var(--brand); }
+  .nk-chip[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .nk-chip[disabled] { opacity: .45; cursor: default; }
+  .nk-filter .nk-uw { grid-column: 1 / -1; }
+  .nk-uw select { font-weight: 600; }
+  .nk-bds { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; }
+  .nk-bd { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; background: #eef2ff; color: #3730a3; }
+  .nk-bd.b-apply { background: #e0f2fe; color: #075985; } .nk-bd.b-exam { background: #f3e8ff; color: #6b21a8; } .nk-bd.b-admit { background: #fef3c7; color: #92400e; } .nk-bd.b-result { background: #dcfce7; color: #166534; } .nk-bd.b-answer { background: #fce7f3; color: #9d174d; }
+  .nk-ext { padding: 1px 8px; border-radius: 999px; background: #fff7ed; color: #9a3412; border: 1px solid #fdba74; font-weight: 700; }
+  .nk-loc { padding: 1px 8px; border-radius: 999px; background: #ecfdf5; color: #047857; font-weight: 700; }
+  .nk-item.nk-local { border-left: 4px solid #10b981; }
+  .nk-uh { margin: 8px 0 0; font-size: 16px; color: var(--brand-deep); }
+  .nk-uh[hidden] { display: none; }
+  .nk-uinfo a { font-weight: 700; margin-left: 4px; }
+  .nk-uinfo a[hidden] { display: none; }
   .nk-till.soon { background: #fee2e2; color: #b91c1c; border-color: #fca5a5; }
   .nk-left { padding: 1px 8px; border-radius: 999px; background: #dc2626; color: #fff; font-size: 12px; font-weight: 800; }
 
@@ -1555,7 +1577,7 @@
 
   <section class="nk-teaser"><div class="wrap">
     <div class="nk-th"><h2>📰 ताज़ा नौकरी, परीक्षा और परिणाम</h2><a class="nk-b" href="naukri.html">सब देखें →</a></div>
-    <ul><li><a href="naukri.html#s=z-sakti"><span class="nk-new">नया</span> Legal Co-Probation Officer and Outreach Worker Contract Recruitment: Office of the District Program Officer, Women and C</a><small>सक्ती ज़िला (भर्ती)</small></li><li><a href="naukri.html#s=z-gpm"><span class="nk-new">नया</span> District Survey Report, Gaurela Pendra Marwahi Office of the Collector (Mineral Branch), District Gaurela Pendra Marwahi</a><small>गौरेला-पेंड्रा-मरवाही ज़िला (भर्ती)</small></li><li><a href="naukri.html#s=vyapam">लोक शिक्षण संचालनालय के अंतर्गत शिक्षक (LST26) पदों हेतु दिव्यांगजनों के लिए ऑनलाइन आवेदन पुनः प्रारंभ करने एवं परीक्षा </a><small>CG Vyapam / CGSSB</small></li><li><a href="naukri.html#s=z-dantewada"><span class="nk-new">नया</span> List of selected/waitlisted candidates for the position of Case Worker (ST category) against vacant sanctioned (contract</a><small>दंतेवाड़ा ज़िला (भर्ती)</small></li><li><a href="naukri.html#s=z-dantewada"><span class="nk-new">नया</span> List of candidates selected for 02 (ST) vacant contractual positions of ‘Gender Expert’ under the ‘Mission Empowerment H</a><small>दंतेवाड़ा ज़िला (भर्ती)</small></li></ul>
+    <ul><li><a href="naukri.html#s=hyv"><span class="nk-new">नया</span> Result Notification-(Supply) B.Sc. II, III OCT-2026</a><small>Hemchand Yadav Vishwavidyalaya, Durg</small></li><li><a href="naukri.html#s=hyv"><span class="nk-new">नया</span> Result Notification-(Supply) B.A. II, III &amp; B.A. B. ED. PART-I, II &amp; B.Sc. B.Ed. PART-I, II OCT-2026</a><small>Hemchand Yadav Vishwavidyalaya, Durg</small></li><li><a href="naukri.html#s=hyv"><span class="nk-new">नया</span> Result Notification-(Supply) M.Phil. Clinical Psychology PART-I &amp; B.C.A II, III &amp; B.COM II, III OCT-2026</a><small>Hemchand Yadav Vishwavidyalaya, Durg</small></li><li><a href="naukri.html#s=z-surguja"><span class="nk-new">नया</span> NHM – Results, model answers, and claims/objections regarding the written examination held on 11 December 2026, for cont</a><small>सरगुजा ज़िला (भर्ती)</small></li><li><a href="naukri.html#s=hyv"><span class="nk-new">नया</span> सेमेस्टर / वार्षिक परीक्षा सत्र 2022, 2023, 2024 एवं 2025 के परीक्षा परिणाम निरस्त किए जाने संबंधी ।</a><small>Hemchand Yadav Vishwavidyalaya, Durg</small></li></ul>
   </div></section>
 
   <div class="trust">
