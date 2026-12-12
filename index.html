@@ -2111,16 +2111,16 @@
     console.log('%cDo not paste any code here. Anyone asking you to do so is trying to cheat you.', 'font-size:15px');
   } catch (e) { /* chhodo */ }
 })();
-// Visit counter: ek session (tab) me ek hi baar +1 (refresh se nahi badhta); dikhao base + asli visit. Cookie nahi.
+// Visit counter: ek session (tab) me ek hi baar +2 (refresh se nahi badhta); dikhao base + asli visit. Cookie nahi.
 (function () {
   var el = document.querySelector('.visits[data-ns]');
   if (!el || !window.fetch) return;
   var ns = el.getAttribute('data-ns'), base = Number(el.getAttribute('data-base')) || 0, counted = false;
-  try { counted = sessionStorage.getItem('pcc-visit') === '2'; } catch (e) { counted = true; }
+  try { counted = sessionStorage.getItem('pcc-visit') === '1'; } catch (e) { counted = true; }
   var url = 'https://abacus.jasoncameron.dev/' + (counted ? 'get' : 'hit') + '/' + encodeURIComponent(ns) + '/visits';
   fetch(url, { credentials: 'omit', referrerPolicy: 'no-referrer' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
     if (!j || typeof j.value !== 'number') return;
-    try { sessionStorage.setItem('pcc-visit', '2'); } catch (e) { /* chhodo */ }
+    try { sessionStorage.setItem('pcc-visit', '1'); } catch (e) { /* chhodo */ }
     var n = (base + j.value).toLocaleString('en-IN');
     el.querySelector('b').textContent = n;
     el.hidden = false;
