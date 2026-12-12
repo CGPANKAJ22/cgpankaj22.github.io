@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zT6ziGpVqFFsg+PgFhMArwf2yvRrdmGykHwMKJupDr0=' 'sha256-M6zLAIivTVMpEoUudkxZ1DNtwihwWHGf6MuDkBRrXFE=' 'sha256-Ismqz64zeLkoRAP5jrRFBv41BMAsSGkN1cQEtYAjiIo=' 'sha256-bBWGHB4J/dIaHataeHi+5qhQ4ym+74ZmOd/NIO1YxEM=' 'sha256-dJSwhSBFaookbdsVVucPpBWb3hjJSkJZCqx6GKfacTk=' 'sha256-90ZhA0a0mTHs9iqv6f2jznSGi6DaU6RdZ4zULtzaZ0w='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://images.pexels.com; connect-src 'self' https://ntfy.sh https://docs.google.com https://abacus.jasoncameron.dev; frame-src https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zT6ziGpVqFFsg+PgFhMArwf2yvRrdmGykHwMKJupDr0=' 'sha256-M6zLAIivTVMpEoUudkxZ1DNtwihwWHGf6MuDkBRrXFE=' 'sha256-wCDLecITPDToOZYR9/OoCWSF8CP/Y3mKQ0IUU+k1uyc=' 'sha256-bBWGHB4J/dIaHataeHi+5qhQ4ym+74ZmOd/NIO1YxEM=' 'sha256-dJSwhSBFaookbdsVVucPpBWb3hjJSkJZCqx6GKfacTk=' 'sha256-90ZhA0a0mTHs9iqv6f2jznSGi6DaU6RdZ4zULtzaZ0w='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://images.pexels.com; connect-src 'self' https://ntfy.sh https://*.trycloudflare.com https://docs.google.com https://abacus.jasoncameron.dev; frame-src https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="format-detection" content="telephone=no">
 <title>ECMP / UC Updates | PANKAJ CHOICE CENTER</title>
@@ -1347,6 +1347,70 @@
 /* "Aur jaankari" kholne par sirf wahi card lamba ho (line ke baaki card nahi) */
 .uc-grid{align-items:start}
 .uc-card{align-self:start}
+
+/* ---- PAN Card Apply page (pan-apply.html) ---- */
+.pa-grid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+@media (max-width: 900px) { .pa-grid { grid-template-columns: 1fr; } }
+.pa-book form { grid-template-columns: 1fr; gap: 16px; }
+.pa-lead { margin: 0; font-size: 15.5px; color: var(--muted); line-height: 1.5; }
+.pa-step { border: 1px solid var(--line); border-radius: 16px; margin: 0; padding: 14px 16px 16px; min-width: 0; background: color-mix(in srgb, var(--brand) 2.5%, var(--surface)); }
+.pa-step > legend { display: flex; align-items: center; gap: 10px; padding: 0 6px; font-weight: 800; font-size: 17px; color: var(--brand-deep); }
+.pa-n { width: 28px; height: 28px; border-radius: 50%; background: var(--brand); color: #fff; display: grid; place-items: center; font-size: 15px; flex: none; }
+.pa-g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; }
+.pa-g2 .full { grid-column: 1 / -1; }
+@media (max-width: 640px) { .pa-g2 { grid-template-columns: 1fr; } .pa-step { padding: 12px 12px 14px; } }
+.pa-opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.pa-type { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+@media (max-width: 640px) { .pa-type { grid-template-columns: 1fr; } }
+.pa-opt { cursor: pointer; position: relative; }
+.pa-opt input { position: absolute; left: 0; top: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.pa-opt > span { display: block; height: 100%; padding: 9px 14px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--bg); font-size: 14.5px; line-height: 1.3; }
+.pa-opt b { font-weight: 700; }
+.pa-opt small { display: block; color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+.pa-chips .pa-opt > span { border-radius: 999px; padding: 8px 14px; }
+.pa-opt input:checked + span { border-color: var(--brand); background: color-mix(in srgb, var(--brand) 10%, var(--bg)); box-shadow: inset 0 0 0 1px var(--brand); }
+.pa-chips .pa-opt input:checked + span { background: var(--brand); color: #fff; }
+.pa-opt input:focus-visible + span { box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 30%, transparent); }
+.pa-gender { border: 0; margin: 0; padding: 0; min-width: 0; }
+.pa-gender legend { padding: 0; margin-bottom: 5px; }
+.pa-ups { display: grid; gap: 10px; margin-top: 10px; }
+.pa-up { display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: 'ic t req' 'ic go go'; align-items: center; gap: 2px 12px; padding: 12px 14px; border: 2px dashed color-mix(in srgb, var(--brand) 45%, var(--line)); border-radius: 14px; background: var(--bg); cursor: pointer; transition: background .15s, border-color .15s; }
+.pa-up:hover { background: color-mix(in srgb, var(--brand) 6%, var(--bg)); }
+.pa-up.has { border-style: solid; border-color: var(--wa, #16a34a); }
+.pa-up input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.pa-up:focus-within { box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 25%, transparent); }
+.pa-up-ic { grid-area: ic; font-size: 28px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; background: var(--accent-soft); }
+.pa-up-t { grid-area: t; display: flex; flex-direction: column; min-width: 0; }
+.pa-up-t b { font-size: 15px; }
+.pa-up-t small { color: var(--muted); font-size: 13px; }
+.pa-up-go { grid-area: go; color: var(--brand); font-weight: 700; font-size: 13.5px; }
+.pa-up.has .pa-up-go { color: var(--muted); }
+.pa-req, .pa-optl { grid-area: req; align-self: start; font-style: normal; font-size: 11.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.pa-req { background: #fde8e8; color: #b42318; }
+.pa-optl { background: color-mix(in srgb, var(--muted) 14%, transparent); color: var(--muted); }
+.pa-prev:empty { display: none; }
+.pa-prev { display: grid; gap: 6px; margin-top: 6px; }
+.pa-file { display: flex; align-items: center; gap: 10px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.pa-file img { width: 46px; height: 46px; object-fit: cover; border-radius: 8px; flex: none; background: #eee; }
+.pa-pdf { width: 46px; height: 46px; border-radius: 8px; flex: none; display: grid; place-items: center; background: #b42318; color: #fff; font-weight: 800; font-size: 13px; }
+.pa-fn { flex: 1; min-width: 0; font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pa-rm { flex: none; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; font-size: 14px; }
+.pa-ferr { margin: 0; color: #b42318; font-weight: 700; font-size: 13.5px; }
+.pa-ok { font-size: 14.5px; }
+.pa-prog { display: grid; gap: 6px; }
+.pa-prog[hidden] { display: none; }
+.pa-bar { height: 10px; border-radius: 999px; background: color-mix(in srgb, var(--brand) 12%, var(--bg)); overflow: hidden; }
+.pa-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--brand), #4f8bff); border-radius: inherit; transition: width .25s; }
+.pa-ptxt { margin: 0; font-weight: 700; color: var(--brand); font-size: 14.5px; }
+.pa-priv { font-size: 13px; }
+.pa-book .submit .btn { width: 100%; justify-content: center; font-size: 17px; padding: 14px 18px; }
+.pa-next { margin: 0 0 4px; padding-left: 20px; font-size: 14.5px; line-height: 1.6; }
+.pa-next li { margin-bottom: 4px; }
+.pa-info .btn { margin-top: 14px; }
+.result .rq-card .btn { margin-top: 10px; }
+.pa-svc { margin-top: 10px; display: inline-flex; color: #fff !important; }
+.pa-cta .ad-cta-in { background: linear-gradient(120deg, #0b2a86, #1e4fd8 55%, #0ea5e9); box-shadow: 0 12px 28px rgba(30, 79, 216, .25); }
+.pa-cta .ad-cta-go { color: #0b2a86; }
 </style>
 </head>
 <body>
@@ -1361,6 +1425,7 @@
       <a href="aadhaar.html" class="active" aria-current="page">Aadhaar Docs</a>
       <a href="sevayein.html">Services</a>
       <a href="appointment.html">Appointment</a>
+      <a href="pan-apply.html">PAN Apply</a>
       <a href="rajpatra.html">Gazette</a>
       <a href="tools.html">Photo/PDF Tools</a>
       <a href="naukri.html">Jobs / Exams</a>
@@ -1374,7 +1439,7 @@
     <!--noi18n--><div class="lang-sw" role="group" aria-label="Language / भाषा"><a href="ecmp.html" hreflang="en" lang="en" class="on" aria-current="true">English</a><a href="hi/ecmp.html" hreflang="hi" lang="hi">हिंदी</a></div><!--/noi18n-->
     <a class="btn btn-call btn-sm call" href="tel:+918770882942" aria-label="Call"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg> Call</a>
   </div>
-  <div class="tabwrap"><button type="button" class="tb-arr l" aria-label="Previous tabs" tabindex="-1">‹</button><div class="tabbar" role="navigation" aria-label="Pages"><a href="./"><span>🏠</span>Home</a><a href="aadhaar.html" class="active" aria-current="page"><span>🪪</span>Aadhaar Docs</a><a href="sevayein.html"><span>🗂️</span>Services</a><a href="appointment.html"><span>🗓️</span>Appointment</a><a href="rajpatra.html"><span>📜</span>Gazette</a><a href="tools.html"><span>🛠️</span>Photo/PDF Tools</a><a href="naukri.html"><span>📰</span>Jobs / Exams</a><a href="news.html"><span>🗞️</span>CG News</a><a href="videos.html"><span>🎥</span>Videos</a><a href="suchna.html"><span>📰</span>Notices</a><a href="pata.html"><span>📍</span>Address &amp; Hours</a><a href="whatsapp.html"><span>💬</span>WhatsApp</a><a href="sampark.html"><span>📞</span>Contact</a></div><button type="button" class="tb-arr r" aria-label="More tabs" tabindex="-1">›</button></div>
+  <div class="tabwrap"><button type="button" class="tb-arr l" aria-label="Previous tabs" tabindex="-1">‹</button><div class="tabbar" role="navigation" aria-label="Pages"><a href="./"><span>🏠</span>Home</a><a href="aadhaar.html" class="active" aria-current="page"><span>🪪</span>Aadhaar Docs</a><a href="sevayein.html"><span>🗂️</span>Services</a><a href="appointment.html"><span>🗓️</span>Appointment</a><a href="pan-apply.html"><span>💳</span>PAN Apply</a><a href="rajpatra.html"><span>📜</span>Gazette</a><a href="tools.html"><span>🛠️</span>Photo/PDF Tools</a><a href="naukri.html"><span>📰</span>Jobs / Exams</a><a href="news.html"><span>🗞️</span>CG News</a><a href="videos.html"><span>🎥</span>Videos</a><a href="suchna.html"><span>📰</span>Notices</a><a href="pata.html"><span>📍</span>Address &amp; Hours</a><a href="whatsapp.html"><span>💬</span>WhatsApp</a><a href="sampark.html"><span>📞</span>Contact</a></div><button type="button" class="tb-arr r" aria-label="More tabs" tabindex="-1">›</button></div>
 </header>
 
 <main class="page-ecmp">
@@ -1659,6 +1724,7 @@
       <a href="aadhaar.html">Aadhaar Docs</a>
       <a href="sevayein.html">Services</a>
       <a href="appointment.html">Appointment</a>
+      <a href="pan-apply.html">PAN Apply</a>
       <a href="rajpatra.html">Gazette</a>
       <a href="tools.html">Photo/PDF Tools</a>
       <a href="naukri.html">Jobs / Exams</a>
@@ -1698,7 +1764,8 @@
 <script type="application/json" id="site-config">{"wa":"918770882942","formServices":[["Aadhaar Mobile Number Update","Aadhaar Center"],["Aadhaar Name Update","Aadhaar Center"],["PAN Card","CSC & Banking"],["Aadhaar Date of Birth Update","Aadhaar Center"],["Aadhaar Biometric Update","Aadhaar Center"],["Aadhaar Seeding in Bank Account (DBT / NPCI)","CSC & Banking"],["Learner License (LL)","CSC & Banking"],["Driving License (DL)","CSC & Banking"],["DL Renewal","CSC & Banking"],["Duplicate DL / DL Address Change","CSC & Banking"],["RC Transfer (Vehicle Ownership Change)","CSC & Banking"],["Check / Pay Challan","CSC & Banking"],["PAN Card Correction","CSC & Banking"],["PAN Card Reprint","CSC & Banking"],["PAN Card Name Change","CSC & Banking"],["PAN Card Date of Birth Correction","CSC & Banking"],["New Voter ID Registration","CSC & Banking"],["Voter ID Correction","CSC & Banking"],["New PAN Card Application","CSC & Banking"],["New Aadhaar Enrollment","Aadhaar Center"],["Aadhaar Address Update","Aadhaar Center"],["Voter ID Address Change","CSC & Banking"],["Voter ID Download","CSC & Banking"],["Income Certificate","CSC & Banking"],["Caste Certificate","CSC & Banking"],["Domicile Certificate","CSC & Banking"],["Birth Certificate","CSC & Banking"],["Death Certificate","CSC & Banking"],["New e-Shram Card Registration","CSC & Banking"],["Ayushman Bharat Card","CSC & Banking"],["PM Kisan Registration","CSC & Banking"],["Pension Scheme Registration","CSC & Banking"],["UDID Card Registration","CSC & Banking"],["AEPS Cash Withdrawal","CSC & Banking"],["AEPS Balance Enquiry","CSC & Banking"],["AEPS Mini Statement","CSC & Banking"],["Bank Account Opening","CSC & Banking"],["Money Transfer","CSC & Banking"],["Vehicle RC Download","CSC & Banking"],["Two Wheeler Insurance","CSC & Banking"],["Four Wheeler Insurance","CSC & Banking"],["Life Insurance","CSC & Banking"],["Health Insurance","CSC & Banking"],["Scholarship Application","CSC & Banking"],["Government Job Application","CSC & Banking"],["College Admission Form","CSC & Banking"],["ITI Admission Form","CSC & Banking"],["Electricity Bill Payment","CSC & Banking"],["Mobile Recharge","CSC & Banking"],["DTH Recharge","CSC & Banking"],["FASTag Recharge","CSC & Banking"],["Udyam Registration","CSC & Banking"],["GST Registration","CSC & Banking"],["FSSAI Registration","CSC & Banking"],["Aadhaar Verify","Aadhaar Center"],["Aadhaar Download / e-Aadhaar","Aadhaar Center"],["Other work",""]],"slots":{"Aadhaar Center":[["11 AM - 12 PM",12],["12 PM - 1 PM",13],["1 PM - 2 PM",14],["2 PM - 3 PM",15],["3 PM - 4 PM",16]],"CSC & Banking":[["8 AM - 10 AM",10],["10 AM - 12 PM",12],["12 PM - 2 PM",14],["2 PM - 4 PM",16],["4 PM - 6 PM",18],["6 PM - 8 PM",20]]},"closedDays":{"Aadhaar Center":[0],"CSC & Banking":[]},"relay":"https://ntfy.sh/pcc-c4f02e8111fb90e9fd2b5502","publicKey":"MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA0fCBGZfHmxpUnzDc4gkltPDcilB5qzYJuVkfMoBXBr6hn8JVaBZ1CNX9FYq9x27LXiydyoXLPtGkq+6klNkM1CdXpob9ISe5spG6JeMLNQpsr4GrI9todNgFO8egjU3L0aoXONW6jVmbTcqb9aIZNXZ+zaRUgB7TeG+zsTdEf+fpAowU8hsqxyo4aG2WE+5d1B6nq7shMpb+GFdxOrJvN+yIXeN/B5smdBbIR7s/cPgCwsO5j2Tr1ESkhhXsJySsGeOp1bif9viLFYN79kr+BK409iAdjXixf32cYHZ4+gy5UNYzI6R67N54ucRhqTAE6gBicGfaJ5UCZEtGt3CMeQIDAQAB","googleForm":"https://docs.google.com/forms/d/e/1FAIpQLSeuX2K1yiE_TTayfKjo8WQUCEHyMAq7r0XWylgbAVeeisdMJw/formResponse","googleEntry":"entry.1804072904","chat":{"name":"PANKAJ CHOICE CENTER","bot":"Meena AI","owner":"Pankaj ji","mobile":"8770882942","formOn":true,"off":[],"pages":{"appointment":"appointment.html"},"services":[{"n":"Aadhaar Mobile Number Update","rate":"","place":"Aadhaar Center","docs":["Aadhaar Number","Biometric Verification","Mobile Number","Aadhaar Holder's Physical Presence"]},{"n":"Aadhaar Name Update","rate":"","place":"Aadhaar Center","docs":["Aadhaar Card","Proof of Identity (POI)","Marksheet","Marriage Certificate","Birth Certificate"]},{"n":"PAN Card","rate":"","place":"CSC & Banking","docs":["Aadhaar Card","Birth Certificate"]},{"n":"Aadhaar Date of Birth Update","rate":"","place":"Aadhaar Center","docs":["Aadhaar Number","Valid Date of Birth Proof"]},{"n":"Aadhaar Biometric Update","rate":"","place":"Aadhaar Center","docs":["Aadhaar Number","Aadhaar Holder's Physical Presence"]},{"n":"Aadhaar Seeding in Bank Account (DBT / NPCI)","rate":"","place":"CSC & Banking","docs":["Bank Passbook","Aadhaar Card","Mobile Number"]},{"n":"Learner License (LL)","rate":"","place":"CSC & Banking","docs":["Aadhaar Card (with linked mobile number)","Passport Size Photo","Signature","Age Proof (10th Marksheet) if full date of birth is not on Aadhaar","Above 40 years: Medical Form 1A"]},{"n":"Driving License (DL)","rate":"","place":"CSC & Banking","docs":["Learner License (at least 30 days old","within 6 months)","Aadhaar Card","Vehicle for Driving Test"]},{"n":"DL Renewal","rate":"","place":"CSC & Banking","docs":["Old DL","Aadhaar Card","Passport Size Photo","Signature","Above 40 years: Medical Form 1A"]},{"n":"Duplicate DL / DL Address Change","rate":"","place":"CSC & Banking","docs":["DL Copy or DL Number","Aadhaar Card","If lost: FIR / Police Report"]},{"n":"RC Transfer (Vehicle Ownership Change)","rate":"","place":"CSC & Banking","docs":["RC","Insurance","PUC","Form 29 and 30 (signed by both)","Aadhaar of Buyer and Seller"]},{"n":"Check / Pay Challan","rate":"","place":"CSC & Banking","docs":["Vehicle Number or DL Number"]},{"n":"PAN Card Correction","rate":"","place":"CSC & Banking","docs":["Existing PAN Card","Aadhaar Card","Name / Date of Birth Proof","Supporting Document for Correction","Mobile Number","Email ID"]},{"n":"PAN Card Reprint","rate":"","place":"CSC & Banking","docs":["PAN Number","Aadhaar Card","Registered Mobile Number"]},{"n":"PAN Card Name Change","rate":"","place":"CSC & Banking","docs":["Existing PAN Card","Aadhaar Card","Name Change Supporting Document","Marriage Certificate (if applicable)"]},{"n":"PAN Card Date of Birth Correction","rate":"","place":"CSC & Banking","docs":["Existing PAN Card","Aadhaar Card","Birth Certificate / 10th Marksheet / Valid DOB Proof"]},{"n":"New Voter ID Registration","rate":"","place":"CSC & Banking","docs":["Aadhaar Card","Passport Size Photograph","Age Proof","Address Proof","Mobile Number"]},{"n":"Voter ID Correction","rate":"","place":"CSC & Banking","docs":["Existing Voter ID / EPIC Number","Aadhaar Card","Relevant Supporting Document"]},{"n":"New PAN Card Application","rate":"","place":"CSC & Banking","docs":["Aadhaar Card","Aadhaar Linked Mobile Number","Passport Size Photograph (if required)","Email ID"]},{"n":"New Aadhaar Enrollment","rate":"","place":"Aadhaar Center","docs":["Proof of Identity (POI)","Proof of Address (POA)","Proof of Date of Birth (where required)"]},{"n":"Aadhaar Address Update","rate":"","place":"Aadhaar Center","docs":["Aadhaar Number","Valid Proof of Address (POA)"]},{"n":"Voter ID Address Change","rate":"","place":"CSC & Banking","docs":["Existing Voter ID","New Address Proof","Mobile Number"]},{"n":"Voter ID Download","rate":"","place":"CSC & Banking","docs":["EPIC Number","Registered Mobile Number (if required)"]},{"n":"Income Certificate","rate":"","place":"CSC & Banking","docs":["Aadhaar Card","Samagra ID","Ration Card","Income Declaration / Income Proof","Passport Size Photograph"]},{"n":"Caste Certificate","rate":"","place":"CSC & Banking","docs":["Aadhaar Card","Samagra ID","Father's Caste Certificate (if available)","Family Caste Certificate (if available)","Residence Proof","Passport Size Photograph"]},{"n":"Domicile Certificate","rate":"","place":"CSC & Banking","docs":["Aadhaar Card","Samagra ID","Birth Certificate / 10th Marksheet","Residence Proof","Passport Size Photograph"]},{"n":"Birth Certificate","rate":"","place":"CSC & Banking","docs":["Hospital Birth Record","Parents' Aadhaar Card","Birth Discharge Slip","Address Proof"]},{"n":"Death Certificate","rate":"","place":"CSC & Banking","docs":["Medical Death Certificate / Hospital Record","Deceased Person's Details","Applicant's Aadhaar Card","Address Details"]},{"n":"New e-Shram Card Registration","rate":"","place":"CSC & Banking","docs":["Aadhaar Card","Aadhaar Linked Mobile Number","Bank Passbook","Bank Account Number","IFSC Code"]},{"n":"Ayushman Bharat Card","rate":"","place":"CSC & Banking","docs":["Aadhaar Card","Ration Card / Family ID","Samagra ID (where applicable)","Registered Mobile Number"]},{"n":"PM Kisan Registration","rate":"","place":"CSC & Banking","docs":["Aadhaar Card","Bank Passbook","Land Records (Khasra / Khatauni)","Mobile Number"]},{"n":"Pension Scheme Registration","rate":"","place":"CSC & Banking","docs":["Aadhaar Card","Samagra ID","Bank Passbook","Age Proof","Relevant Eligibility Documents"]},{"n":"UDID Card Registration","rate":"","place":"CSC & Banking","docs":["Aadhaar Card","Passport Size Photograph","Disability Certificate / Medical Records","Mobile Number"]},{"n":"AEPS Cash Withdrawal","rate":"","place":"CSC & Banking","docs":["Aadhaar Number","Aadhaar Linked Bank Account","Biometric Authentication"]},{"n":"AEPS Balance Enquiry","rate":"","place":"CSC & Banking","docs":["Aadhaar Number","Biometric Authentication"]},{"n":"AEPS Mini Statement","rate":"","place":"CSC & Banking","docs":["Aadhaar Number","Biometric Authentication"]},{"n":"Bank Account Opening","rate":"","place":"CSC & Banking","docs":["Aadhaar Card","PAN Card / Form 60","Passport Size Photograph","Mobile Number","Bank KYC Documents"]},{"n":"Money Transfer","rate":"","place":"CSC & Banking","docs":["Sender's KYC Details","Receiver's Name","Bank Account Number","IFSC Code"]},{"n":"Vehicle RC Download","rate":"","place":"CSC & Banking","docs":["Vehicle Registration Number","Chassis Number (if required)","Registered Mobile Number"]},{"n":"Two Wheeler Insurance","rate":"","place":"CSC & Banking","docs":["Vehicle RC","Existing Insurance Policy (if available)","Vehicle Registration Number"]},{"n":"Four Wheeler Insurance","rate":"","place":"CSC & Banking","docs":["Vehicle RC","Existing Insurance Policy","Vehicle Details"]},{"n":"Life Insurance","rate":"","place":"CSC & Banking","docs":["Aadhaar Card","PAN Card","Passport Size Photograph","Bank Details","Medical Details (if required)"]},{"n":"Health Insurance","rate":"","place":"CSC & Banking","docs":["Aadhaar Card","PAN Card","Age Proof","Medical History (if required)"]},{"n":"Scholarship Application","rate":"","place":"CSC & Banking","docs":["Aadhaar Card","Samagra ID","Caste Certificate","Income Certificate","Domicile Certificate","Previous Marksheet","Bank Passbook","Passport Size Photograph"]},{"n":"Government Job Application","rate":"","place":"CSC & Banking","docs":["Aadhaar Card","10th Marksheet","12th Marksheet","Graduation Marksheet (if required)","Caste Certificate (if applicable)","Passport Size Photograph","Signature","Mobile Number","Email ID"]},{"n":"College Admission Form","rate":"","place":"CSC & Banking","docs":["10th Marksheet","12th Marksheet","Aadhaar Card","Passport Size Photograph","Transfer Certificate (if required)"]},{"n":"ITI Admission Form","rate":"","place":"CSC & Banking","docs":["10th Marksheet","Aadhaar Card","Passport Size Photograph","Caste Certificate (if applicable)","Domicile Certificate (if asked)"]},{"n":"Electricity Bill Payment","rate":"","place":"CSC & Banking","docs":["Consumer Number"]},{"n":"Mobile Recharge","rate":"","place":"CSC & Banking","docs":["Mobile Number","Operator Name","Recharge Plan"]},{"n":"DTH Recharge","rate":"","place":"CSC & Banking","docs":["Customer ID","DTH Operator Name","Recharge Plan"]},{"n":"FASTag Recharge","rate":"","place":"CSC & Banking","docs":["Vehicle Number / FASTag ID","Registered Mobile Number (if required)"]},{"n":"Udyam Registration","rate":"","place":"CSC & Banking","docs":["Aadhaar Card","PAN Card","Business Name","Business Address","Bank Details","Mobile Number"]},{"n":"GST Registration","rate":"","place":"CSC & Banking","docs":["PAN Card","Aadhaar Card","Business Address Proof","Bank Details","Photograph","Business Details"]},{"n":"FSSAI Registration","rate":"","place":"CSC & Banking","docs":["Aadhaar Card / PAN Card","Business Address Proof","Passport Size Photograph","Business Details","Food Business Details"]},{"n":"Aadhaar Verify","rate":"","place":"Aadhaar Center","docs":["Aadhaar Number (12 digits)","Mobile linked to Aadhaar (for OTP","if required)","You can also check it yourself: https://myaadhaar.uidai.gov.in/verifyAadhaar"]},{"n":"Aadhaar Download / e-Aadhaar","rate":"","place":"Aadhaar Center","docs":["Aadhaar Number or Enrolment ID (EID)","Mobile linked to Aadhaar (an OTP will come)","You can also do it yourself: https://myaadhaar.uidai.gov.in/genricDownloadAadhaar"]}],"places":[{"label":"Aadhaar Center","addr":"Near Gram Panchayat Bhawan, PHC Ratanpur, Khadgawan, MCB, Chhattisgarh 497449","time":"11 AM - 4 PM (working days only)","map":"https://cgpankaj22.github.io/map/?l=23.044491,82.421266&n=PANKAJ%20CHOICE%20CENTER%20-%20Aadhaar%20Center&g=https%3A%2F%2Fmaps.app.goo.gl%2FaV6kPJq8osmVw9SH9"},{"label":"CSC & Banking","addr":"Jilda, Koriya, Chhattisgarh 497449","time":"8 AM - 8 PM (daily, all days)","map":"https://cgpankaj22.github.io/map/?l=23.050682,82.475751&n=PANKAJ%20CHOICE%20CENTER%20-%20CSC%20%26%20Banking&g=https%3A%2F%2Fmaps.app.goo.gl%2FBehq2WphZaYCAGHP6"}]},"fest":[{"d":"2026-12-18","n":"Guru Ghasidas Jayanti","h":"गुरु घासीदास जयंती","hi":"गुरु घासीदास जयंती की हार्दिक शुभकामनाएँ! मनखे-मनखे एक समान।","en":"Warm wishes on Guru Ghasidas Jayanti! All humans are equal.","img":"https://images.pexels.com/photos/40990286/pexels-photo-40990286.jpeg?auto=compress&cs=tinysrgb&w=1200"},{"d":"2026-12-25","n":"Christmas","h":"क्रिसमस","hi":"क्रिसमस की हार्दिक शुभकामनाएँ!","en":"Merry Christmas! Warm wishes to you and your family.","img":"https://images.pexels.com/photos/724375/pexels-photo-724375.jpeg?auto=compress&cs=tinysrgb&w=1200"},{"d":"2027-01-01","n":"New Year","h":"नववर्ष","hi":"नववर्ष की हार्दिक शुभकामनाएँ! नया साल आपके लिए सुख, समृद्धि और सफलता लेकर आए।","en":"Happy New Year! May the new year bring you happiness, prosperity and success.","img":"https://images.pexels.com/photos/949592/pexels-photo-949592.jpeg?auto=compress&cs=tinysrgb&w=1200"},{"d":"2027-01-15","n":"Makar Sankranti","h":"मकर संक्रांति","hi":"मकर संक्रांति की हार्दिक शुभकामनाएँ! तिल-गुड़ की मिठास जीवन में बनी रहे।","en":"Happy Makar Sankranti! May the sweetness of til-gud always fill your life.","img":"https://images.pexels.com/photos/30333344/pexels-photo-30333344.jpeg?auto=compress&cs=tinysrgb&w=1200"},{"d":"2027-01-22","n":"Cherchera","h":"छेरछेरा पुन्नी","hi":"छेरछेरा पुन्नी की गाड़ा-गाड़ा बधाई! दान का यह पर्व सबके घर अन्न-धन भर दे।","en":"Happy Cherchera! May this festival of giving fill every home with plenty.","img":"https://images.pexels.com/photos/36517201/pexels-photo-36517201.jpeg?auto=compress&cs=tinysrgb&w=1200"},{"d":"2027-01-26","n":"Republic Day","h":"गणतंत्र दिवस","hi":"गणतंत्र दिवस की हार्दिक शुभकामनाएँ! जय हिंद।","en":"Happy Republic Day! Jai Hind.","img":"https://images.pexels.com/photos/39054646/pexels-photo-39054646.jpeg?auto=compress&cs=tinysrgb&w=1200"},{"d":"2027-02-11","n":"Vasant Panchami","h":"वसंत पंचमी","hi":"वसंत पंचमी की हार्दिक शुभकामनाएँ! माँ सरस्वती आपको ज्ञान और सफलता दें।","en":"Happy Vasant Panchami! May Maa Saraswati bless you with wisdom and success.","img":"https://images.pexels.com/photos/30684596/pexels-photo-30684596.jpeg?auto=compress&cs=tinysrgb&w=1200"},{"d":"2027-02-20","n":"Maghi Punni","h":"माघी पुन्नी","hi":"माघी पुन्नी की हार्दिक शुभकामनाएँ! राजिम मेला और पवित्र स्नान की बधाई।","en":"Happy Maghi Punni! Best wishes for the Rajim Mela and the holy dip.","img":"https://images.pexels.com/photos/31072582/pexels-photo-31072582.jpeg?auto=compress&cs=tinysrgb&w=1200"},{"d":"2027-03-06","n":"Maha Shivratri","h":"महाशिवरात्रि","hi":"महाशिवरात्रि की हार्दिक शुभकामनाएँ! हर हर महादेव।","en":"Happy Maha Shivratri! Har Har Mahadev.","img":"https://images.pexels.com/photos/34485083/pexels-photo-34485083.jpeg?auto=compress&cs=tinysrgb&w=1200"},{"d":"2027-03-10","n":"Eid","h":"ईद-उल-फ़ितर","hi":"ईद मुबारक! आपको और आपके परिवार को ईद की हार्दिक शुभकामनाएँ।","en":"Eid Mubarak! Warm wishes to you and your family.","img":"https://images.pexels.com/photos/31415226/pexels-photo-31415226.jpeg?auto=compress&cs=tinysrgb&w=1200"},{"d":"2027-03-22","n":"Holi","h":"होली","hi":"होली की हार्दिक शुभकामनाएँ! रंगों का यह त्योहार आपके जीवन में खुशियाँ भर दे।","en":"Happy Holi! May this festival of colours fill your life with joy.","img":"https://images.pexels.com/photos/3367460/pexels-photo-3367460.jpeg?auto=compress&cs=tinysrgb&w=1200"},{"d":"2027-04-07","n":"Navratri","h":"नवरात्रि","hi":"नवरात्रि की हार्दिक शुभकामनाएँ! माँ दुर्गा आप पर सदा कृपा बनाए रखें।","en":"Happy Navratri! May Maa Durga always bless you.","img":"https://images.pexels.com/photos/17264037/pexels-photo-17264037.jpeg?auto=compress&cs=tinysrgb&w=1200"},{"d":"2027-04-15","n":"Ram Navami","h":"राम नवमी","hi":"राम नवमी की हार्दिक शुभकामनाएँ! जय श्री राम।","en":"Happy Ram Navami! Jai Shri Ram.","img":"https://images.pexels.com/photos/15902534/pexels-photo-15902534.jpeg?auto=compress&cs=tinysrgb&w=1200"},{"d":"2027-04-19","n":"Mahavir Jayanti","h":"महावीर जयंती","hi":"महावीर जयंती की हार्दिक शुभकामनाएँ! अहिंसा परमो धर्मः।","en":"Happy Mahavir Jayanti!","img":"https://images.pexels.com/photos/30647799/pexels-photo-30647799.jpeg?auto=compress&cs=tinysrgb&w=1200"},{"d":"2027-05-09","n":"Akti","h":"अक्ती","hi":"अक्ती (अक्षय तृतीया) की हार्दिक शुभकामनाएँ! आपके घर सुख-समृद्धि अक्षय रहे।","en":"Happy Akti (Akshaya Tritiya)! May your prosperity never end.","img":"https://images.pexels.com/photos/8442324/pexels-photo-8442324.jpeg?auto=compress&cs=tinysrgb&w=1200"},{"d":"2027-05-17","n":"Eid ul-Adha","h":"ईद-उल-अज़हा","hi":"ईद-उल-अज़हा मुबारक!","en":"Eid ul-Adha Mubarak!","img":"https://images.pexels.com/photos/34534741/pexels-photo-34534741.jpeg?auto=compress&cs=tinysrgb&w=1200"},{"d":"2027-05-20","n":"Buddha Purnima","h":"बुद्ध पूर्णिमा","hi":"बुद्ध पूर्णिमा की हार्दिक शुभकामनाएँ! आपका जीवन शांति और करुणा से भरा रहे।","en":"Happy Buddha Purnima! May your life be filled with peace and compassion.","img":"https://images.pexels.com/photos/2004030/pexels-photo-2004030.jpeg?auto=compress&cs=tinysrgb&w=1200"},{"d":"2027-07-18","n":"Guru Purnima","h":"गुरु पूर्णिमा","hi":"गुरु पूर्णिमा की हार्दिक शुभकामनाएँ!","en":"Happy Guru Purnima!","img":"https://images.pexels.com/photos/31185780/pexels-photo-31185780.jpeg?auto=compress&cs=tinysrgb&w=1200"},{"d":"2027-08-02","n":"Hareli","h":"हरेली तिहार","hi":"हरेली तिहार की गाड़ा-गाड़ा बधाई! खेत-खलिहान सदा हरे-भरे रहें।","en":"Happy Hareli! May our farms and fields always stay green.","img":"https://images.pexels.com/photos/39012019/pexels-photo-39012019.jpeg?auto=compress&cs=tinysrgb&w=1200"},{"d":"2027-08-15","n":"Independence Day & Milad-un-Nabi","h":"स्वतंत्रता दिवस और मिलाद-उन-नबी","hi":"स्वतंत्रता दिवस की हार्दिक शुभकामनाएँ! जय हिंद। ईद मिलाद-उन-नबी मुबारक!","en":"Happy Independence Day! Jai Hind. Eid Milad-un-Nabi Mubarak!","img":"https://images.pexels.com/photos/39054646/pexels-photo-39054646.jpeg?auto=compress&cs=tinysrgb&w=1200"},{"d":"2027-08-17","n":"Raksha Bandhan","h":"रक्षाबंधन","hi":"रक्षाबंधन की हार्दिक शुभकामनाएँ! भाई-बहन का यह पवित्र बंधन सदा मजबूत रहे।","en":"Happy Raksha Bandhan! May this sacred bond always stay strong.","img":"https://images.pexels.com/photos/38036019/pexels-photo-38036019.jpeg?auto=compress&cs=tinysrgb&w=1200"},{"d":"2027-08-18","n":"Bhojli","h":"भोजली तिहार","hi":"भोजली तिहार की हार्दिक शुभकामनाएँ! मितानी का यह पवित्र बंधन सदा बना रहे।","en":"Happy Bhojli! May the sacred bond of friendship always stay strong.","img":"https://images.pexels.com/photos/39413005/pexels-photo-39413005.jpeg?auto=compress&cs=tinysrgb&w=1200"},{"d":"2027-08-23","n":"Kamarchhath","h":"कमरछठ","hi":"कमरछठ (हलषष्ठी) की हार्दिक शुभकामनाएँ! सबकी संतान सदा सुखी और स्वस्थ रहे।","en":"Happy Kamarchhath! May all children stay happy and healthy.","img":"https://images.pexels.com/photos/32575092/pexels-photo-32575092.jpeg?auto=compress&cs=tinysrgb&w=1200"},{"d":"2027-08-25","n":"Janmashtami","h":"जन्माष्टमी","hi":"श्री कृष्ण जन्माष्टमी की हार्दिक शुभकामनाएँ! जय श्री कृष्ण।","en":"Happy Janmashtami! Jai Shri Krishna.","img":"https://images.pexels.com/photos/30816806/pexels-photo-30816806.jpeg?auto=compress&cs=tinysrgb&w=1200"},{"d":"2027-08-31","n":"Pola","h":"पोरा तिहार","hi":"पोरा तिहार की गाड़ा-गाड़ा बधाई! आपके घर-खेत में सदा सुख-समृद्धि बनी रहे।","en":"Happy Pola! May your home and fields always be blessed with prosperity.","img":"https://images.pexels.com/photos/36779017/pexels-photo-36779017.jpeg?auto=compress&cs=tinysrgb&w=1200"},{"d":"2027-09-03","n":"Teeja","h":"तीजा तिहार","hi":"तीजा तिहार की हार्दिक शुभकामनाएँ! माँ पार्वती सबका सुहाग अमर रखें।","en":"Happy Teeja! May Maa Parvati bless every family.","img":"https://images.pexels.com/photos/30370332/pexels-photo-30370332.jpeg?auto=compress&cs=tinysrgb&w=1200"},{"d":"2027-09-04","n":"Ganesh Chaturthi","h":"गणेश चतुर्थी","hi":"गणेश चतुर्थी की हार्दिक शुभकामनाएँ! गणपति बप्पा मोरया।","en":"Happy Ganesh Chaturthi! Ganpati Bappa Morya.","img":"https://images.pexels.com/photos/35692105/pexels-photo-35692105.jpeg?auto=compress&cs=tinysrgb&w=1200"},{"d":"2027-09-11","n":"Karma Tihar","h":"करमा तिहार","hi":"करमा तिहार की हार्दिक शुभकामनाएँ! करम देव सबके घर खुशहाली लाएँ।","en":"Happy Karma Tihar! May Karam Dev bring happiness to every home.","img":"https://images.pexels.com/photos/37101083/pexels-photo-37101083.jpeg?auto=compress&cs=tinysrgb&w=1200"},{"d":"2027-09-30","n":"Navratri","h":"नवरात्रि","hi":"नवरात्रि की हार्दिक शुभकामनाएँ! माँ दुर्गा आप पर सदा कृपा बनाए रखें।","en":"Happy Navratri! May Maa Durga always bless you.","img":"https://images.pexels.com/photos/17264037/pexels-photo-17264037.jpeg?auto=compress&cs=tinysrgb&w=1200"},{"d":"2027-10-02","n":"Gandhi Jayanti","h":"गांधी जयंती","hi":"गांधी जयंती की हार्दिक शुभकामनाएँ।","en":"Warm wishes on Gandhi Jayanti.","img":"https://images.pexels.com/photos/38636287/pexels-photo-38636287.jpeg?auto=compress&cs=tinysrgb&w=1200"},{"d":"2027-10-09","n":"Dussehra","h":"दशहरा","hi":"विजयादशमी (दशहरा) की हार्दिक शुभकामनाएँ! बुराई पर अच्छाई की जीत का यह पर्व मंगलमय हो।","en":"Happy Dussehra! May good always win over evil.","img":"https://images.pexels.com/photos/40428328/pexels-photo-40428328.jpeg?auto=compress&cs=tinysrgb&w=1200"},{"d":"2027-10-18","n":"Karwa Chauth","h":"करवा चौथ","hi":"करवा चौथ की हार्दिक शुभकामनाएँ!","en":"Happy Karwa Chauth!","img":"https://images.pexels.com/photos/40798844/pexels-photo-40798844.jpeg?auto=compress&cs=tinysrgb&w=1200"},{"d":"2027-10-29","n":"Diwali","h":"दीपावली","hi":"दीपावली की हार्दिक शुभकामनाएँ! माँ लक्ष्मी आपके घर सुख, समृद्धि और खुशियाँ लाएँ।","en":"Happy Diwali! May Goddess Lakshmi bless your home with joy and prosperity.","img":"https://images.pexels.com/photos/37650548/pexels-photo-37650548.jpeg?auto=compress&cs=tinysrgb&w=1200"},{"d":"2027-10-30","n":"Govardhan Puja","h":"गोवर्धन पूजा","hi":"गोवर्धन पूजा की हार्दिक शुभकामनाएँ!","en":"Happy Govardhan Puja!","img":"https://images.pexels.com/photos/26390669/pexels-photo-26390669.jpeg?auto=compress&cs=tinysrgb&w=1200"},{"d":"2027-10-31","n":"Bhai Dooj","h":"भाई दूज","hi":"भाई दूज की हार्दिक शुभकामनाएँ! भाई-बहन का प्यार सदा बना रहे।","en":"Happy Bhai Dooj! May the love between brothers and sisters always stay strong.","img":"https://images.pexels.com/photos/38036019/pexels-photo-38036019.jpeg?auto=compress&cs=tinysrgb&w=1200"},{"d":"2027-11-01","n":"Chhattisgarh Rajyotsava","h":"छत्तीसगढ़ राज्योत्सव","hi":"छत्तीसगढ़ राज्योत्सव की हार्दिक शुभकामनाएँ! जय जोहार, जय छत्तीसगढ़।","en":"Happy Chhattisgarh Rajyotsava! Jai Johar, Jai Chhattisgarh.","img":"https://images.pexels.com/photos/36517201/pexels-photo-36517201.jpeg?auto=compress&cs=tinysrgb&w=1200"},{"d":"2027-11-04","n":"Chhath Puja","h":"छठ पूजा","hi":"छठ पूजा की हार्दिक शुभकामनाएँ! छठी मैया आपकी हर मनोकामना पूरी करें।","en":"Happy Chhath Puja! May Chhathi Maiya fulfil all your wishes.","img":"https://images.pexels.com/photos/34481838/pexels-photo-34481838.jpeg?auto=compress&cs=tinysrgb&w=1200"},{"d":"2027-11-14","n":"Guru Nanak Jayanti","h":"गुरु नानक जयंती","hi":"गुरु नानक जयंती और कार्तिक पूर्णिमा की हार्दिक शुभकामनाएँ!","en":"Happy Guru Nanak Jayanti and Kartik Purnima!","img":"https://images.pexels.com/photos/31617840/pexels-photo-31617840.jpeg?auto=compress&cs=tinysrgb&w=1200"},{"d":"2027-12-18","n":"Guru Ghasidas Jayanti","h":"गुरु घासीदास जयंती","hi":"गुरु घासीदास जयंती की हार्दिक शुभकामनाएँ! मनखे-मनखे एक समान।","en":"Warm wishes on Guru Ghasidas Jayanti! All humans are equal.","img":"https://images.pexels.com/photos/40990286/pexels-photo-40990286.jpeg?auto=compress&cs=tinysrgb&w=1200"},{"d":"2027-12-25","n":"Christmas","h":"क्रिसमस","hi":"क्रिसमस की हार्दिक शुभकामनाएँ!","en":"Merry Christmas! Warm wishes to you and your family.","img":"https://images.pexels.com/photos/724375/pexels-photo-724375.jpeg?auto=compress&cs=tinysrgb&w=1200"},{"d":"2028-01-01","n":"New Year","h":"नववर्ष","hi":"नववर्ष की हार्दिक शुभकामनाएँ! नया साल आपके लिए सुख, समृद्धि और सफलता लेकर आए।","en":"Happy New Year! May the new year bring you happiness, prosperity and success.","img":"https://images.pexels.com/photos/949592/pexels-photo-949592.jpeg?auto=compress&cs=tinysrgb&w=1200"},{"d":"2028-01-12","n":"Cherchera","h":"छेरछेरा पुन्नी","hi":"छेरछेरा पुन्नी की गाड़ा-गाड़ा बधाई! दान का यह पर्व सबके घर अन्न-धन भर दे।","en":"Happy Cherchera! May this festival of giving fill every home with plenty.","img":"https://images.pexels.com/photos/36517201/pexels-photo-36517201.jpeg?auto=compress&cs=tinysrgb&w=1200"}],"open":{"places":[{"key":"aadhaar","label":"Aadhaar Center","hrs":[11,16],"off":{"2026-12-13":"Sunday","2026-12-20":"Sunday","2026-12-25":"Government holiday: Christmas","2026-12-27":"Sunday","2027-01-03":"Sunday","2027-01-10":"Sunday","2027-01-17":"Sunday","2027-01-24":"Sunday","2027-01-26":"Government holiday: Republic Day","2027-01-31":"Sunday","2027-02-07":"Sunday"}},{"key":"csc","label":"CSC & Banking","hrs":[8,20],"off":{}}],"notice":null}}</script>
 <script>
 // Website ka saajha hissa: dukaan ki jaankari (site-config) aur sandesh bhejne ka taala-band raasta.
-// Do raaste: (1) ntfy relay (turant, 12 ghante tak), (2) Google Form (hamesha ke liye; PC band ho to bhi).
+// Raaste: (0) seedha bot ka tunnel (w.json se link; ntfy ki seema par bhi), (1) ntfy relay (turant, 12 ghante tak),
+// (2) Google Form (hamesha ke liye; PC band ho to bhi).
 // Bot dono ko padhta hai, ek hi sandesh do baar nahi ginta (rid se). Form aur chat bot dono yahi use karte hain.
 // Suraksha: koi doosri site hamari website ko chhupe frame me khol kar click na karwa sake (clickjacking)
 (function () {
@@ -1843,6 +1910,83 @@
     if (!C.relay) return Promise.resolve(false);
     return fetch(C.relay, { method: 'POST', body: body }).then(function (r) { return r.ok; }, function () { return false; });
   }
+  // ---- Seedha raasta: bot ka Cloudflare tunnel (ntfy ki roz ki seema par bhi chale). Link w.json se (isi website par) ----
+  var WJ_MAX_AGE = 12 * 3600000;
+  var direct = { u: '', p: null, bad: 0 };
+  function wjUrl() { return (/\/hi\/[^\/]*$/.test(location.pathname) ? '../' : '') + 'w.json?t=' + Date.now(); }
+  /** Abhi ka tunnel link ('' = nahi / purana). Ek baar laate hain; fail ho to 2 minute baad dobara */
+  function directUrl() {
+    if (!C.relay || !window.fetch) return Promise.resolve('');
+    if (direct.p && !(direct.bad && Date.now() - direct.bad > 120000)) return direct.p;
+    direct.bad = 0;
+    direct.p = fetch(wjUrl(), { cache: 'no-store', credentials: 'omit' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      var ok = j && /^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/.test(String(j.u)) && Date.now() - Number(j.at) < WJ_MAX_AGE;
+      direct.u = ok ? j.u : '';
+      return direct.u;
+    }).catch(function () { direct.u = ''; return ''; });
+    return direct.p;
+  }
+  function withTimeout(ms) { var c = window.AbortController ? new AbortController() : null; if (c) setTimeout(function () { c.abort(); }, ms); return c ? c.signal : undefined; }
+  /** Bot ko seedhe (tunnel) bhejo. true = bot ne le liya */
+  async function toDirect(body) {
+    var u = await directUrl();
+    if (!u) return false;
+    try {
+      var r = await fetch(u + '/w/in', { method: 'POST', body: body, headers: { 'Content-Type': 'text/plain' }, credentials: 'omit', referrerPolicy: 'no-referrer', signal: withTimeout(15000) });
+      if (!r.ok) { if (r.status !== 429) direct.bad = Date.now(); return false; }
+      return true;
+    } catch (e) { direct.bad = Date.now(); return false; }
+  }
+  /** Pehle seedha, na chale to ntfy relay */
+  async function toBot(body) { return (await toDirect(body)) || toRelay(body); }
+  /**
+   * Chat (rt) ke jawab suno: dono raaste saath (seedha tunnel long-poll + ntfy SSE). Ek hi jawab do baar aaye
+   * (lifafe ki pehchan i / iv se) to ek hi baar. EventSource jaisa: .onmessage({ data }) aur .close()
+   */
+  function listen(rt) {
+    var L = { onmessage: null, closed: false, es: null, seen: {} };
+    function emit(msg) {
+      if (L.closed) return;
+      var id = msg; try { var x = JSON.parse(msg); id = x.i || x.iv || msg; } catch (e) { /* jaisa hai */ }
+      if (L.seen[id]) return;
+      L.seen[id] = 1;
+      if (L.onmessage) L.onmessage({ data: JSON.stringify({ event: 'message', message: msg }) });
+    }
+    if (C.relay && window.EventSource) {
+      try {
+        L.es = new EventSource(new URL(C.relay).origin + '/' + rt + '/sse');
+        L.es.onmessage = function (e) { var m; try { m = JSON.parse(e.data); } catch (err) { return; } if (m.event && m.event !== 'message') return; if (typeof m.message === 'string') emit(m.message); };
+      } catch (e) { L.es = null; }
+    }
+    L.ready = directUrl().then(function (u) {
+      if (!u || L.closed) return;
+      var since = 0, fails = 0;
+      (async function loop() {
+        while (!L.closed && fails < 6) {
+          try {
+            var r = await fetch(u + '/w/out/' + rt + '?since=' + since, { cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer', signal: withTimeout(35000) });
+            if (!r.ok) throw new Error(String(r.status));
+            var j = await r.json();
+            fails = 0;
+            (j.items || []).forEach(function (it) { if (typeof it.m === 'string') emit(it.m); });
+            since = Number(j.last) || since;
+          } catch (e) { fails++; await new Promise(function (res) { setTimeout(res, 1500 * fails); }); }
+        }
+      })();
+    });
+    L.close = function () { L.closed = true; try { if (L.es) L.es.close(); } catch (e) { /* chhodo */ } };
+    return L;
+  }
+  /** Bot ki file (PDF): seedhe raaste se (ek baar milti hai), na mile to ntfy attachment se */
+  async function fetchFile(f) {
+    if (f.d && direct.u && /^\/w\/file\/[\w-]+\/[a-f0-9]+$/.test(f.d)) {
+      try { var r = await fetch(direct.u + f.d, { credentials: 'omit', referrerPolicy: 'no-referrer' }); if (r.ok) return r.arrayBuffer(); } catch (e) { /* ntfy se */ }
+    }
+    if (!f.url) throw new Error('File not found');
+    var r2 = await fetch(f.url, { credentials: 'omit', referrerPolicy: 'no-referrer' });
+    if (!r2.ok) throw new Error('File not found');
+    return r2.arrayBuffer();
+  }
   var loadedAt = Date.now();
   /**
    * Robot / baar-baar bhejna rokna: page khulte hi (3 second me) nahi;
@@ -1858,24 +2002,30 @@
     try { localStorage.setItem(key, JSON.stringify(list)); } catch (e) { /* chhodo */ }
     return true;
   }
+  /** Bina gine dekho: abhi bhej sakte hain? (PAN form badi file upload karne se pehle poochhta hai) */
+  function left(kind) {
+    var key = kind === 'chat' ? 'pccChat' : 'pccSent', max = kind === 'chat' ? 40 : 4, list = [];
+    try { list = JSON.parse(localStorage.getItem(key) || '[]').filter(function (t) { return Date.now() - t < 3600000; }); } catch (e) { list = []; }
+    return list.length < max;
+  }
   /** Sandesh bhejo (rid, ts apne aap). true = kam se kam ek raasta chala */
   async function send(f) {
     if (!C.publicKey || !allowed(f.type === 'chat' ? 'chat' : 'form')) return false;
     f.rid = f.rid || rid(); f.ts = Date.now();
     var body = await seal(f);
-    var res = await Promise.all([toRelay(body), toGoogle(body)]);
+    var res = await Promise.all([toBot(body), toGoogle(body)]);
     return res[0] || res[1];
   }
   function phoneOk(p) { var d = String(p).replace(/\D/g, ''); if (d.length === 12 && d.indexOf('91') === 0) d = d.slice(2); if (d.length === 11 && d[0] === '0') d = d.slice(1); return /^[6-9]\d{9}$/.test(d) ? d : ''; }
   function niceDate(d) { return new Date(d + 'T12:00:00').toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' }); }
   function waLink(text) { return 'https://wa.me/' + C.wa + (text ? '?text=' + encodeURIComponent(text) : ''); }
-  /** Live chat sirf relay se (Google Form dheema hai) */
+  /** Live chat: pehle seedha (tunnel), na chale to relay (Google Form dheema hai). false = dono fail */
   async function sendChat(f) {
     if (!C.publicKey || !C.relay || !allowed('chat')) return false;
     f.rid = rid(); f.ts = Date.now(); f.type = 'chat';
-    return toRelay(await seal(f));
+    return toBot(await seal(f));
   }
-  window.PCC = { C: C, send: send, sendChat: sendChat, b64: b64, unb64: unb64, relayOrigin: C.relay ? new URL(C.relay).origin : '', phoneOk: phoneOk, niceDate: niceDate, waLink: waLink, canSend: Boolean(C.publicKey && (C.relay || C.googleForm)) };
+  window.PCC = { C: C, send: send, sendChat: sendChat, left: left, listen: listen, fetchFile: fetchFile, directUrl: directUrl, b64: b64, unb64: unb64, relayOrigin: C.relay ? new URL(C.relay).origin : '', phoneOk: phoneOk, niceDate: niceDate, waLink: waLink, canSend: Boolean(C.publicKey && (C.relay || C.googleForm)) };
 })();
 
 // Abhi khula ya band: har kendra ka samay, chhutti aur aaj ki suchna (bharat ka samay, IST). Har minute taaza.
@@ -2161,7 +2311,7 @@
     live = { sid: code(), rt: 'pccr-' + hex(12), raw: raw, left: LIVE_SECS, joined: false, ended: false, name: who.name, phone: who.phone };
     live.key = await crypto.subtle.importKey('raw', raw, { name: 'AES-GCM' }, false, ['decrypt']);
     // Owner ka jawab isi raaste aata hai (sirf is browser ki chaabi se khulta hai)
-    live.es = new EventSource(P.relayOrigin + '/' + live.rt + '/sse');
+    live.es = P.listen(live.rt);
     live.es.onmessage = async function (e) {
       var m; try { m = JSON.parse(e.data); } catch (err) { return; }
       if (m.event && m.event !== 'message') return;
@@ -2173,6 +2323,7 @@
     };
     setBar('wait', F('⏳ Calling \u003cb>{0}\u003c/b>… \u003cspan class="cb-count">{1}s\u003c/span>\u003ci style="width:{2}%">\u003c/i>', D.owner, LIVE_SECS, 100));
     live.timer = setInterval(tick, 1000);
+    await live.es.ready; // seedha raasta (tunnel) sunna shuru, phir bhejo
     var ok = await P.sendChat({ sid: live.sid, rt: live.rt, k: P.b64(raw), name: live.name, phone: live.phone, text: firstText || '(The customer wants to talk to you)' });
     if (!ok) { clearInterval(live.timer); live.ended = true; bar.hidden = true; askOwner(firstText); return; }
     bot(F('📲 Your name and number have been sent to *{0}* on WhatsApp; we are calling them.\nMeanwhile, type your question 👇', D.owner));
@@ -2296,7 +2447,7 @@
     var raw = crypto.getRandomValues(new Uint8Array(32));
     var st = { sid: code(), rt: 'pccr-' + hex(12), done: false };
     var key = await crypto.subtle.importKey('raw', raw, { name: 'AES-GCM' }, false, ['decrypt']);
-    var es = new EventSource(P.relayOrigin + '/' + st.rt + '/sse');
+    var es = P.listen(st.rt);
     function finish() { st.done = true; clearTimeout(st.timer); try { es.close(); } catch (e) { /* chhodo */ } bar.hidden = true; }
     function fail() { finish(); bot('🙏 The PDF could not be fetched right now. Download it from here:', [{ label: '📄 Aadhaar Docs page', main: true, href: 'aadhaar.html' }, { label: '🏠 Menu', say: 'Menu', go: hello }]); }
     st.timer = setTimeout(function () { if (!st.done) fail(); }, 120000);
@@ -2311,6 +2462,7 @@
       bot(txt, (dl ? [{ label: '⬇️ PDF download', main: true, href: dl[1] }] : []).concat([{ label: '🪪 More forms', say: 'Aadhaar Documents', go: showAadhaarDocs }, { label: '🏠 Menu', say: 'Menu', go: hello }]));
     };
     setBar('wait', '📄 Fetching the PDF… (up to 1 minute)');
+    await es.ready;
     var ok = await P.sendChat({ sid: st.sid, rt: st.rt, k: P.b64(raw), text: PDF_NAME[kind] || kind, kind: kind, wa: wa || '', status: 'pdf' });
     if (!ok && !st.done) fail();
   }
@@ -2337,11 +2489,11 @@
   }
   function aadhaarVerifyStatic() {
     bot('✅ *Aadhaar Verify*\nCheck in 1 minute on the UIDAI site whether an Aadhaar number is genuine and active:\n\n1️⃣ Tap *"Open UIDAI Verify"* below\n2️⃣ Type the *12-digit Aadhaar number*\n3️⃣ Fill in the letters from the picture (CAPTCHA)\n4️⃣ Tap *Proceed*\n\n✅ If it is valid you will see *"Exists"*, with the age range, state and the last 3 digits of the mobile.\n❌ If not found, the Aadhaar may be deactivated: visit the shop and we will check it.\n\n🔒 Never share your OTP with anyone.',
-      [{ label: '🔎 Open UIDAI Verify', main: true, href: 'https://myaadhaar.uidai.gov.in/verifyAadhaar' }, aadhaarAtShop(), { label: '🏠 Menu', say: 'Menu', go: hello }]);
+      [{ label: '🔎 Open UIDAI Verify', main: true, href: 'https://myaadhaarbeta.uidai.gov.in/check-aadhaar-validity/en' }, aadhaarAtShop(), { label: '🏠 Menu', say: 'Menu', go: hello }]);
   }
   function aadhaarDownloadStatic() {
     bot('📥 *Aadhaar Download / e-Aadhaar*\nA *mobile number must be linked* to the Aadhaar (the OTP comes to it):\n\n1️⃣ Tap *"Open UIDAI Download"* below\n2️⃣ Choose and type the *Aadhaar number* (12 digits) or *Enrolment ID* (28 digits from the slip)\n3️⃣ Fill in the CAPTCHA and tap *Send OTP*\n4️⃣ Type the OTP received on the mobile, then *Verify & Download*\n\n🔑 PDF password: *first 4 letters of the name in CAPITALS* + *year of birth*\n   e.g. RAMESH, 1995 → *RAME1995*\n\n📱 Mobile not linked? Visit the shop: we will link the mobile or get it with biometrics.',
-      [{ label: '🔎 Open UIDAI Download', main: true, href: 'https://myaadhaar.uidai.gov.in/genricDownloadAadhaar' }, aadhaarAtShop(), { label: '🏠 Menu', say: 'Menu', go: hello }]);
+      [{ label: '🔎 Open UIDAI Download', main: true, href: 'https://myaadhaarbeta.uidai.gov.in/genericDownloadAadhaar/en' }, aadhaarAtShop(), { label: '🏠 Menu', say: 'Menu', go: hello }]);
   }
   // Aadhaar Verify / Download isi chat me: number -> (download: WhatsApp number) -> CAPTCHA photo -> (download: OTP) -> jawab / PDF WhatsApp par
   var ud = null;
@@ -2371,7 +2523,7 @@
     ud = { sid: code(), rt: 'pccr-' + hex(12), done: false, parts: {}, kind: kind };
     var st = ud;
     var key = await crypto.subtle.importKey('raw', raw, { name: 'AES-GCM' }, false, ['decrypt']);
-    var es = new EventSource(P.relayOrigin + '/' + st.rt + '/sse');
+    var es = P.listen(st.rt);
     function finish() { st.done = true; clearTimeout(st.timer); try { es.close(); } catch (e) { /* chhodo */ } bar.hidden = true; if (flow && /^ud/.test(flow.step)) flow = null; }
     function wait(secs) {
       clearTimeout(st.timer);
@@ -2411,6 +2563,7 @@
     };
     setBar('wait', '🔎 Opening the UIDAI site, CAPTCHA is on its way…');
     bot(F('🔎 Aadhaar: *{0}*\nFetching the CAPTCHA from the UIDAI site, please wait…', udMask(no)));
+    await es.ready;
     var ok = await P.sendChat({ sid: st.sid, rt: st.rt, k: P.b64(raw), text: no, kind: kind, wa: wa || '', status: 'uidai' });
     if (!ok && !st.done) { finish(); if (kind === 'verify') aadhaarVerifyStatic(); else aadhaarDownloadStatic(); }
   }
@@ -2436,7 +2589,7 @@
     var raw = crypto.getRandomValues(new Uint8Array(32));
     var st = { sid: code(), rt: 'pccr-' + hex(12), done: false };
     var key = await crypto.subtle.importKey('raw', raw, { name: 'AES-GCM' }, false, ['decrypt']);
-    var es = new EventSource(P.relayOrigin + '/' + st.rt + '/sse');
+    var es = P.listen(st.rt);
     function finish() { st.done = true; clearTimeout(st.timer); try { es.close(); } catch (e) { /* chhodo */ } bar.hidden = true; }
     st.timer = setTimeout(function () { if (st.done) return; finish(); fallback(); }, ST_SECS * 1000);
     es.onmessage = async function (e) {
@@ -2448,6 +2601,7 @@
     };
     setBar('wait', '🔎 Checking Aadhaar status with UIDAI… (up to 1 minute)');
     bot(F('🔎 Number received: *{0}*\nChecking the status with UIDAI, please wait…', num));
+    await es.ready;
     var ok = await P.sendChat({ sid: st.sid, rt: st.rt, k: P.b64(raw), text: num, status: 'aadhaar' });
     if (!ok && !st.done) { finish(); fallback(); }
   }
@@ -2482,11 +2636,10 @@
     // 15 minute baad browser ki yaad se bhi hata do
     setTimeout(function () { try { URL.revokeObjectURL(a.href); } catch (e) { /* chhodo */ } a.removeAttribute('href'); a.textContent = '🔒 The PDF has been removed from this chat (it is in your downloads)'; }, 15 * 60 * 1000);
   }
-  /** Relay se file laao aur chat ki chaabi se kholo */
+  /** File laao (pehle seedha tunnel se, na mile to relay se) aur chat ki chaabi se kholo */
   async function getFile(f, key) {
-    var r = await fetch(f.url, { credentials: 'omit', referrerPolicy: 'no-referrer' });
-    if (!r.ok) throw new Error('File not found');
-    var plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: new Uint8Array(P.unb64(f.iv)) }, key, await r.arrayBuffer());
+    var buf = await P.fetchFile(f);
+    var plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: new Uint8Array(P.unb64(f.iv)) }, key, buf);
     return new Blob([plain], { type: f.mime || 'application/pdf' });
   }
   function addImg(b64) {
@@ -2499,7 +2652,7 @@
     pan = { sid: code(), rt: 'pccr-' + hex(12), done: false, parts: {}, no: no };
     var st = pan;
     var key = await crypto.subtle.importKey('raw', raw, { name: 'AES-GCM' }, false, ['decrypt']);
-    var es = new EventSource(P.relayOrigin + '/' + st.rt + '/sse');
+    var es = P.listen(st.rt);
     function finish() { st.done = true; clearTimeout(st.timer); try { es.close(); } catch (e) { /* chhodo */ } bar.hidden = true; if (flow && flow.step === 'panCaptcha') flow = null; }
     function wait(secs) {
       clearTimeout(st.timer);
@@ -2530,6 +2683,7 @@
     };
     setBar('wait', '🔎 Opening the UTI site, CAPTCHA is on its way…');
     bot(F('🔎 Number: *{0}*\nDate of birth: {1}\nFetching the CAPTCHA from the UTI site, please wait…', no, dob));
+    await es.ready;
     var ok = await P.sendChat({ sid: st.sid, rt: st.rt, k: P.b64(raw), text: no, dob: dob, status: 'pan' });
     if (!ok && !st.done) { finish(); panOnWhatsApp(); }
   }
