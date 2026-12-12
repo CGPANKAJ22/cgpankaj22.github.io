@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-MamUv8r1dfuPO/j7s7bBVVSkobZd189SSY3CEBJLdnU=' 'sha256-zT6ziGpVqFFsg+PgFhMArwf2yvRrdmGykHwMKJupDr0=' 'sha256-M6zLAIivTVMpEoUudkxZ1DNtwihwWHGf6MuDkBRrXFE=' 'sha256-wCDLecITPDToOZYR9/OoCWSF8CP/Y3mKQ0IUU+k1uyc=' 'sha256-bBWGHB4J/dIaHataeHi+5qhQ4ym+74ZmOd/NIO1YxEM=' 'sha256-dJSwhSBFaookbdsVVucPpBWb3hjJSkJZCqx6GKfacTk=' 'sha256-90ZhA0a0mTHs9iqv6f2jznSGi6DaU6RdZ4zULtzaZ0w='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://images.pexels.com; connect-src 'self' https://ntfy.sh https://*.trycloudflare.com https://docs.google.com https://abacus.jasoncameron.dev; frame-src https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-MamUv8r1dfuPO/j7s7bBVVSkobZd189SSY3CEBJLdnU=' 'sha256-zT6ziGpVqFFsg+PgFhMArwf2yvRrdmGykHwMKJupDr0=' 'sha256-M6zLAIivTVMpEoUudkxZ1DNtwihwWHGf6MuDkBRrXFE=' 'sha256-qYfgn6Fj3Z0rTYVz7676oBSaCgSWOhrVk3nJkIWjsrc=' 'sha256-bBWGHB4J/dIaHataeHi+5qhQ4ym+74ZmOd/NIO1YxEM=' 'sha256-dJSwhSBFaookbdsVVucPpBWb3hjJSkJZCqx6GKfacTk=' 'sha256-90ZhA0a0mTHs9iqv6f2jznSGi6DaU6RdZ4zULtzaZ0w='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://images.pexels.com; connect-src 'self' https://ntfy.sh https://*.trycloudflare.com https://docs.google.com https://abacus.jasoncameron.dev; frame-src https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="format-detection" content="telephone=no">
 <title>Address &amp; Hours | PANKAJ CHOICE CENTER</title>
@@ -2018,6 +2018,10 @@
       on('aadhaarStatus') ? { label: '🪪 Aadhaar Status', say: 'Aadhaar Status', go: function () { askAadhaarNo(); } } : null,
       on('aadhaarVerify') ? { label: '✅ Aadhaar Verify', say: 'Aadhaar Verify', go: showAadhaarVerify } : null,
       on('aadhaarDownload') ? { label: '📥 Aadhaar Download', say: 'Aadhaar Download', go: showAadhaarDownload } : null,
+      on('aadhaarEStatus') ? { label: '📊 Enrolment/Update Status', say: 'Enrolment/Update Status', go: function () { showUd('estatus'); } } : null,
+      on('aadhaarMobile') ? { label: '📱 Mobile linked?', say: 'Mobile linked?', go: function () { showUd('mobile'); } } : null,
+      on('aadhaarRetrieve') ? { label: '🔎 Forgot Aadhaar number', say: 'Forgot Aadhaar number', go: showRetrieve } : null,
+      on('aadhaarVid') ? { label: '🆔 VID', say: 'VID', go: showVid } : null,
       { label: '🪪 Aadhaar Documents / Forms', say: 'Aadhaar Documents', go: showAadhaarDocs },
       { label: '📅 Aadhaar Calendar', say: 'Aadhaar Calendar', go: function () { answer('aadhaar calendar'); } },
       on('panStatus') ? { label: '💳 PAN Card Status', say: 'PAN Card Status', go: showPanStatus } : null,
@@ -2213,7 +2217,7 @@
     if (dg.length >= 25 && dg.length <= 30) return o('eid', dg, 'EID (Enrolment ID)', 'len');
     return o('unknown', dg, 'number');
   }
-  var ID_USE = { verify: ['uid'], download: ['uid', 'vid', 'eid', 'sid'], status: ['eid', 'enrol14', 'srn', 'sid', 'urn'] };
+  var ID_USE = { verify: ['uid'], download: ['uid', 'vid', 'eid', 'sid'], status: ['eid', 'enrol14', 'srn', 'sid', 'urn'], estatus: ['eid', 'enrol14', 'srn', 'sid', 'urn'], mobile: ['uid'], vid: ['uid'] };
   function idFits(kind, id) { return !!id && !id.bad && ID_USE[kind].indexOf(id.type) >= 0; }
   function idProblem(id) {
     if (!id) return 'No number found 🙏';
@@ -2328,9 +2332,44 @@
   function showAadhaarDownload() {
     if (!udCan()) { aadhaarDownloadStatic(); return; }
     flow = { step: 'udNo', kind: 'download' };
-    bot('📥 *Aadhaar Download (e-Aadhaar)*\nType any one of these numbers:\n▪️ *Aadhaar number* (12 digits)\n▪️ *EID* (28 digits from the slip)\n▪️ *SID* (S + 27 digits, update slip)\n▪️ *VID* (16 digits)\n(If you type an SRN / URN, we will tell you its status)\n⚠️ A mobile must be linked to the Aadhaar: UIDAI sends the OTP to it.', [{ label: '🏠 Menu', say: 'Menu', go: function () { flow = null; hello(); } }]);
+    bot('📥 *Aadhaar Download (e-Aadhaar)*\nType any one of these numbers:\n▪️ *Aadhaar number* (12 digits)\n▪️ *EID* (28 digits from the slip)\n▪️ *SID* (S + 27 digits, update slip)\n▪️ *VID* (16 digits)\n(If you type an SRN / URN, we will tell you its status)\n⚠️ A mobile must be linked to the Aadhaar: UIDAI sends the OTP to it.', [{ label: '🎭 I want Masked Aadhaar', say: 'Masked Aadhaar', go: function () { flow = { step: 'udNo', kind: 'download', x: { masked: true } }; bot('🎭 *Masked Aadhaar*: only the last 4 digits will show. Now type the number:'); input.focus(); } }, { label: '🏠 Menu', say: 'Menu', go: function () { flow = null; hello(); } }]);
     input.focus();
   }
+  // Nayi Aadhaar sevayein (UIDAI site, CAPTCHA / OTP customer khud likhta hai): Enrolment/Update status, Mobile linked, Retrieve, VID
+  var UD_URL = { estatus: 'https://myaadhaarbeta.uidai.gov.in/CheckAadhaarStatus/en', mobile: 'https://myaadhaarbeta.uidai.gov.in/verify-email-mobile/en', retrieve: 'https://myaadhaarbeta.uidai.gov.in/retrieve-eid-uid/en', vid: 'https://myaadhaarbeta.uidai.gov.in/genericGenerateOrRetrieveVID/en' };
+  var UD_ASK = {
+    estatus: '📊 *Enrolment / Update Status*\nType the number printed on the Aadhaar slip:\n▪️ *EID*: 28 digits (or the first 14)\n▪️ *SRN*: S + 13 digits\n▪️ *URN*: 8 digits\n▪️ *SID*: S + 27 digits\nThe UIDAI CAPTCHA will come here; type its letters and you get the status.',
+    mobile: '📱 *Is the mobile linked to Aadhaar?*\nFirst type the 12-digit *Aadhaar number*:',
+    vid: '🆔 *VID*: type the 12-digit *Aadhaar number*.\nUIDAI sends an OTP to the mobile linked to Aadhaar; the VID comes to that mobile by SMS.'
+  };
+  function udStatic(kind) {
+    bot('Do it yourself on the UIDAI site (you fill the CAPTCHA / OTP):', [{ label: '🔗 Open UIDAI site', main: true, href: UD_URL[kind] }, aadhaarAtShop(), { label: '🏠 Menu', say: 'Menu', go: hello }]);
+  }
+  function showUd(kind, x) {
+    if (!udCan()) { udStatic(kind); return; }
+    flow = { step: 'udNo', kind: kind, x: x || null };
+    bot(UD_ASK[kind], [{ label: '🏠 Menu', say: 'Menu', go: function () { flow = null; hello(); } }]);
+    input.focus();
+  }
+  function showVid() {
+    if (!udCan()) { udStatic('vid'); return; }
+    bot('🆔 *VID (Virtual ID)*: what do you want to do?', [{ label: '🆕 Generate a new VID', main: true, say: 'New VID', go: function () { showUd('vid', { mode: 'generate' }); } }, { label: '🔁 Retrieve existing VID', say: 'Existing VID', go: function () { showUd('vid', { mode: 'retrieve' }); } }, { label: '🏠 Menu', say: 'Menu', go: hello }]);
+  }
+  function showRetrieve() {
+    if (!udCan()) { udStatic('retrieve'); return; }
+    bot('🔎 *Forgot your Aadhaar number / EID?*\nUIDAI sends the number to your mobile by SMS (you need the mobile given in Aadhaar). Which one do you need?', [{ label: '🪪 Aadhaar Number', main: true, say: 'Aadhaar Number', go: function () { rStart('uid'); } }, { label: '🧾 Enrolment ID (EID)', say: 'Enrolment ID', go: function () { rStart('eid'); } }, { label: '🏠 Menu', say: 'Menu', go: hello }]);
+  }
+  function rStart(w) {
+    flow = { step: 'rName', kind: 'retrieve', x: { what: w } };
+    bot('Type your *full name* exactly as on Aadhaar (in English, e.g. Ramesh Kumar):');
+    input.focus();
+  }
+  function rConsent(x) {
+    flow = null;
+    bot('🔒 Is this *your own* Aadhaar? UIDAI allows retrieving details only of your own Aadhaar.', [{ label: '✅ Yes, it is mine', main: true, say: 'Yes, it is mine', go: function () { x.consent = true; startUidai('retrieve', '', '', x); } }, { label: '❌ No', say: 'No', go: function () { bot('Okay 🙏 If you need a family member\'s number, please bring them to the shop.', [aadhaarAtShop(), { label: '🏠 Menu', say: 'Menu', go: hello }]); } }]);
+  }
+  var UD_SHOW = { verify: function () { showAadhaarVerify(); }, download: function () { showAadhaarDownload(); }, estatus: function () { showUd('estatus'); }, mobile: function () { showUd('mobile'); }, retrieve: function () { showRetrieve(); }, vid: function () { showVid(); } };
+  var UD_SAY = { verify: 'Aadhaar Verify', download: 'Aadhaar Download', estatus: 'Enrolment/Update Status', mobile: 'Mobile linked?', retrieve: 'Forgot Aadhaar number', vid: 'VID' };
   function udNumber(text) {
     var t = String(text).replace(/[\s\/-]/g, '');
     if (/^\d{28}$/.test(t)) return { no: t, type: 'eid' };
@@ -2339,7 +2378,7 @@
     return null;
   }
   function udMask(n) { return n.length >= 8 ? 'XXXX XXXX ' + n.slice(-4) : n; }
-  async function startUidai(kind, no, wa) {
+  async function startUidai(kind, no, wa, x) {
     var raw = crypto.getRandomValues(new Uint8Array(32));
     ud = { sid: code(), rt: 'pccr-' + hex(12), done: false, parts: {}, kind: kind };
     var st = ud;
@@ -2348,7 +2387,7 @@
     function finish() { st.done = true; clearTimeout(st.timer); try { es.close(); } catch (e) { /* chhodo */ } bar.hidden = true; if (flow && /^ud/.test(flow.step)) flow = null; }
     function wait(secs) {
       clearTimeout(st.timer);
-      st.timer = setTimeout(function () { if (st.done) return; finish(); bot('No reply from UIDAI right now 🙏 Please try again after a while.', [{ label: '🔁 Again', main: true, say: kind === 'verify' ? 'Aadhaar Verify' : 'Aadhaar Download', go: kind === 'verify' ? showAadhaarVerify : showAadhaarDownload }, { label: '🏠 Menu', say: 'Menu', go: hello }]); }, secs * 1000);
+      st.timer = setTimeout(function () { if (st.done) return; finish(); bot('No reply from UIDAI right now 🙏 Please try again after a while.', [{ label: '🔁 Again', main: true, say: UD_SAY[kind], go: UD_SHOW[kind] }, { label: '🏠 Menu', say: 'Menu', go: hello }]); }, secs * 1000);
     }
     st.finish = finish; st.wait = wait;
     wait(90);
@@ -2383,10 +2422,11 @@
       input.focus();
     };
     setBar('wait', '🔎 Opening the UIDAI site, CAPTCHA is on its way…');
-    bot(F('🔎 Aadhaar: *{0}*\nFetching the CAPTCHA from the UIDAI site, please wait…', udMask(no)));
+    if (no) bot(F('🔎 Aadhaar: *{0}*\nFetching the CAPTCHA from the UIDAI site, please wait…', udMask(no)));
+    else bot('🔎 Getting the CAPTCHA from the UIDAI site, please wait…');
     await es.ready;
-    var ok = await P.sendChat({ sid: st.sid, rt: st.rt, k: P.b64(raw), text: no, kind: kind, wa: wa || '', status: 'uidai' });
-    if (!ok && !st.done) { finish(); if (kind === 'verify') aadhaarVerifyStatic(); else aadhaarDownloadStatic(); }
+    var ok = await P.sendChat({ sid: st.sid, rt: st.rt, k: P.b64(raw), text: no, kind: kind, wa: wa || '', x: x ? JSON.stringify(x) : '', status: 'uidai' });
+    if (!ok && !st.done) { finish(); if (kind === 'verify') aadhaarVerifyStatic(); else if (kind === 'download') aadhaarDownloadStatic(); else udStatic(kind); }
   }
   async function udSend(text, status, waitMsg) {
     if (!ud || ud.done) { flow = null; bot('Time is up.', [{ label: '🏠 Menu', say: 'Menu', go: hello }]); return; }
@@ -2563,10 +2603,32 @@
     if (flow && flow.step === 'panCaptcha') { sendCaptcha(text); return; }
     if (flow && flow.step === 'udNo') {
       var uid0 = idOf(text);
-      if (!idFits(flow.kind, uid0)) { var kk = flow.kind; flow = null; idRoute(kk, uid0, kk === 'verify' ? showAadhaarVerify : showAadhaarDownload); return; }
+      if (!idFits(flow.kind, uid0)) { var kk = flow.kind; flow = null; idRoute(kk === 'estatus' ? 'status' : kk, uid0, UD_SHOW[kk]); return; }
       var un = { no: uid0.no, type: uid0.type };
-      if (flow.kind === 'download') { flow = { step: 'udWa', kind: 'download', no: un.no }; bot((uid0.type === 'eid' ? F('✅ *EID* recognised: {0}\n', prettyEid(uid0.no)) : uid0.type === 'sid' ? F('✅ *SID* recognised: {0}\n', uid0.no) : uid0.type === 'vid' ? '✅ *VID* recognised\n' : '') + 'We will send the PDF to your *WhatsApp*. Type your *WhatsApp number* (10 digits):'); return; }
-      var k1 = flow.kind; flow = null; startUidai(k1, un.no, ''); return;
+      if (flow.kind === 'mobile') { flow = { step: 'udMob', kind: 'mobile', no: un.no, x: {} }; bot('Now type the *mobile number* (10 digits) you want to check against this Aadhaar:'); return; }
+      if (flow.kind === 'download') { flow = { step: 'udWa', kind: 'download', no: un.no, x: flow.x }; bot((uid0.type === 'eid' ? F('✅ *EID* recognised: {0}\n', prettyEid(uid0.no)) : uid0.type === 'sid' ? F('✅ *SID* recognised: {0}\n', uid0.no) : uid0.type === 'vid' ? '✅ *VID* recognised\n' : '') + 'We will send the PDF to your *WhatsApp*. Type your *WhatsApp number* (10 digits):'); return; }
+      var k1 = flow.kind, x1 = flow.x; flow = null; startUidai(k1, un.no, '', x1); return;
+    }
+    if (flow && flow.step === 'rName') {
+      var rn = text.replace(/\s+/g, ' ').trim();
+      if (!/^[A-Za-z][A-Za-z .'-]{1,59}$/.test(rn)) { bot('Type the name in *English* letters, as on Aadhaar (e.g. Ramesh Kumar):'); return; }
+      flow.x.name = rn; flow.step = 'rDob';
+      bot('Type the *date of birth* (DD/MM/YYYY, e.g. 15/08/1995):');
+      return;
+    }
+    if (flow && flow.step === 'rDob') {
+      var rd = panDob(text);
+      if (!rd) { bot('Type the date of birth like this: 15/08/1995'); return; }
+      flow.x.dob = rd; flow.step = 'udMob';
+      bot('Type the *mobile number* (10 digits) given in Aadhaar. UIDAI sends the OTP and then the number to it by SMS:');
+      return;
+    }
+    if (flow && flow.step === 'udMob') {
+      var mb = P.phoneOk(text);
+      if (!mb) { bot('This number does not look right. Type a 10-digit *mobile number*:'); return; }
+      var fx = flow.x || {}; fx.mobile = mb;
+      if (flow.kind === 'retrieve') { rConsent(fx); return; }
+      var mno = flow.no; flow = null; startUidai('mobile', mno, '', fx); return;
     }
     if (flow && flow.step === 'pdfWa') {
       var pw = P.phoneOk(text);
@@ -2576,7 +2638,7 @@
     if (flow && flow.step === 'udWa') {
       var wa = P.phoneOk(text);
       if (!wa) { bot('This number does not look right. Please type a 10-digit *WhatsApp number*:'); return; }
-      var no2 = flow.no; flow = null; startUidai('download', no2, wa); return;
+      var no2 = flow.no, x2 = flow.x; flow = null; startUidai('download', no2, wa, x2); return;
     }
     if (flow && flow.step === 'udCaptcha') {
       var cc = String(text).replace(/\s+/g, '');
@@ -2586,7 +2648,7 @@
     if (flow && flow.step === 'udOtp') {
       var ot = String(text).replace(/\s+/g, '');
       if (!/^\d{6}$/.test(ot)) { bot('The OTP has *6 digits*. Type the OTP received on your mobile:'); return; }
-      udSend(ot, 'uidai-otp', '📥 Entering the OTP, the e-Aadhaar PDF is on its way…'); return;
+      udSend(ot, 'uidai-otp', ud && ud.kind === 'download' ? '📥 Entering the OTP, the e-Aadhaar PDF is on its way…' : '🔎 Entering the OTP on UIDAI…'); return;
     }
     if (flow && flow.step === 'aadhaarNo') {
       flow = null;
