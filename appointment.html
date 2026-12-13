@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zT6ziGpVqFFsg+PgFhMArwf2yvRrdmGykHwMKJupDr0=' 'sha256-M6zLAIivTVMpEoUudkxZ1DNtwihwWHGf6MuDkBRrXFE=' 'sha256-Kc3JxOEy3qT5OnqlbeC1YboFf0UPH5XAw8Jlc1mz+50=' 'sha256-bBWGHB4J/dIaHataeHi+5qhQ4ym+74ZmOd/NIO1YxEM=' 'sha256-dJSwhSBFaookbdsVVucPpBWb3hjJSkJZCqx6GKfacTk=' 'sha256-90ZhA0a0mTHs9iqv6f2jznSGi6DaU6RdZ4zULtzaZ0w='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://images.pexels.com; connect-src 'self' https://ntfy.sh https://*.trycloudflare.com https://docs.google.com https://abacus.jasoncameron.dev; frame-src https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zT6ziGpVqFFsg+PgFhMArwf2yvRrdmGykHwMKJupDr0=' 'sha256-M6zLAIivTVMpEoUudkxZ1DNtwihwWHGf6MuDkBRrXFE=' 'sha256-5ggktDmEcmPLIuEYQ6pmY9s7fJsF8JZwym55aUUgULA=' 'sha256-bBWGHB4J/dIaHataeHi+5qhQ4ym+74ZmOd/NIO1YxEM=' 'sha256-dJSwhSBFaookbdsVVucPpBWb3hjJSkJZCqx6GKfacTk=' 'sha256-90ZhA0a0mTHs9iqv6f2jznSGi6DaU6RdZ4zULtzaZ0w='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://images.pexels.com; connect-src 'self' https://ntfy.sh https://*.trycloudflare.com https://docs.google.com https://abacus.jasoncameron.dev; frame-src https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="format-detection" content="telephone=no">
 <title>Appointment &amp; Enquiry | PANKAJ CHOICE CENTER</title>
@@ -1451,6 +1451,10 @@
 .acal-k{width:100%;font-size:.8rem;color:#6b7280;margin:0}
 .acal-k .acal-off{color:#b91c1c;font-weight:700}
 .acal-msg{background:#fee2e2;color:#b91c1c;border-radius:8px;padding:6px 10px;font-weight:600}
+
+.acal{grid-column:1/-1}
+.acal-pick{display:block;width:100%;text-align:left;font:inherit;font-size:1rem;padding:12px 14px;border:1.5px solid #dbe1f0;border-radius:12px;background:#f5f7fc;color:#0f1c3f;cursor:pointer}
+.acal-pick[aria-expanded="true"]{border-color:#2563eb;background:#eef4ff}
 </style>
 </head>
 <body>
@@ -1956,9 +1960,17 @@
     if ((CLOSED[place] || []).indexOf(new Date(day + 'T12:00:00').getDay()) >= 0) return 'Sunday';
     return '';
   }
-  var cal = document.createElement('div'); cal.id = 'appt-cal'; cal.className = 'acal';
+  // Ek hi calendar: browser wala date box chhupa, uski jagah button jo hamara calendar kholta hai (chhutti laal ✖)
+  var cal = document.createElement('div'); cal.id = 'appt-cal'; cal.className = 'acal'; cal.hidden = true;
   var dateField = fa.date.closest('label') || fa.date.parentNode;
+  fa.date.type = 'hidden';
+  var pick = document.createElement('button'); pick.type = 'button'; pick.className = 'acal-pick'; pick.setAttribute('aria-expanded', 'false');
+  fa.date.parentNode.insertBefore(pick, fa.date.nextSibling);
   dateField.parentNode.insertBefore(cal, dateField.nextSibling);
+  function pickText() { pick.textContent = fa.date.value ? '📅 ' + P.niceDate(fa.date.value) : '📅 Choose a day'; }
+  function openCal(on) { cal.hidden = !on; pick.setAttribute('aria-expanded', String(on)); if (on) drawCal(); }
+  pick.addEventListener('click', function (e) { e.preventDefault(); openCal(cal.hidden); });
+  pickText();
   var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   var WK = ['Ra', 'So', 'Ma', 'Bu', 'Gu', 'Sh', 'Sha'];
   function drawCal() {
@@ -1976,15 +1988,15 @@
       html += '</div></div>';
       m = new Date(m.getFullYear(), m.getMonth() + 1, 1);
     }
-    cal.innerHTML = (place ? '' : '<p class="note">Pehle jagah chuniye, phir din.</p>') + html + '<p class="acal-k"><span class="acal-off">✖</span> Laal = chhutti / band (booking nahi)</p>';
+    cal.innerHTML = (place ? '' : '\u003cp class="note">First choose the place, then the day.\u003c/p>') + html + '\u003cp class="acal-k">\u003cspan class="acal-off">✖\u003c/span> Red = holiday / closed (no booking)\u003c/p>';
   }
   cal.addEventListener('click', function (e) {
     var b = e.target.closest('button[data-d]'); if (!b || b.disabled) return;
-    fa.date.value = b.getAttribute('data-d'); checkDay(); slots(); drawCal();
+    fa.date.value = b.getAttribute('data-d'); checkDay(); slots(); pickText(); openCal(false);
   });
   function checkDay() {
     var why = fa.date.value && fa.place.value ? offWhy(fa.place.value, fa.date.value) : '';
-    if (why) { alertBox(fa.place.value + ' ' + P.niceDate(fa.date.value) + ' ko band hai (' + why + '). Doosra din chuniye.'); fa.date.value = ''; }
+    if (why) { alertBox(fa.place.value + ' ' + P.niceDate(fa.date.value) + ' is closed (' + why + '). Please choose another day.'); fa.date.value = ''; pickText(); }
     else alertBox('');
   }
   function alertBox(t) {
@@ -1992,7 +2004,6 @@
     if (!n) { n = document.createElement('p'); n.id = 'acal-msg'; n.className = 'acal-msg'; cal.parentNode.insertBefore(n, cal); }
     n.textContent = t; n.hidden = !t;
   }
-  fa.date.addEventListener('change', function () { checkDay(); slots(); drawCal(); });
   fa.place.addEventListener('change', function () { checkDay(); drawCal(); });
   fa.service.addEventListener('change', function () { checkDay(); drawCal(); });
   slots();
@@ -2052,7 +2063,7 @@
       try {
         if (!(await P.send(f))) throw new Error('not sent');
         show('ok', card(f));
-        form.reset(); if (type === 'appointment') slots();
+        form.reset(); if (type === 'appointment') { fa.date.value = ''; slots(); pickText(); }
         form.classList.add('sent');
         if (out.scrollIntoView) out.scrollIntoView({ behavior: 'smooth', block: 'start' });
       } catch (err) {
