@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zT6ziGpVqFFsg+PgFhMArwf2yvRrdmGykHwMKJupDr0=' 'sha256-M6zLAIivTVMpEoUudkxZ1DNtwihwWHGf6MuDkBRrXFE=' 'sha256-MqtjpVClIdlb0X2DwMacBQe/9KYDC/qiXIc+M97Trsg=' 'sha256-bBWGHB4J/dIaHataeHi+5qhQ4ym+74ZmOd/NIO1YxEM=' 'sha256-dJSwhSBFaookbdsVVucPpBWb3hjJSkJZCqx6GKfacTk=' 'sha256-90ZhA0a0mTHs9iqv6f2jznSGi6DaU6RdZ4zULtzaZ0w='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://images.pexels.com; connect-src 'self' https://ntfy.sh https://*.trycloudflare.com https://docs.google.com https://abacus.jasoncameron.dev; frame-src https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zT6ziGpVqFFsg+PgFhMArwf2yvRrdmGykHwMKJupDr0=' 'sha256-M6zLAIivTVMpEoUudkxZ1DNtwihwWHGf6MuDkBRrXFE=' 'sha256-r6oMsi8JbY2PF/yjuIxtcwEFf9dG9Bpf8PnyRWz0+vU=' 'sha256-bBWGHB4J/dIaHataeHi+5qhQ4ym+74ZmOd/NIO1YxEM=' 'sha256-dJSwhSBFaookbdsVVucPpBWb3hjJSkJZCqx6GKfacTk=' 'sha256-90ZhA0a0mTHs9iqv6f2jznSGi6DaU6RdZ4zULtzaZ0w='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://images.pexels.com; connect-src 'self' https://ntfy.sh https://*.trycloudflare.com https://docs.google.com https://abacus.jasoncameron.dev; frame-src https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="format-detection" content="telephone=no">
 <title>Fill the Aadhaar Form | PANKAJ CHOICE CENTER</title>
@@ -2138,12 +2138,24 @@
     var m = D.forms[F], sv = document.getElementById('af-svg'); if (!sv) return;
     while (sv.firstChild) sv.removeChild(sv.firstChild);
     var g = el('g', { fill: '#000', 'font-family': "'Kalam','Segoe Print','Comic Sans MS',cursive", 'font-weight': '700' }); sv.appendChild(g);
+    // पहले सब मान (हिंदी page पर हिंदी), फिर छोटे खाने (वार्ड नं., मकान नं.) में न समाएँ तो बगल वाले खाने में आगे जोड़ो
+    var TV = {};
     Object.keys(m.text).forEach(function (k) {
       var v = val(k); if (k === 'name') v = cleanName(v); if (!v) return;
       if (HI && hiBox[k]) { v = String(hiBox[k].v.value || '').trim() || v; if (k === 'name') v = v.replace(/^\s*(श्री|श्रीमती|सुश्री|कुमारी|श्रीमान|डॉ\.?|स्व\.?)\s+/, ''); }
-      v = v.toUpperCase(); var p = m.text[k], fs = 9, t = el('text', { x: p[0], y: p[1], 'font-size': fs }, v); g.appendChild(t);
+      TV[k] = v.toUpperCase();
+    });
+    function width(v, fs) { var t = el('text', { x: 0, y: -50, 'font-size': fs }, v); g.appendChild(t); var w = 0; try { w = t.getComputedTextLength(); } catch (e) { /* chhodo */ } g.removeChild(t); return w; }
+    var MIN = 7; // इससे छोटे अक्षर पढ़ने में नहीं आते
+    [['ward', 'area', HI ? 'वार्ड ' : 'WARD '], ['house', 'street', HI ? 'मकान ' : 'H.NO. ']].forEach(function (sp) {
+      var k = sp[0], to = sp[1];
+      if (!TV[k] || !m.text[k] || !m.text[to] || (m.text[k][2] >= 14 && width(TV[k], MIN) <= m.text[k][2])) return;
+      TV[to] = sp[2] + TV[k] + (TV[to] ? ', ' + TV[to] : ''); delete TV[k];
+    });
+    Object.keys(TV).forEach(function (k) {
+      var v = TV[k], p = m.text[k], fs = 9, t = el('text', { x: p[0], y: p[1], 'font-size': fs }, v); g.appendChild(t);
       try {
-        while (fs > 5.5 && t.getComputedTextLength() > p[2]) { fs -= 0.5; t.setAttribute('font-size', fs); }
+        while (fs > MIN && t.getComputedTextLength() > p[2]) { fs -= 0.5; t.setAttribute('font-size', fs); }
         if (t.getComputedTextLength() > p[2]) { t.setAttribute('textLength', p[2]); t.setAttribute('lengthAdjust', 'spacingAndGlyphs'); }
       } catch (e) { /* chhodo */ }
     });
