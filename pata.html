@@ -1480,10 +1480,21 @@
 @media(max-width:900px){.af-pv{position:static}}
 @media print{
   body.af-printing *:not(:has(#af-pages)):not(#af-pages):not(#af-pages *){display:none!important}
-  body.af-printing *:has(#af-pages){display:block!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;background:none!important;max-width:none!important;width:auto!important;position:static!important}
+  body.af-printing *:has(#af-pages){display:block!important;max-height:none!important;overflow:visible!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;background:none!important;max-width:none!important;width:auto!important;position:static!important}
   body.af-printing .af-sheet{width:100%;max-width:none;margin:0;box-shadow:none;break-after:page;page-break-after:always}
   body.af-printing .af-sheet:last-child{break-after:auto;page-break-after:auto}
 }
+/* Aadhaar Form: desktop par form ka namuna header ke neeche tika rahe; mobile par "Form dekhein" button */
+.af-pv{top:128px;max-height:calc(100vh - 136px);overflow:auto;scroll-margin-top:130px}
+#af-form{scroll-margin-top:130px}
+.af-see,.af-back{display:none}
+@media(max-width:900px){
+  .af-pv{max-height:none;overflow:visible}
+  .af-btns{flex-wrap:wrap}.af-btns .btn{flex:1 1 30%;padding-left:8px;padding-right:8px}
+  .af-see{display:inline-flex;background:#0f766e;color:#fff}
+  .af-back{display:inline-block;margin-left:8px;font-size:.85rem;font-weight:600}
+}
+@media(max-width:760px){.af-btns{bottom:72px;padding-right:62px;gap:6px}.af-btns .btn{font-size:.86rem;padding:10px 6px;flex:1 1 0;white-space:nowrap}}
 </style>
 </head>
 <body>
