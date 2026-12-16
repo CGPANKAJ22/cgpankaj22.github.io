@@ -1502,6 +1502,12 @@
 .af-hiv{width:100%;box-sizing:border-box;margin-top:3px;padding:7px 9px;border:1.5px solid #bbf7d0;border-radius:8px;font:inherit;font-weight:700;color:#000;background:#fff}
 .af-sug{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}.af-sug button{border:1px solid #cbd5e1;background:#fff;border-radius:999px;padding:3px 10px;font:inherit;font-size:.86rem;cursor:pointer}
 .af-sug button:hover{background:#e0f2fe}
+/* हिंदी page: हर खाना पूरी चौड़ाई, सुझाव सिर्फ उसी खाने पर जिसे भर रहे हैं (पता साफ़ दिखे) */
+.af-hipage .af-2{grid-template-columns:1fr;gap:0}
+.af-hipage .af-hi{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:4px 8px}
+.af-hipage .af-hi .af-hiv{flex:1 1 180px;margin-top:0;padding:5px 8px}
+.af-hipage .af-sug{display:none;width:100%}
+.af-hipage .af-f:focus-within .af-sug{display:flex}
 </style>
 </head>
 <body>

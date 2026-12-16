@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zT6ziGpVqFFsg+PgFhMArwf2yvRrdmGykHwMKJupDr0=' 'sha256-M6zLAIivTVMpEoUudkxZ1DNtwihwWHGf6MuDkBRrXFE=' 'sha256-Z2GxI2NCjpTJwYQA1ywK0vKcm/z2Z/DlZO24nbuIOew=' 'sha256-bBWGHB4J/dIaHataeHi+5qhQ4ym+74ZmOd/NIO1YxEM=' 'sha256-dJSwhSBFaookbdsVVucPpBWb3hjJSkJZCqx6GKfacTk=' 'sha256-90ZhA0a0mTHs9iqv6f2jznSGi6DaU6RdZ4zULtzaZ0w='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://images.pexels.com; connect-src 'self' https://ntfy.sh https://*.trycloudflare.com https://docs.google.com https://abacus.jasoncameron.dev; frame-src https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zT6ziGpVqFFsg+PgFhMArwf2yvRrdmGykHwMKJupDr0=' 'sha256-M6zLAIivTVMpEoUudkxZ1DNtwihwWHGf6MuDkBRrXFE=' 'sha256-4kHW7ZcMnI/JXYDh0j/J/8x1CWZ05AAW1fXH9xyPGH8=' 'sha256-bBWGHB4J/dIaHataeHi+5qhQ4ym+74ZmOd/NIO1YxEM=' 'sha256-dJSwhSBFaookbdsVVucPpBWb3hjJSkJZCqx6GKfacTk=' 'sha256-90ZhA0a0mTHs9iqv6f2jznSGi6DaU6RdZ4zULtzaZ0w='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://images.pexels.com; connect-src 'self' https://ntfy.sh https://*.trycloudflare.com https://docs.google.com https://abacus.jasoncameron.dev; frame-src https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="format-detection" content="telephone=no">
 <title>आधार फॉर्म भरें | PANKAJ CHOICE CENTER</title>
@@ -1502,6 +1502,12 @@
 .af-hiv{width:100%;box-sizing:border-box;margin-top:3px;padding:7px 9px;border:1.5px solid #bbf7d0;border-radius:8px;font:inherit;font-weight:700;color:#000;background:#fff}
 .af-sug{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}.af-sug button{border:1px solid #cbd5e1;background:#fff;border-radius:999px;padding:3px 10px;font:inherit;font-size:.86rem;cursor:pointer}
 .af-sug button:hover{background:#e0f2fe}
+/* हिंदी page: हर खाना पूरी चौड़ाई, सुझाव सिर्फ उसी खाने पर जिसे भर रहे हैं (पता साफ़ दिखे) */
+.af-hipage .af-2{grid-template-columns:1fr;gap:0}
+.af-hipage .af-hi{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:4px 8px}
+.af-hipage .af-hi .af-hiv{flex:1 1 180px;margin-top:0;padding:5px 8px}
+.af-hipage .af-sug{display:none;width:100%}
+.af-hipage .af-f:focus-within .af-sug{display:flex}
 </style>
 </head>
 <body>
@@ -2090,6 +2096,7 @@
     try { localStorage.setItem('af-hi-dict', JSON.stringify(LEARN)); } catch (e) { /* chhodo */ }
   }
   var hiBox = {};
+  if (HI) fm.classList.add('af-hipage');
   if (HI) [].forEach.call(fm.querySelectorAll('input[data-hi]'), function (inp) {
     var w = document.createElement('div'); w.className = 'af-hi'; w.hidden = true;
     w.innerHTML = '<span class="af-hil"></span><input class="af-hiv" lang="hi" autocomplete="off"><div class="af-sug"></div>';
@@ -2103,7 +2110,7 @@
   });
   function fill(n) {
     var hb = hiBox[n], inp = fm.elements[n]; if (!hb) return;
-    var r = String(inp.value || '').trim(); hb.box.hidden = !r;
+    var r = String(inp.value || '').trim(); hb.box.hidden = !/[a-z]/i.test(r); // सिर्फ अंक (मकान नं. 12/3) हों तो हिंदी डिब्बा नहीं
     if (!r) { hb.v.value = ''; hb.own = false; hb.sug.innerHTML = ''; return; }
     if (!hb.own) hb.v.value = toHi(n === 'name' ? cleanName(r) : r);
     hb.sug.innerHTML = '';
