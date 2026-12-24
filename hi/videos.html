@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jlQC1/+9nBzUY/adEQqeKITZ7sHYxJcQJO462miPf6Y=' 'sha256-zT6ziGpVqFFsg+PgFhMArwf2yvRrdmGykHwMKJupDr0=' 'sha256-M6zLAIivTVMpEoUudkxZ1DNtwihwWHGf6MuDkBRrXFE=' 'sha256-XlEAEhBVnezgwkL3J12TzjknuIR9qQ7rQ497IJZXxvo=' 'sha256-bBWGHB4J/dIaHataeHi+5qhQ4ym+74ZmOd/NIO1YxEM=' 'sha256-dJSwhSBFaookbdsVVucPpBWb3hjJSkJZCqx6GKfacTk=' 'sha256-90ZhA0a0mTHs9iqv6f2jznSGi6DaU6RdZ4zULtzaZ0w='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://images.pexels.com https://i.ytimg.com; connect-src 'self' https://ntfy.sh https://*.trycloudflare.com https://docs.google.com https://abacus.jasoncameron.dev; frame-src https://maps.google.com https://www.google.com https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jlQC1/+9nBzUY/adEQqeKITZ7sHYxJcQJO462miPf6Y=' 'sha256-zT6ziGpVqFFsg+PgFhMArwf2yvRrdmGykHwMKJupDr0=' 'sha256-M6zLAIivTVMpEoUudkxZ1DNtwihwWHGf6MuDkBRrXFE=' 'sha256-tzIuBzxvav8x0270wlhv6t8IoFbs8b5D8WvJ4oSgLaY=' 'sha256-bBWGHB4J/dIaHataeHi+5qhQ4ym+74ZmOd/NIO1YxEM=' 'sha256-dJSwhSBFaookbdsVVucPpBWb3hjJSkJZCqx6GKfacTk=' 'sha256-90ZhA0a0mTHs9iqv6f2jznSGi6DaU6RdZ4zULtzaZ0w='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://images.pexels.com https://i.ytimg.com; connect-src 'self' https://ntfy.sh https://*.trycloudflare.com https://docs.google.com https://abacus.jasoncameron.dev; frame-src https://maps.google.com https://www.google.com https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="format-detection" content="telephone=no">
 <title>वीडियो | PANKAJ CHOICE CENTER</title>
@@ -819,6 +819,7 @@
   /* ✂️ Crop · PDF se Photo */
   .tools .tabs.t4 { grid-template-columns: repeat(4, 1fr); }
   @media (max-width: 640px) { .tools .tabs.t4 { grid-template-columns: 1fr 1fr; } }
+  #t-crop [hidden] { display: none; }
   .c-work { display: grid; gap: 12px; }
   .c-pw { display: flex; gap: 10px; align-items: end; flex-wrap: wrap; }
   .c-pw .field { flex: 1 1 240px; }
@@ -1438,7 +1439,7 @@
 .uc-img{display:block;max-width:100%;height:auto;border-radius:10px;margin:.5rem 0;border:1px solid #e5e7eb}
 
 /* Appointment calendar: chhutti laal ✖ */
-.acal{display:flex;flex-wrap:wrap;gap:12px;margin:.4rem 0 .8rem}
+.acal{display:flex;flex-wrap:wrap;gap:12px;margin:.4rem 0 .8rem}.acal[hidden]{display:none}
 .acal-m{flex:1 1 250px;border:1px solid #e5e7eb;border-radius:10px;padding:8px;background:#fff}
 .acal-h{font-weight:700;text-align:center;margin-bottom:6px}
 .acal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
@@ -1554,7 +1555,7 @@
     <div class="wrap">
       <div class="vd-main">
         <div class="vd-stage" id="vd-stage">
-          <button type="button" class="vd-poster" id="vd-poster" aria-label="वीडियो चलाएँ"><img id="vd-pimg" src="https://i.ytimg.com/vi/N20GMn-cLO4/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/N20GMn-cLO4/hqdefault.jpg'" alt=""><span class="vd-bigplay">▶</span></button>
+          <button type="button" class="vd-poster" id="vd-poster" aria-label="वीडियो चलाएँ"><img id="vd-pimg" src="https://i.ytimg.com/vi/N20GMn-cLO4/hqdefault.jpg" alt=""><span class="vd-bigplay">▶</span></button>
         </div>
         <div class="vd-info">
           <span class="vd-now">▶ अभी: <b id="vd-cnt">1 / 12</b></span>
@@ -1638,7 +1639,7 @@
   <div class="wrap f-bottom">
     <span>© <span id="yr">2026</span> PANKAJ CHOICE CENTER · खड़गवां, MCB / जिल्दा, कोरिया</span>
     <span>🔒 कोई कुकी या विज्ञापन-ट्रैकिंग नहीं · फ़ॉर्म के संदेश सुरक्षित (एन्क्रिप्टेड)</span>
-    <!--noi18n--><span class="upd">🕒 अंतिम अपडेट: <time>24 दिस॰ 2026, 11:13 pm</time></span><!--/noi18n-->
+    <!--noi18n--><span class="f-upd">🕒 अंतिम अपडेट: <time>24 दिस॰ 2026, 11:51 pm</time></span><!--/noi18n-->
     <span class="visits" data-ns="pcc-cgpankaj22-cgpankaj22-github-io" data-base="10000" hidden>👁️ <b>10,000</b> विज़िट</span>
     <div class="credit">Pankaj Jaiswal · * द्वारा विकसित<a href="tel:+917771358028">07771358028</a>* ·</div>
   </div>
@@ -1905,8 +1906,9 @@
     var res = await Promise.all([toBot(body), toGoogle(body)]);
     return res[0] || res[1];
   }
-  function phoneOk(p) { var d = String(p).replace(/\D/g, ''); if (d.length === 12 && d.indexOf('91') === 0) d = d.slice(2); if (d.length === 11 && d[0] === '0') d = d.slice(1); return /^[6-9]\d{9}$/.test(d) ? d : ''; }
-  function niceDate(d) { return new Date(d + 'T12:00:00').toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' }); }
+  // "+91 98765 432" (adhoora) ko 9198765432 na samjhe: + / 00 ke baad 91 desh ka code hi hai
+  function phoneOk(p) { var d = String(p).replace(/\D/g, ''); if (/^\s*(\+|00)\s*91/.test(p)) d = d.replace(/^(00)?91/, ''); if (d.length === 12 && d.indexOf('91') === 0) d = d.slice(2); if (d.length === 11 && d[0] === '0') d = d.slice(1); return /^[6-9]\d{9}$/.test(d) ? d : ''; }
+  function niceDate(d) { return new Date(d + 'T12:00:00').toLocaleDateString(document.documentElement.lang === 'hi' ? 'hi-IN' : 'en-IN', { weekday: 'long', day: 'numeric', month: 'long' }); }
   function waLink(text) { return 'https://wa.me/' + C.wa + (text ? '?text=' + encodeURIComponent(text) : ''); }
   /** Live chat: pehle seedha (tunnel), na chale to relay (Google Form dheema hai). false = dono fail */
   async function sendChat(f) {
@@ -1964,6 +1966,7 @@
     raw = String(raw || '').trim(); if (!raw) return '';
     var d = raw.replace(/\D/g, '');
     if (/[a-z]/i.test(raw)) return 'सिर्फ़ अंक (0-9) लिखें';
+    if (/^(\+|00)\s*91/.test(raw)) d = d.replace(/^(00)?91/, '');
     if (d.length === 11 && d[0] === '0') d = d.slice(1);
     if (d.length === 12 && d.indexOf('91') === 0) d = d.slice(2);
     if (d.length > 10) return 'नंबर में {0} अंक हैं, 10 चाहिए'.replace('{0}', d.length);
@@ -2016,7 +2019,7 @@
     return best >= 1 ? hits : [];
   }
   var IS = {
-    hello: /^(hi+|hello|helo|hey|namaste|namaskar|ram ram|jai\s*\w+|good\s*(morning|evening|afternoon)|हेलो|नमस्ते|नमस्कार|राम राम)\b/,
+    hello: /^(hi+|hello|helo|hey|namaste|namaskar|ram ram|jai\s*\w+|good\s*(morning|evening|afternoon))\b|^(हेलो|नमस्ते|नमस्कार|राम राम)/, // \b sirf English akshar par chalta hai
     thanks: /thank|thnx|dhanyavaad|dhanyawad|shukriya|\bok+\b|okay|theek|धन्यवाद|शुक्रिया|ठीक/,
     howLong: /kitne\s*din|kitna\s*(time|samay)|time\s*lag|kab\s*tak\s*(ban|mil|aa)|कितने\s*दिन|कितना\s*समय/,
     bye: /\bbye\b|alvida|tata|अलविदा/,
@@ -2065,13 +2068,16 @@
         el.className = 'cb-chip' + (b.main ? ' cb-main' : '');
         el.textContent = b.label;
         if (b.href) { el.href = b.href; if (/^https?:/.test(b.href)) { el.target = '_blank'; el.rel = 'noopener noreferrer'; } }
-        else { el.type = 'button'; el.addEventListener('click', function () { if (b.say) add('me', b.say); b.go(); }); }
+        else { el.type = 'button'; el.addEventListener('click', function () { if (b.say) add('me', b.say); dropFlow(); b.go(); }); }
         row.appendChild(el);
       });
       log.appendChild(row);
     }
     scroll();
   }
+  // Button dabaya = pichhla adhoora sawal (naam / number) chhoda; warna agla likha us sawal ka jawab maana jata tha.
+  // CAPTCHA / OTP ka intezaar rehta hai (woh UIDAI / UTI par khula hai)
+  function dropFlow() { if (flow && !/Captcha$|Otp$/.test(flow.step)) flow = null; }
   function bot(text, buttons) { setTimeout(function () { add('bot', text, buttons); }, 280); }
 
   var page = D.pages || {};
@@ -2091,7 +2097,7 @@
       on('aadhaarRetrieve') ? { label: '🔎 आधार नंबर भूल गए', say: 'आधार नंबर भूल गए', go: showRetrieve } : null,
       on('aadhaarVid') ? { label: '🆔 VID', say: 'VID', go: showVid } : null,
       { label: '🪪 आधार दस्तावेज़ / फ़ॉर्म', say: 'आधार दस्तावेज़', go: showAadhaarDocs },
-      { label: '📅 आधार कैलेंडर', say: 'आधार कैलेंडर', go: function () { answer('aadhaar calendar'); } },
+      { label: '📅 आधार कैलेंडर', say: 'आधार कैलेंडर', go: showCalendar },
       on('panStatus') ? { label: '💳 पैन कार्ड स्टेटस', say: 'पैन कार्ड स्टेटस', go: showPanStatus } : null,
       { label: '💬 मालिक से बात', say: 'मालिक से बात', go: function () { talkOwner(); } }
     ].filter(Boolean);
@@ -2225,7 +2231,9 @@
   async function liveSay(text) {
     var ph = P.phoneOk(text);
     if (ph) live.phone = ph;
-    await P.sendChat({ sid: live.sid, text: text, name: live.name, phone: live.phone });
+    var ok = false;
+    try { ok = await P.sendChat({ sid: live.sid, text: text, name: live.name, phone: live.phone }); } catch (e) { ok = false; }
+    if (!ok) bot('अभी नहीं भेज पाई। WhatsApp या कॉल करें:', [{ label: '💬 WhatsApp', main: true, href: P.waLink(text) }, { label: '📞 कॉल', href: 'tel:+91' + D.mobile }]);
   }
 
   // ---------- Aadhaar se jude number ki pehchan (src/aadhaar-id.js ka browser wala roop: dono saath badlein) ----------
@@ -2326,6 +2334,9 @@
        { label: '📋 पूरी सूची', say: 'दस्तावेज़ सूची', go: function () { askPdf('docListHi'); } },
        { label: '📄 सब एक पेज पर', href: 'aadhaar.html' },
        { label: '🏠 मेन्यू', say: 'मेन्यू', go: hello }]);
+  }
+  function showCalendar() {
+    bot('📅 *UIDAI कैलेंडर*: कौन सा चाहिए?', [{ label: '📅 आधार ई-कैलेंडर', main: true, say: 'ई-कैलेंडर', go: function () { askPdf('calYear'); } }, { label: '🎓 ट्रेनिंग कैलेंडर', say: 'ट्रेनिंग कैलेंडर', go: function () { askPdf('calTraining'); } }, { label: '🏠 मेन्यू', say: 'मेन्यू', go: hello }]);
   }
   function askPdf(kind) {
     if (!P.canSend || !P.relayOrigin || !window.EventSource || !window.crypto || !crypto.subtle) {
@@ -2758,7 +2769,7 @@
     if (/calend[ae]r|kalendar|kelendar|कैलेंडर|कैलेण्डर/.test(t)) {
       var trn = /training|ट्रेनिंग/.test(t);
       if (trn) { askPdf('calTraining'); return; }
-      bot('📅 *UIDAI कैलेंडर*: कौन सा चाहिए?', [{ label: '📅 आधार ई-कैलेंडर', main: true, say: 'ई-कैलेंडर', go: function () { askPdf('calYear'); } }, { label: '🎓 ट्रेनिंग कैलेंडर', say: 'ट्रेनिंग कैलेंडर', go: function () { askPdf('calTraining'); } }, { label: '🏠 मेन्यू', say: 'मेन्यू', go: hello }]);
+      showCalendar();
       return;
     }
     // "aadhaar verify" / "aadhaar download" likha

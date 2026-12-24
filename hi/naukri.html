@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-k8rykB2cQLxWcky6PfqLNcitA5oigMVicKBtyuTf+nQ=' 'sha256-zT6ziGpVqFFsg+PgFhMArwf2yvRrdmGykHwMKJupDr0=' 'sha256-M6zLAIivTVMpEoUudkxZ1DNtwihwWHGf6MuDkBRrXFE=' 'sha256-XlEAEhBVnezgwkL3J12TzjknuIR9qQ7rQ497IJZXxvo=' 'sha256-bBWGHB4J/dIaHataeHi+5qhQ4ym+74ZmOd/NIO1YxEM=' 'sha256-dJSwhSBFaookbdsVVucPpBWb3hjJSkJZCqx6GKfacTk=' 'sha256-90ZhA0a0mTHs9iqv6f2jznSGi6DaU6RdZ4zULtzaZ0w='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://images.pexels.com; connect-src 'self' https://ntfy.sh https://*.trycloudflare.com https://docs.google.com https://abacus.jasoncameron.dev; frame-src https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-A/94j0mZHk2BT796xJHT/J9E5CKXLeAvVdakjoodWrU=' 'sha256-zT6ziGpVqFFsg+PgFhMArwf2yvRrdmGykHwMKJupDr0=' 'sha256-M6zLAIivTVMpEoUudkxZ1DNtwihwWHGf6MuDkBRrXFE=' 'sha256-tzIuBzxvav8x0270wlhv6t8IoFbs8b5D8WvJ4oSgLaY=' 'sha256-bBWGHB4J/dIaHataeHi+5qhQ4ym+74ZmOd/NIO1YxEM=' 'sha256-dJSwhSBFaookbdsVVucPpBWb3hjJSkJZCqx6GKfacTk=' 'sha256-90ZhA0a0mTHs9iqv6f2jznSGi6DaU6RdZ4zULtzaZ0w='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://images.pexels.com; connect-src 'self' https://ntfy.sh https://*.trycloudflare.com https://docs.google.com https://abacus.jasoncameron.dev; frame-src https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="format-detection" content="telephone=no">
 <title>सरकारी नौकरी, परीक्षा और परिणाम | PANKAJ CHOICE CENTER</title>
@@ -819,6 +819,7 @@
   /* ✂️ Crop · PDF se Photo */
   .tools .tabs.t4 { grid-template-columns: repeat(4, 1fr); }
   @media (max-width: 640px) { .tools .tabs.t4 { grid-template-columns: 1fr 1fr; } }
+  #t-crop [hidden] { display: none; }
   .c-work { display: grid; gap: 12px; }
   .c-pw { display: flex; gap: 10px; align-items: end; flex-wrap: wrap; }
   .c-pw .field { flex: 1 1 240px; }
@@ -1438,7 +1439,7 @@
 .uc-img{display:block;max-width:100%;height:auto;border-radius:10px;margin:.5rem 0;border:1px solid #e5e7eb}
 
 /* Appointment calendar: chhutti laal ✖ */
-.acal{display:flex;flex-wrap:wrap;gap:12px;margin:.4rem 0 .8rem}
+.acal{display:flex;flex-wrap:wrap;gap:12px;margin:.4rem 0 .8rem}.acal[hidden]{display:none}
 .acal-m{flex:1 1 250px;border:1px solid #e5e7eb;border-radius:10px;padding:8px;background:#fff}
 .acal-h{font-weight:700;text-align:center;margin-bottom:6px}
 .acal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
@@ -1554,7 +1555,7 @@
     <div class="wrap">
       <div class="nk-chips-w"><span class="nk-cl">श्रेणी</span><div class="nk-chips" id="nk-cats" role="group" aria-label="श्रेणी"><button type="button" class="nk-chip all" data-c="" aria-pressed="true">सभी <small>384</small></button><button type="button" class="nk-chip " data-c="kendra" aria-pressed="false">🇮🇳 <span>केंद्र (SSC / UPSC / NTA)</span> <small>11</small></button><button type="button" class="nk-chip " data-c="entrance" aria-pressed="false">🎓 <span>प्रवेश परीक्षा</span> <small>82</small></button><button type="button" class="nk-chip " data-c="railway" aria-pressed="false" disabled>🚆 <span>रेलवे</span> <small>0</small></button><button type="button" class="nk-chip " data-c="fauj" aria-pressed="false">🪖 <span>फ़ौज / पुलिस</span> <small>21</small></button><button type="button" class="nk-chip " data-c="post" aria-pressed="false" disabled>📮 <span>डाकघर</span> <small>0</small></button><button type="button" class="nk-chip " data-c="bank" aria-pressed="false">🏦 <span>बैंक</span> <small>19</small></button><button type="button" class="nk-chip " data-c="cg" aria-pressed="false">🏛️ <span>राज्य (छत्तीसगढ़)</span> <small>74</small></button><button type="button" class="nk-chip " data-c="zila" aria-pressed="false">📍 <span>ज़िला</span> <small>104</small></button><button type="button" class="nk-chip " data-c="univ" aria-pressed="false">🏫 <span>विश्वविद्यालय / कॉलेज</span> <small>142</small></button><button type="button" class="nk-chip " data-c="isro" aria-pressed="false">🚀 <span>इसरो</span> <small>2</small></button></div></div>
       <div class="nk-chips-w"><span class="nk-cl">क्या चाहिए</span><div class="nk-chips" id="nk-types" role="group" aria-label="क्या चाहिए"><button type="button" class="nk-chip all" data-t="" aria-pressed="true">सभी <small>384</small></button><button type="button" class="nk-chip " data-t="apply" aria-pressed="false">📝 <span>आवेदन</span> <small>158</small></button><button type="button" class="nk-chip " data-t="exam" aria-pressed="false">🗓️ <span>परीक्षा तिथि</span> <small>25</small></button><button type="button" class="nk-chip " data-t="admit" aria-pressed="false">🎫 <span>प्रवेश पत्र</span> <small>13</small></button><button type="button" class="nk-chip " data-t="result" aria-pressed="false">📊 <span>परिणाम</span> <small>57</small></button><button type="button" class="nk-chip " data-t="answer" aria-pressed="false">🔑 <span>उत्तर कुंजी</span> <small>11</small></button></div></div>
-      <form class="nk-filter" id="nk-f" onsubmit="return false">
+      <form class="nk-filter" id="nk-f">
         <label class="nk-uw"><span>विश्वविद्यालय / कॉलेज (परीक्षा तिथि और फ़ॉर्म)</span><select id="nk-u"><option value="">सभी विश्वविद्यालय / कॉलेज</option><option value="snpv">Shaheed Nandkumar Patel Vishwavidyalaya, Raigarh (40)</option><option value="ktujm">Kushabhau Thakre Patrakarita Vishwavidyalaya, Raipur (26)</option><option value="hyv">Hemchand Yadav Vishwavidyalaya, Durg (25)</option><option value="smkv">Shaheed Mahendra Karma Vishwavidyalaya, Bastar (13)</option><option value="prsu">Pt. Ravishankar Shukla Vishwavidyalaya, Raipur (12)</option><option value="abvv">Atal Bihari Vajpayee Vishwavidyalaya, Bilaspur (10)</option><option value="pssou">Pt. Sundarlal Sharma (Open) Vishwavidyalaya, Bilaspur (9)</option><option value="igkv">Indira Gandhi Krishi Vishwavidyalaya, Raipur (5)</option><option value="csvtu">CSVTU (Chhattisgarh Swami Vivekanand Technical University), Bhilai (1)</option><option value="sggu">Sant Gahira Guru Vishwavidyalaya, Sarguja (1)</option><option value="ggu">Guru Ghasidas Vishwavidyalaya, Bilaspur (0)</option><option value="ignou">IGNOU (Admission / Exam) (0)</option></select></label>
         <label><span>राज्य</span><select id="nk-r"><option value="cg">छत्तीसगढ़</option><option disabled>अन्य राज्य (जल्द)</option></select></label>
         <label><span>ज़िला</span><select id="nk-z"><option value="">सभी ज़िले</option><optgroup label="सरगुजा संभाग"><option value="surguja">सरगुजा (अंबिकापुर)</option><option value="balrampur">बलरामपुर-रामानुजगंज</option><option value="surajpur">सूरजपुर</option><option value="koriya">कोरिया (बैकुंठपुर)</option><option value="mcb">मनेंद्रगढ़-चिरमिरी-भरतपुर (MCB)</option><option value="jashpur">जशपुर</option></optgroup><optgroup label="रायगढ़ क्षेत्र"><option value="raigarh">रायगढ़</option><option value="janjgir">जांजगीर-चांपा</option><option value="sakti">सक्ती</option><option value="sarangarh">सारंगढ़-बिलाईगढ़</option></optgroup><optgroup label="बिलासपुर क्षेत्र"><option value="bilaspur">बिलासपुर</option><option value="korba">कोरबा</option><option value="mungeli">मुंगेली</option><option value="gpm">गौरेला-पेंड्रा-मरवाही</option></optgroup><optgroup label="रायपुर क्षेत्र"><option value="raipur">रायपुर</option><option value="balodabazar">बलौदाबाज़ार-भाटापारा</option><option value="mahasamund">महासमुंद</option><option value="dhamtari">धमतरी</option><option value="gariaband">गरियाबंद</option></optgroup><optgroup label="दुर्ग क्षेत्र"><option value="durg">दुर्ग</option><option value="balod">बालोद</option><option value="bemetara">बेमेतरा</option><option value="rajnandgaon">राजनांदगांव</option><option value="kabirdham">कबीरधाम (कवर्धा)</option><option value="kcg">खैरागढ़-छुईखदान-गंडई</option><option value="mmac">मोहला-मानपुर-अंबागढ़ चौकी</option></optgroup><optgroup label="बस्तर संभाग"><option value="bastar">बस्तर (जगदलपुर)</option><option value="kondagaon">कोंडागांव</option><option value="kanker">कांकेर</option><option value="narayanpur">नारायणपुर</option><option value="dantewada">दंतेवाड़ा</option><option value="bijapur">बीजापुर</option><option value="sukma">सुकमा</option></optgroup></select></label>
@@ -5450,7 +5451,7 @@
     if(u){ uinfo.hidden=false; $('nk-ut').textContent='🏫 '+'{0}: परीक्षा की तारीख़ (समय-सारणी) और प्रवेश / फ़ॉर्म की सूचनाएँ नीचे अलग-अलग हैं।'.replace('{0}',M.us[u].n); var a=$('nk-ua'); if(M.us[u].u){ a.href=M.us[u].u; a.hidden=false; } else a.hidden=true; } else uinfo.hidden=true;
     if(save!==false){ var h=[]; if(cat) h.push('c='+cat); if(typ) h.push('t='+typ); if(u) h.push('u='+u); if(z) h.push('z='+z); if(s) h.push('s='+s); if(k) h.push('k='+k); history.replaceState(null,'',h.length?'#'+h.join('&'):location.pathname); }
   }
-  function load(){ var p={}; location.hash.slice(1).split('&').forEach(function(x){ var a=x.split('='); if(a[1]) p[a[0]]=decodeURIComponent(a[1]); }); cat=M.cats[p.c]?p.c:''; typ=/^(apply|exam|admit|result|answer)$/.test(p.t||'')?p.t:''; press(cbox,cat); press(tbox,typ); us.value=M.us[p.u]?p.u:''; zs.value=M.zile[p.z]?p.z:''; fillSanstha(); ss.value=M.srcs[p.s]?p.s:''; ks.value=/^(job|exam|admit|result|notice)$/.test(p.k||'')?p.k:''; lim=10; apply(false); }
+  function load(){ var p={}; location.hash.slice(1).split('&').forEach(function(x){ var a=x.split('='); if(a[1]) try{ p[a[0]]=decodeURIComponent(a[1]); }catch(e){} }); cat=M.cats[p.c]?p.c:''; typ=/^(apply|exam|admit|result|answer)$/.test(p.t||'')?p.t:''; press(cbox,cat); press(tbox,typ); us.value=M.us[p.u]?p.u:''; zs.value=M.zile[p.z]?p.z:''; fillSanstha(); ss.value=M.srcs[p.s]?p.s:''; ks.value=/^(job|exam|admit|result|notice)$/.test(p.k||'')?p.k:''; lim=10; apply(false); }
   cbox.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b||b.disabled) return; cat=b.dataset.c===cat?'':b.dataset.c; press(cbox,cat); lim=10; apply(); });
   tbox.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b||b.disabled) return; typ=b.dataset.t===typ?'':b.dataset.t; press(tbox,typ); lim=10; apply(); });
   us.addEventListener('change',function(){ lim=10; apply(); });
@@ -5458,6 +5459,7 @@
   ss.addEventListener('change',function(){ lim=10; apply(); });
   ks.addEventListener('change',function(){ lim=10; apply(); });
   q.addEventListener('input',function(){ lim=10; apply(false); });
+  $('nk-f').addEventListener('submit',function(e){ e.preventDefault(); });
   more.addEventListener('click',function(){ lim+=20; apply(false); });
   reset.addEventListener('click',function(){ zs.value=''; ks.value=''; us.value=''; q.value=''; cat=''; typ=''; press(cbox,''); press(tbox,''); fillSanstha(); ss.value=''; lim=10; apply(); });
   window.addEventListener('hashchange',load);
@@ -5507,7 +5509,7 @@
   <div class="wrap f-bottom">
     <span>© <span id="yr">2026</span> PANKAJ CHOICE CENTER · खड़गवां, MCB / जिल्दा, कोरिया</span>
     <span>🔒 कोई कुकी या विज्ञापन-ट्रैकिंग नहीं · फ़ॉर्म के संदेश सुरक्षित (एन्क्रिप्टेड)</span>
-    <!--noi18n--><span class="upd">🕒 अंतिम अपडेट: <time>24 दिस॰ 2026, 11:13 pm</time></span><!--/noi18n-->
+    <!--noi18n--><span class="f-upd">🕒 अंतिम अपडेट: <time>24 दिस॰ 2026, 11:51 pm</time></span><!--/noi18n-->
     <span class="visits" data-ns="pcc-cgpankaj22-cgpankaj22-github-io" data-base="10000" hidden>👁️ <b>10,000</b> विज़िट</span>
     <div class="credit">Pankaj Jaiswal · * द्वारा विकसित<a href="tel:+917771358028">07771358028</a>* ·</div>
   </div>
@@ -5774,8 +5776,9 @@
     var res = await Promise.all([toBot(body), toGoogle(body)]);
     return res[0] || res[1];
   }
-  function phoneOk(p) { var d = String(p).replace(/\D/g, ''); if (d.length === 12 && d.indexOf('91') === 0) d = d.slice(2); if (d.length === 11 && d[0] === '0') d = d.slice(1); return /^[6-9]\d{9}$/.test(d) ? d : ''; }
-  function niceDate(d) { return new Date(d + 'T12:00:00').toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' }); }
+  // "+91 98765 432" (adhoora) ko 9198765432 na samjhe: + / 00 ke baad 91 desh ka code hi hai
+  function phoneOk(p) { var d = String(p).replace(/\D/g, ''); if (/^\s*(\+|00)\s*91/.test(p)) d = d.replace(/^(00)?91/, ''); if (d.length === 12 && d.indexOf('91') === 0) d = d.slice(2); if (d.length === 11 && d[0] === '0') d = d.slice(1); return /^[6-9]\d{9}$/.test(d) ? d : ''; }
+  function niceDate(d) { return new Date(d + 'T12:00:00').toLocaleDateString(document.documentElement.lang === 'hi' ? 'hi-IN' : 'en-IN', { weekday: 'long', day: 'numeric', month: 'long' }); }
   function waLink(text) { return 'https://wa.me/' + C.wa + (text ? '?text=' + encodeURIComponent(text) : ''); }
   /** Live chat: pehle seedha (tunnel), na chale to relay (Google Form dheema hai). false = dono fail */
   async function sendChat(f) {
@@ -5833,6 +5836,7 @@
     raw = String(raw || '').trim(); if (!raw) return '';
     var d = raw.replace(/\D/g, '');
     if (/[a-z]/i.test(raw)) return 'सिर्फ़ अंक (0-9) लिखें';
+    if (/^(\+|00)\s*91/.test(raw)) d = d.replace(/^(00)?91/, '');
     if (d.length === 11 && d[0] === '0') d = d.slice(1);
     if (d.length === 12 && d.indexOf('91') === 0) d = d.slice(2);
     if (d.length > 10) return 'नंबर में {0} अंक हैं, 10 चाहिए'.replace('{0}', d.length);
@@ -5885,7 +5889,7 @@
     return best >= 1 ? hits : [];
   }
   var IS = {
-    hello: /^(hi+|hello|helo|hey|namaste|namaskar|ram ram|jai\s*\w+|good\s*(morning|evening|afternoon)|हेलो|नमस्ते|नमस्कार|राम राम)\b/,
+    hello: /^(hi+|hello|helo|hey|namaste|namaskar|ram ram|jai\s*\w+|good\s*(morning|evening|afternoon))\b|^(हेलो|नमस्ते|नमस्कार|राम राम)/, // \b sirf English akshar par chalta hai
     thanks: /thank|thnx|dhanyavaad|dhanyawad|shukriya|\bok+\b|okay|theek|धन्यवाद|शुक्रिया|ठीक/,
     howLong: /kitne\s*din|kitna\s*(time|samay)|time\s*lag|kab\s*tak\s*(ban|mil|aa)|कितने\s*दिन|कितना\s*समय/,
     bye: /\bbye\b|alvida|tata|अलविदा/,
@@ -5934,13 +5938,16 @@
         el.className = 'cb-chip' + (b.main ? ' cb-main' : '');
         el.textContent = b.label;
         if (b.href) { el.href = b.href; if (/^https?:/.test(b.href)) { el.target = '_blank'; el.rel = 'noopener noreferrer'; } }
-        else { el.type = 'button'; el.addEventListener('click', function () { if (b.say) add('me', b.say); b.go(); }); }
+        else { el.type = 'button'; el.addEventListener('click', function () { if (b.say) add('me', b.say); dropFlow(); b.go(); }); }
         row.appendChild(el);
       });
       log.appendChild(row);
     }
     scroll();
   }
+  // Button dabaya = pichhla adhoora sawal (naam / number) chhoda; warna agla likha us sawal ka jawab maana jata tha.
+  // CAPTCHA / OTP ka intezaar rehta hai (woh UIDAI / UTI par khula hai)
+  function dropFlow() { if (flow && !/Captcha$|Otp$/.test(flow.step)) flow = null; }
   function bot(text, buttons) { setTimeout(function () { add('bot', text, buttons); }, 280); }
 
   var page = D.pages || {};
@@ -5960,7 +5967,7 @@
       on('aadhaarRetrieve') ? { label: '🔎 आधार नंबर भूल गए', say: 'आधार नंबर भूल गए', go: showRetrieve } : null,
       on('aadhaarVid') ? { label: '🆔 VID', say: 'VID', go: showVid } : null,
       { label: '🪪 आधार दस्तावेज़ / फ़ॉर्म', say: 'आधार दस्तावेज़', go: showAadhaarDocs },
-      { label: '📅 आधार कैलेंडर', say: 'आधार कैलेंडर', go: function () { answer('aadhaar calendar'); } },
+      { label: '📅 आधार कैलेंडर', say: 'आधार कैलेंडर', go: showCalendar },
       on('panStatus') ? { label: '💳 पैन कार्ड स्टेटस', say: 'पैन कार्ड स्टेटस', go: showPanStatus } : null,
       { label: '💬 मालिक से बात', say: 'मालिक से बात', go: function () { talkOwner(); } }
     ].filter(Boolean);
@@ -6094,7 +6101,9 @@
   async function liveSay(text) {
     var ph = P.phoneOk(text);
     if (ph) live.phone = ph;
-    await P.sendChat({ sid: live.sid, text: text, name: live.name, phone: live.phone });
+    var ok = false;
+    try { ok = await P.sendChat({ sid: live.sid, text: text, name: live.name, phone: live.phone }); } catch (e) { ok = false; }
+    if (!ok) bot('अभी नहीं भेज पाई। WhatsApp या कॉल करें:', [{ label: '💬 WhatsApp', main: true, href: P.waLink(text) }, { label: '📞 कॉल', href: 'tel:+91' + D.mobile }]);
   }
 
   // ---------- Aadhaar se jude number ki pehchan (src/aadhaar-id.js ka browser wala roop: dono saath badlein) ----------
@@ -6195,6 +6204,9 @@
        { label: '📋 पूरी सूची', say: 'दस्तावेज़ सूची', go: function () { askPdf('docListHi'); } },
        { label: '📄 सब एक पेज पर', href: 'aadhaar.html' },
        { label: '🏠 मेन्यू', say: 'मेन्यू', go: hello }]);
+  }
+  function showCalendar() {
+    bot('📅 *UIDAI कैलेंडर*: कौन सा चाहिए?', [{ label: '📅 आधार ई-कैलेंडर', main: true, say: 'ई-कैलेंडर', go: function () { askPdf('calYear'); } }, { label: '🎓 ट्रेनिंग कैलेंडर', say: 'ट्रेनिंग कैलेंडर', go: function () { askPdf('calTraining'); } }, { label: '🏠 मेन्यू', say: 'मेन्यू', go: hello }]);
   }
   function askPdf(kind) {
     if (!P.canSend || !P.relayOrigin || !window.EventSource || !window.crypto || !crypto.subtle) {
@@ -6627,7 +6639,7 @@
     if (/calend[ae]r|kalendar|kelendar|कैलेंडर|कैलेण्डर/.test(t)) {
       var trn = /training|ट्रेनिंग/.test(t);
       if (trn) { askPdf('calTraining'); return; }
-      bot('📅 *UIDAI कैलेंडर*: कौन सा चाहिए?', [{ label: '📅 आधार ई-कैलेंडर', main: true, say: 'ई-कैलेंडर', go: function () { askPdf('calYear'); } }, { label: '🎓 ट्रेनिंग कैलेंडर', say: 'ट्रेनिंग कैलेंडर', go: function () { askPdf('calTraining'); } }, { label: '🏠 मेन्यू', say: 'मेन्यू', go: hello }]);
+      showCalendar();
       return;
     }
     // "aadhaar verify" / "aadhaar download" likha

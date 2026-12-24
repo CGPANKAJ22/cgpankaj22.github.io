@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-qCaYghHwJlZypeDE+7AN9jVyVP8vtZqoviTvPUz7e9Y=' 'sha256-XGTF0nsWDyH1dBCsW8rkm2sqPsmL3Seinzm2jVuK1mQ=' 'sha256-zT6ziGpVqFFsg+PgFhMArwf2yvRrdmGykHwMKJupDr0=' 'sha256-M6zLAIivTVMpEoUudkxZ1DNtwihwWHGf6MuDkBRrXFE=' 'sha256-XlEAEhBVnezgwkL3J12TzjknuIR9qQ7rQ497IJZXxvo=' 'sha256-bBWGHB4J/dIaHataeHi+5qhQ4ym+74ZmOd/NIO1YxEM=' 'sha256-dJSwhSBFaookbdsVVucPpBWb3hjJSkJZCqx6GKfacTk=' 'sha256-90ZhA0a0mTHs9iqv6f2jznSGi6DaU6RdZ4zULtzaZ0w='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://images.pexels.com; connect-src 'self' https://ntfy.sh https://*.trycloudflare.com https://docs.google.com https://abacus.jasoncameron.dev; frame-src https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-qCaYghHwJlZypeDE+7AN9jVyVP8vtZqoviTvPUz7e9Y=' 'sha256-XGTF0nsWDyH1dBCsW8rkm2sqPsmL3Seinzm2jVuK1mQ=' 'sha256-zT6ziGpVqFFsg+PgFhMArwf2yvRrdmGykHwMKJupDr0=' 'sha256-M6zLAIivTVMpEoUudkxZ1DNtwihwWHGf6MuDkBRrXFE=' 'sha256-tzIuBzxvav8x0270wlhv6t8IoFbs8b5D8WvJ4oSgLaY=' 'sha256-bBWGHB4J/dIaHataeHi+5qhQ4ym+74ZmOd/NIO1YxEM=' 'sha256-dJSwhSBFaookbdsVVucPpBWb3hjJSkJZCqx6GKfacTk=' 'sha256-90ZhA0a0mTHs9iqv6f2jznSGi6DaU6RdZ4zULtzaZ0w='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://images.pexels.com; connect-src 'self' https://ntfy.sh https://*.trycloudflare.com https://docs.google.com https://abacus.jasoncameron.dev; frame-src https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="format-detection" content="telephone=no">
 <title>आधार दस्तावेज़ और फ़ॉर्म | PANKAJ CHOICE CENTER</title>
@@ -819,6 +819,7 @@
   /* ✂️ Crop · PDF se Photo */
   .tools .tabs.t4 { grid-template-columns: repeat(4, 1fr); }
   @media (max-width: 640px) { .tools .tabs.t4 { grid-template-columns: 1fr 1fr; } }
+  #t-crop [hidden] { display: none; }
   .c-work { display: grid; gap: 12px; }
   .c-pw { display: flex; gap: 10px; align-items: end; flex-wrap: wrap; }
   .c-pw .field { flex: 1 1 240px; }
@@ -1438,7 +1439,7 @@
 .uc-img{display:block;max-width:100%;height:auto;border-radius:10px;margin:.5rem 0;border:1px solid #e5e7eb}
 
 /* Appointment calendar: chhutti laal ✖ */
-.acal{display:flex;flex-wrap:wrap;gap:12px;margin:.4rem 0 .8rem}
+.acal{display:flex;flex-wrap:wrap;gap:12px;margin:.4rem 0 .8rem}.acal[hidden]{display:none}
 .acal-m{flex:1 1 250px;border:1px solid #e5e7eb;border-radius:10px;padding:8px;background:#fff}
 .acal-h{font-weight:700;text-align:center;margin-bottom:6px}
 .acal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
@@ -1566,9 +1567,9 @@
       <ul class="ad-gl"><li><b>POI</b> = पहचान का प्रमाण</li><li><b>POA</b> = पते का प्रमाण</li><li><b>POR</b> = रिश्ते का प्रमाण (परिवार के मुखिया से)</li><li><b>DOB</b> = जन्म तिथि का प्रमाण</li></ul>
       <p class="ad-eg"><b>यह दस्तावेज़ किस काम में लगेगा?</b> जैसे: पता बदलना है → POA: बिजली बिल / बैंक पासबुक / राशन कार्ड</p>
       <p class="ad-ldate">🗓️ सूची की तारीख़: Oct 2026 (हिंदी) · Jun 2026 (English)</p></div>
-    <div class="ad-btns"><a class="ad-btn " href="pdf.html#f=aadhaar%2FdocListHi.pdf&t=%E0%A4%86%E0%A4%A7%E0%A4%BE%E0%A4%B0%20%E0%A4%A6%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A4%BE%E0%A4%B5%E0%A5%87%E0%A4%9C%E0%A4%BC%E0%A5%8B%E0%A4%82%20%E0%A4%95%E0%A5%80%20%E0%A4%B8%E0%A5%82%E0%A4%9A%E0%A5%80%20(%E0%A4%B9%E0%A4%BF%E0%A4%82%E0%A4%A6%E0%A5%80)" target="_blank" rel="noopener">हिंदी</a><a class="ad-btn ghost" href="pdf.html#f=aadhaar%2FdocListEn.pdf&t=%E0%A4%86%E0%A4%A7%E0%A4%BE%E0%A4%B0%20%E0%A4%A6%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A4%BE%E0%A4%B5%E0%A5%87%E0%A4%9C%E0%A4%BC%20%E0%A4%B8%E0%A5%82%E0%A4%9A%E0%A5%80%20(English)" target="_blank" rel="noopener">📄 List PDF (English)</a><a class="ad-btn ghost" href="pdf.html#f=aadhaar%2FdocListEn.pdf&t=Supporting%20document%3A%20Certificate%20%2F%20Self-declaration%20format%20(UIDAI)&p=15,14,20,21" target="_blank" rel="noopener">📝 सहायक दस्तावेज़ (प्रमाण पत्र का प्रारूप)</a></div>
+    <div class="ad-btns"><a class="ad-btn " href="pdf.html#f=aadhaar%2FdocListHi.pdf&t=%E0%A4%86%E0%A4%A7%E0%A4%BE%E0%A4%B0%20%E0%A4%A6%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A4%BE%E0%A4%B5%E0%A5%87%E0%A4%9C%E0%A4%BC%E0%A5%8B%E0%A4%82%20%E0%A4%95%E0%A5%80%20%E0%A4%B8%E0%A5%82%E0%A4%9A%E0%A5%80%20(%E0%A4%B9%E0%A4%BF%E0%A4%82%E0%A4%A6%E0%A5%80)" target="_blank" rel="noopener">हिंदी</a><a class="ad-btn ghost" href="pdf.html#f=aadhaar%2FdocListEn.pdf&t=%E0%A4%86%E0%A4%A7%E0%A4%BE%E0%A4%B0%20%E0%A4%A6%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A4%BE%E0%A4%B5%E0%A5%87%E0%A4%9C%E0%A4%BC%20%E0%A4%B8%E0%A5%82%E0%A4%9A%E0%A5%80%20(English)" target="_blank" rel="noopener">📄 सूची PDF (English)</a><a class="ad-btn ghost" href="pdf.html#f=aadhaar%2FdocListEn.pdf&t=Supporting%20document%3A%20Certificate%20%2F%20Self-declaration%20format%20(UIDAI)&p=15,14,20,21" target="_blank" rel="noopener">📝 सहायक दस्तावेज़ (प्रमाण पत्र का प्रारूप)</a></div>
   </div>
-  <div class="ad-chips-w"><h2 class="ad-chips-h">🔎 आपको क्या करवाना है?</h2><div class="ad-chips"><a href="#ad-adult" class="ad-chip"><b>✏️ नाम बदलना <i aria-hidden="true">↓</i></b><small>POI: नए नाम और फ़ोटो वाला दस्तावेज़ (वोटर आईडी, पासपोर्ट, राशन कार्ड; पैन नहीं चलता)</small></a><a href="#ad-adult" class="ad-chip"><b>🏠 पता बदलना <i aria-hidden="true">↓</i></b><small>POA: बिजली बिल / बैंक पासबुक / राशन कार्ड</small></a><a href="#ad-teen" class="ad-chip"><b>🎂 जन्म तिथि <i aria-hidden="true">↓</i></b><small>DOB: जन्म प्रमाण पत्र / 10वीं की मार्कशीट। 18 से कम: सिर्फ़ जन्म प्रमाण पत्र</small></a><div class="ad-chip"><b>📱 मोबाइल / ईमेल</b><small>कोई दस्तावेज़ नहीं। आधार लेकर ख़ुद केंद्र आएँ (उंगली का निशान लगेगा)। पुराना नंबर चालू हो तो आधार मोबाइल ऐप से भी बदल सकते हैं।</small></div><div class="ad-chip"><b>📸 Photo / Biometric</b><small>कोई दस्तावेज़ नहीं। 5 और 15 साल पर बच्चे का MBU ज़रूरी</small></div><a href="#ad-child" class="ad-chip"><b>👶 नया आधार 0-5 <i aria-hidden="true">↓</i></b><small>जन्म प्रमाण पत्र + माता/पिता का आधार · फ़ॉर्म 5</small></a><a href="#ad-teen" class="ad-chip"><b>🧒 नया आधार 5-18 <i aria-hidden="true">↓</i></b><small>POI + POA या माता/पिता का आधार · फ़ॉर्म 3</small></a><a href="#ad-adult" class="ad-chip"><b>🧑 नया आधार 18+ <i aria-hidden="true">↓</i></b><small>POI + POA + DOB · फ़ॉर्म 1</small></a></div></div>
+  <div class="ad-chips-w"><h2 class="ad-chips-h">🔎 आपको क्या करवाना है?</h2><div class="ad-chips"><a href="#ad-adult" class="ad-chip"><b>✏️ नाम बदलना <i aria-hidden="true">↓</i></b><small>POI: नए नाम और फ़ोटो वाला दस्तावेज़ (वोटर आईडी, पासपोर्ट, राशन कार्ड; पैन नहीं चलता)</small></a><a href="#ad-adult" class="ad-chip"><b>🏠 पता बदलना <i aria-hidden="true">↓</i></b><small>POA: बिजली बिल / बैंक पासबुक / राशन कार्ड</small></a><a href="#ad-teen" class="ad-chip"><b>🎂 जन्म तिथि <i aria-hidden="true">↓</i></b><small>DOB: जन्म प्रमाण पत्र / 10वीं की मार्कशीट। 18 से कम: सिर्फ़ जन्म प्रमाण पत्र</small></a><div class="ad-chip"><b>📱 मोबाइल / ईमेल</b><small>कोई दस्तावेज़ नहीं। आधार लेकर ख़ुद केंद्र आएँ (उंगली का निशान लगेगा)। पुराना नंबर चालू हो तो आधार मोबाइल ऐप से भी बदल सकते हैं।</small></div><div class="ad-chip"><b>📸 फ़ोटो / बायोमेट्रिक</b><small>कोई दस्तावेज़ नहीं। 5 और 15 साल पर बच्चे का MBU ज़रूरी</small></div><a href="#ad-child" class="ad-chip"><b>👶 नया आधार 0-5 <i aria-hidden="true">↓</i></b><small>जन्म प्रमाण पत्र + माता/पिता का आधार · फ़ॉर्म 5</small></a><a href="#ad-teen" class="ad-chip"><b>🧒 नया आधार 5-18 <i aria-hidden="true">↓</i></b><small>POI + POA या माता/पिता का आधार · फ़ॉर्म 3</small></a><a href="#ad-adult" class="ad-chip"><b>🧑 नया आधार 18+ <i aria-hidden="true">↓</i></b><small>POI + POA + DOB · फ़ॉर्म 1</small></a></div></div>
   <div class="ag" id="ag" data-wa="https://wa.me/918770882942">
     <div class="ag-head">
       <h2>🧭 आधार सुधार गाइड — नाम, जन्म तिथि, लिंग, पता, मोबाइल, ईमेल</h2>
@@ -1950,7 +1951,7 @@
     <div class="ad-rows"><div class="ad-row"><span><b>Form 2</b> · NRI (विदेश का पता), 18+</span><span><a class="ad-btn sm" href="pdf.html#f=aadhaar%2Fform2Hi.pdf&t=%E0%A4%B9%E0%A4%BF%E0%A4%82%E0%A4%A6%E0%A5%80" target="_blank" rel="noopener">हिंदी</a><a class="ad-btn sm ghost" href="pdf.html#f=aadhaar%2Fform2En.pdf&t=Aadhaar%20Form%202%20(English)" target="_blank" rel="noopener">English</a></span></div><div class="ad-row"><span><b>Form 4</b> · NRI बच्चा (विदेश का पता), 5–18</span><span><a class="ad-btn sm" href="pdf.html#f=aadhaar%2Fform4Hi.pdf&t=%E0%A4%B9%E0%A4%BF%E0%A4%82%E0%A4%A6%E0%A5%80" target="_blank" rel="noopener">हिंदी</a><a class="ad-btn sm ghost" href="pdf.html#f=aadhaar%2Fform4En.pdf&t=Aadhaar%20Form%204%20(English)" target="_blank" rel="noopener">English</a></span></div><div class="ad-row"><span><b>Form 6</b> · NRI बच्चा (विदेश का पता), 0–5</span><span><a class="ad-btn sm" href="pdf.html#f=aadhaar%2Fform6Hi.pdf&t=%E0%A4%B9%E0%A4%BF%E0%A4%82%E0%A4%A6%E0%A5%80" target="_blank" rel="noopener">हिंदी</a><a class="ad-btn sm ghost" href="pdf.html#f=aadhaar%2Fform6En.pdf&t=Aadhaar%20Form%206%20(English)" target="_blank" rel="noopener">English</a></span></div><div class="ad-row"><span><b>Form 7</b> · भारत में रहने वाले विदेशी, 18+</span><span><a class="ad-btn sm" href="pdf.html#f=aadhaar%2Fform7Hi.pdf&t=%E0%A4%B9%E0%A4%BF%E0%A4%82%E0%A4%A6%E0%A5%80" target="_blank" rel="noopener">हिंदी</a><a class="ad-btn sm ghost" href="pdf.html#f=aadhaar%2Fform7En.pdf&t=Aadhaar%20Form%207%20(English)" target="_blank" rel="noopener">English</a></span></div><div class="ad-row"><span><b>Form 8</b> · भारत में रहने वाले विदेशी, 18 से कम</span><span><a class="ad-btn sm" href="pdf.html#f=aadhaar%2Fform8Hi.pdf&t=%E0%A4%B9%E0%A4%BF%E0%A4%82%E0%A4%A6%E0%A5%80" target="_blank" rel="noopener">हिंदी</a><a class="ad-btn sm ghost" href="pdf.html#f=aadhaar%2Fform8En.pdf&t=Aadhaar%20Form%208%20(English)" target="_blank" rel="noopener">English</a></span></div></div>
   </details>
   <div class="ad-main ad-cal">
-    <div><h2>📅 UIDAI Calendar</h2><p>आधार ई-कैलेंडर और ऑपरेटर का ट्रेनिंग कैलेंडर (UIDAI की साइट पर)।</p></div>
+    <div><h2>📅 UIDAI कैलेंडर</h2><p>आधार ई-कैलेंडर और ऑपरेटर का ट्रेनिंग कैलेंडर (UIDAI की साइट पर)।</p></div>
     <div class="ad-btns"><a class="ad-btn" href="../aadhaar/calYear.pdf" target="_blank" rel="noopener noreferrer">📅 ई-कैलेंडर</a><a class="ad-btn ghost" href="../aadhaar/calTraining.pdf" target="_blank" rel="noopener noreferrer">🎓 ट्रेनिंग कैलेंडर</a></div>
   </div>
   <div class="ad-print-row"><button type="button" class="ad-btn" id="ad-print">🖨️ इस पेज की PDF बनाएँ / प्रिंट</button>
@@ -2002,7 +2003,7 @@
   <div class="wrap f-bottom">
     <span>© <span id="yr">2026</span> PANKAJ CHOICE CENTER · खड़गवां, MCB / जिल्दा, कोरिया</span>
     <span>🔒 कोई कुकी या विज्ञापन-ट्रैकिंग नहीं · फ़ॉर्म के संदेश सुरक्षित (एन्क्रिप्टेड)</span>
-    <!--noi18n--><span class="upd">🕒 अंतिम अपडेट: <time>24 दिस॰ 2026, 11:13 pm</time></span><!--/noi18n-->
+    <!--noi18n--><span class="f-upd">🕒 अंतिम अपडेट: <time>24 दिस॰ 2026, 11:51 pm</time></span><!--/noi18n-->
     <span class="visits" data-ns="pcc-cgpankaj22-cgpankaj22-github-io" data-base="10000" hidden>👁️ <b>10,000</b> विज़िट</span>
     <div class="credit">Pankaj Jaiswal · * द्वारा विकसित<a href="tel:+917771358028">07771358028</a>* ·</div>
   </div>
@@ -2269,8 +2270,9 @@
     var res = await Promise.all([toBot(body), toGoogle(body)]);
     return res[0] || res[1];
   }
-  function phoneOk(p) { var d = String(p).replace(/\D/g, ''); if (d.length === 12 && d.indexOf('91') === 0) d = d.slice(2); if (d.length === 11 && d[0] === '0') d = d.slice(1); return /^[6-9]\d{9}$/.test(d) ? d : ''; }
-  function niceDate(d) { return new Date(d + 'T12:00:00').toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' }); }
+  // "+91 98765 432" (adhoora) ko 9198765432 na samjhe: + / 00 ke baad 91 desh ka code hi hai
+  function phoneOk(p) { var d = String(p).replace(/\D/g, ''); if (/^\s*(\+|00)\s*91/.test(p)) d = d.replace(/^(00)?91/, ''); if (d.length === 12 && d.indexOf('91') === 0) d = d.slice(2); if (d.length === 11 && d[0] === '0') d = d.slice(1); return /^[6-9]\d{9}$/.test(d) ? d : ''; }
+  function niceDate(d) { return new Date(d + 'T12:00:00').toLocaleDateString(document.documentElement.lang === 'hi' ? 'hi-IN' : 'en-IN', { weekday: 'long', day: 'numeric', month: 'long' }); }
   function waLink(text) { return 'https://wa.me/' + C.wa + (text ? '?text=' + encodeURIComponent(text) : ''); }
   /** Live chat: pehle seedha (tunnel), na chale to relay (Google Form dheema hai). false = dono fail */
   async function sendChat(f) {
@@ -2328,6 +2330,7 @@
     raw = String(raw || '').trim(); if (!raw) return '';
     var d = raw.replace(/\D/g, '');
     if (/[a-z]/i.test(raw)) return 'सिर्फ़ अंक (0-9) लिखें';
+    if (/^(\+|00)\s*91/.test(raw)) d = d.replace(/^(00)?91/, '');
     if (d.length === 11 && d[0] === '0') d = d.slice(1);
     if (d.length === 12 && d.indexOf('91') === 0) d = d.slice(2);
     if (d.length > 10) return 'नंबर में {0} अंक हैं, 10 चाहिए'.replace('{0}', d.length);
@@ -2380,7 +2383,7 @@
     return best >= 1 ? hits : [];
   }
   var IS = {
-    hello: /^(hi+|hello|helo|hey|namaste|namaskar|ram ram|jai\s*\w+|good\s*(morning|evening|afternoon)|हेलो|नमस्ते|नमस्कार|राम राम)\b/,
+    hello: /^(hi+|hello|helo|hey|namaste|namaskar|ram ram|jai\s*\w+|good\s*(morning|evening|afternoon))\b|^(हेलो|नमस्ते|नमस्कार|राम राम)/, // \b sirf English akshar par chalta hai
     thanks: /thank|thnx|dhanyavaad|dhanyawad|shukriya|\bok+\b|okay|theek|धन्यवाद|शुक्रिया|ठीक/,
     howLong: /kitne\s*din|kitna\s*(time|samay)|time\s*lag|kab\s*tak\s*(ban|mil|aa)|कितने\s*दिन|कितना\s*समय/,
     bye: /\bbye\b|alvida|tata|अलविदा/,
@@ -2429,13 +2432,16 @@
         el.className = 'cb-chip' + (b.main ? ' cb-main' : '');
         el.textContent = b.label;
         if (b.href) { el.href = b.href; if (/^https?:/.test(b.href)) { el.target = '_blank'; el.rel = 'noopener noreferrer'; } }
-        else { el.type = 'button'; el.addEventListener('click', function () { if (b.say) add('me', b.say); b.go(); }); }
+        else { el.type = 'button'; el.addEventListener('click', function () { if (b.say) add('me', b.say); dropFlow(); b.go(); }); }
         row.appendChild(el);
       });
       log.appendChild(row);
     }
     scroll();
   }
+  // Button dabaya = pichhla adhoora sawal (naam / number) chhoda; warna agla likha us sawal ka jawab maana jata tha.
+  // CAPTCHA / OTP ka intezaar rehta hai (woh UIDAI / UTI par khula hai)
+  function dropFlow() { if (flow && !/Captcha$|Otp$/.test(flow.step)) flow = null; }
   function bot(text, buttons) { setTimeout(function () { add('bot', text, buttons); }, 280); }
 
   var page = D.pages || {};
@@ -2455,7 +2461,7 @@
       on('aadhaarRetrieve') ? { label: '🔎 आधार नंबर भूल गए', say: 'आधार नंबर भूल गए', go: showRetrieve } : null,
       on('aadhaarVid') ? { label: '🆔 VID', say: 'VID', go: showVid } : null,
       { label: '🪪 आधार दस्तावेज़ / फ़ॉर्म', say: 'आधार दस्तावेज़', go: showAadhaarDocs },
-      { label: '📅 आधार कैलेंडर', say: 'आधार कैलेंडर', go: function () { answer('aadhaar calendar'); } },
+      { label: '📅 आधार कैलेंडर', say: 'आधार कैलेंडर', go: showCalendar },
       on('panStatus') ? { label: '💳 पैन कार्ड स्टेटस', say: 'पैन कार्ड स्टेटस', go: showPanStatus } : null,
       { label: '💬 मालिक से बात', say: 'मालिक से बात', go: function () { talkOwner(); } }
     ].filter(Boolean);
@@ -2589,7 +2595,9 @@
   async function liveSay(text) {
     var ph = P.phoneOk(text);
     if (ph) live.phone = ph;
-    await P.sendChat({ sid: live.sid, text: text, name: live.name, phone: live.phone });
+    var ok = false;
+    try { ok = await P.sendChat({ sid: live.sid, text: text, name: live.name, phone: live.phone }); } catch (e) { ok = false; }
+    if (!ok) bot('अभी नहीं भेज पाई। WhatsApp या कॉल करें:', [{ label: '💬 WhatsApp', main: true, href: P.waLink(text) }, { label: '📞 कॉल', href: 'tel:+91' + D.mobile }]);
   }
 
   // ---------- Aadhaar se jude number ki pehchan (src/aadhaar-id.js ka browser wala roop: dono saath badlein) ----------
@@ -2690,6 +2698,9 @@
        { label: '📋 पूरी सूची', say: 'दस्तावेज़ सूची', go: function () { askPdf('docListHi'); } },
        { label: '📄 सब एक पेज पर', href: 'aadhaar.html' },
        { label: '🏠 मेन्यू', say: 'मेन्यू', go: hello }]);
+  }
+  function showCalendar() {
+    bot('📅 *UIDAI कैलेंडर*: कौन सा चाहिए?', [{ label: '📅 आधार ई-कैलेंडर', main: true, say: 'ई-कैलेंडर', go: function () { askPdf('calYear'); } }, { label: '🎓 ट्रेनिंग कैलेंडर', say: 'ट्रेनिंग कैलेंडर', go: function () { askPdf('calTraining'); } }, { label: '🏠 मेन्यू', say: 'मेन्यू', go: hello }]);
   }
   function askPdf(kind) {
     if (!P.canSend || !P.relayOrigin || !window.EventSource || !window.crypto || !crypto.subtle) {
@@ -3122,7 +3133,7 @@
     if (/calend[ae]r|kalendar|kelendar|कैलेंडर|कैलेण्डर/.test(t)) {
       var trn = /training|ट्रेनिंग/.test(t);
       if (trn) { askPdf('calTraining'); return; }
-      bot('📅 *UIDAI कैलेंडर*: कौन सा चाहिए?', [{ label: '📅 आधार ई-कैलेंडर', main: true, say: 'ई-कैलेंडर', go: function () { askPdf('calYear'); } }, { label: '🎓 ट्रेनिंग कैलेंडर', say: 'ट्रेनिंग कैलेंडर', go: function () { askPdf('calTraining'); } }, { label: '🏠 मेन्यू', say: 'मेन्यू', go: hello }]);
+      showCalendar();
       return;
     }
     // "aadhaar verify" / "aadhaar download" likha
