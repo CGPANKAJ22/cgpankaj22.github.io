@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>PayloadContent</key>
+	<array>
+		<dict>
+			<key>DNSSettings</key>
+			<dict>
+				<key>DNSProtocol</key>
+				<string>HTTPS</string>
+				<key>ServerAddresses</key>
+				<array>
+					<string>76.76.2.41</string>
+					<string>76.76.10.41</string>
+					<string>2606:1a40::41</string>
+					<string>2606:1a40:1::41</string>
+				</array>
+				<key>ServerURL</key>
+				<string>https://freedns.controld.com/x-hagezi-pro</string>
+			</dict>
+			<key>PayloadDisplayName</key>
+			<string>Ad-Block Normal DNS</string>
+			<key>PayloadIdentifier</key>
+			<string>in.pankajchoicecenter.adblock.dns</string>
+			<key>PayloadType</key>
+			<string>com.apple.dnsSettings.managed</string>
+			<key>PayloadUUID</key>
+			<string>6CC6F5B2-0BDB-5D0C-A10F-B49BAD96A18A</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+		</dict>
+	</array>
+	<key>PayloadDescription</key>
+	<string>Ads aur trackers block karta hai. DNS queries encrypted form me Control D ke server par jaati hain (HaGeZi pro list). Yeh VPN nahi hai. Band karne ke liye profile remove karein.</string>
+	<key>PayloadDisplayName</key>
+	<string>Pankaj Choice Center Ad-Block Normal</string>
+	<key>PayloadIdentifier</key>
+	<string>in.pankajchoicecenter.adblock</string>
+	<key>PayloadOrganization</key>
+	<string>Pankaj Choice Center</string>
+	<key>PayloadRemovalDisallowed</key>
+	<false/>
+	<key>PayloadType</key>
+	<string>Configuration</string>
+	<key>PayloadUUID</key>
+	<string>708EAE1C-AE63-5107-A3F5-AA7FFDB5D37C</string>
+	<key>PayloadVersion</key>
+	<integer>1</integer>
+</dict>
+</plist>
