@@ -7,14 +7,16 @@
 		<dict>
 			<key>DNSSettings</key>
 			<dict>
+				<key>AllowFailover</key>
+				<true/>
 				<key>DNSProtocol</key>
 				<string>HTTPS</string>
 				<key>ServerAddresses</key>
 				<array>
-					<string>76.76.2.41</string>
-					<string>76.76.10.41</string>
-					<string>2606:1a40::41</string>
-					<string>2606:1a40:1::41</string>
+					<string>76.76.2.11</string>
+					<string>76.76.10.11</string>
+					<string>2606:1a40::11</string>
+					<string>2606:1a40:1::11</string>
 				</array>
 				<key>ServerURL</key>
 				<string>https://freedns.controld.com/x-hagezi-pro</string>
@@ -26,7 +28,7 @@
 			<key>PayloadType</key>
 			<string>com.apple.dnsSettings.managed</string>
 			<key>PayloadUUID</key>
-			<string>6CC6F5B2-0BDB-5D0C-A10F-B49BAD96A18A</string>
+			<string>1F22A91F-8FBF-5778-9A60-0C95FA39F2BB</string>
 			<key>PayloadVersion</key>
 			<integer>1</integer>
 		</dict>
@@ -44,7 +46,7 @@
 	<key>PayloadType</key>
 	<string>Configuration</string>
 	<key>PayloadUUID</key>
-	<string>708EAE1C-AE63-5107-A3F5-AA7FFDB5D37C</string>
+	<string>7708C1DA-AF1D-54D8-9349-50D51B77AE9C</string>
 	<key>PayloadVersion</key>
 	<integer>1</integer>
 </dict>
