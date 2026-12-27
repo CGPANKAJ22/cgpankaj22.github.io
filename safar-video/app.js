@@ -117,31 +117,52 @@ function road(a, b) {
   const pop = () => { const r = H[0], l = H.pop(); if (H.length) { let i = 0; for (;;) { let c = 2 * i + 1; if (c >= H.length) break; if (c + 1 < H.length && H[c + 1][0] < H[c][0]) c++; if (H[c][0] >= l[0]) break; H[i] = H[c]; i = c; } H[i] = l; } return r; };
   const push = v => { let i = H.length; while (i) { const p = (i - 1) >> 1; if (H[p][0] <= v[0]) break; H[i] = H[p]; i = p; } H[i] = v; };
   while (H.length) { const [d, u] = pop(); if (u == e) break; if (d > D[u]) continue; for (const [v, , w] of A[u]) if (d + w < D[v]) { D[v] = d + w; P[v] = u; push([D[v], v]); } }
-  if (D[e] == Infinity || D[e] > 3 * hav(a.lat, a.lon, b.lat, b.lon) + 100) return null;
+  if (D[e] + hav(a.lat, a.lon, ...N[s]) + hav(b.lat, b.lon, ...N[e]) > 2 * hav(a.lat, a.lon, b.lat, b.lon) + 15) return null; // mota naksha bahut ghuma raha ho to seedhi line behtar
   const o = []; for (let u = e; u >= 0; u = P[u]) o.push(N[u]); return o.reverse();
 }
 const clean = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+const SEP = /[,;\n|/]|→|->|—|–|\s-\s|\s(?:se|to|via|aur|and|से|और|होते हुए)(?=\s)/i, placeC = {}; let lastGeo = 0, stops = [];
+/** Chhota gaon / Hindi naam: OpenStreetMap ki khoj (sirf likha hua naam jaata hai). [{ n, lat, lon, p }] */
+async function geo(name) {
+  const k = name.toLowerCase(); if (placeC[k]) return placeC[k];
+  for (const cc of ['&countrycodes=in', '']) {
+    const w = lastGeo + 1100 - Date.now(); if (w > 0) await new Promise(r => setTimeout(r, w)); lastGeo = Date.now(); // niyam: 1 second me 1
+    const r = await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=8&accept-language=en&q=' + encodeURIComponent(name) + cc, { referrerPolicy: 'origin', credentials: 'omit', signal: AbortSignal.timeout(12000) }); if (!r.ok) throw Error('geo');
+    const o = (await r.json()).filter(q => /^(place|boundary)$/.test(q.category)).map(q => ({ n: String(q.name || name).split(/[,(]/)[0].trim().slice(0, 30), lat: +q.lat, lon: +q.lon, p: 1e4 * (1 + 9 * (+q.importance || 0)) ** 2 }));
+    if (o.length) return placeC[k] = o;
+  }
+  return [];
+}
+/** Ek naam ke kai shehar ho to safar ke baaki shehron ke paas wala, par bahut bade shehar ko pehle */
+const pickNear = (list, ref) => !ref || list.length < 2 ? list[0] : list.map(c => [(hav(c.lat, c.lon, ref.lat, ref.lon) + 30) / Math.sqrt(Math.max(c.p, 1000)), c]).sort((a, b) => a[0] - b[0])[0][1];
 async function byNames(txt, net) {
-  const names = txt.split(/,|→|->|\n|\bse\b/i).map(s => s.trim()).filter(Boolean), miss = [], got = [];
+  const names = (' ' + txt + ' ').split(SEP).map(s => s.trim().replace(/\s+(tak|तक)$/i, '')).filter(Boolean).slice(0, 25), miss = [], opts = []; let netBad = false;
   for (const n of names) {
     let k = clean(n); k = ALIAS[k] || k;
-    const z = PLACE.find(p => clean(p[0]) == k), c = cities.find(c => c.cc == 'IN' && clean(c.n) == k) || (z && { n: z[0], lat: z[1], lon: z[2] }) || cities.find(c => clean(c.n) == k) || cities.find(c => k.length > 3 && clean(c.n).startsWith(k));
-    c ? got.push(c) : miss.push(n);
+    const z = PLACE.find(p => clean(p[0]) == k); let c = k ? cities.filter(c => c.cc == 'IN' && clean(c.n) == k) : [];
+    if (!c.length && z) c = [{ n: z[0], lat: z[1], lon: z[2], p: 1e6 }];
+    if (!c.length && net && B.road) { say(`${n} dhoondh rahe hain…`); try { c = await geo(n); } catch { netBad = true; } }
+    if (!c.length && k) c = cities.filter(c => clean(c.n) == k).slice(0, 1);
+    if (!c.length && k.length > 3) c = cities.filter(c => c.cc == 'IN' && clean(c.n).startsWith(k)).slice(0, 1);
+    c.length ? opts.push(c) : miss.push(n);
   }
-  if (miss.length) return { err: 'Yeh naam nahi mile: ' + miss.join(', ') + '. Spelling dekhiye ya paas ka bada shehar likhiye.' };
-  if (got.length < 2) return { err: 'Kam se kam do shehar likhiye, beech mein comma lagakar.' };
-  const pts = []; let straight = 0, rough = 0; osm = false;
+  if (miss.length) return { err: 'Yeh naam nahi mile: ' + miss.join(', ') + (netBad ? '. Internet dekh kar dobara dabaiye.' : '. Spelling dekhiye, ya naam ke saath zila likhiye (jaise: Khadgawan Koriya).') };
+  const sureOne = opts.find(c => c.length == 1)?.[0], got = [];
+  opts.forEach((c, i) => { const q = pickNear(c, got[i - 1] || (opts[i + 1]?.length == 1 ? opts[i + 1][0] : sureOne || opts[i + 1]?.[0])); got.push(q); });
+  for (let i = got.length - 1; i > 0; i--) if (hav(got[i].lat, got[i].lon, got[i - 1].lat, got[i - 1].lon) < .3) got.splice(i, 1);
+  if (got.length < 2) return { err: 'Kam se kam do alag jagah likhiye, beech mein comma lagakar. Jaise: Ambikapur, Raipur' };
+  const pts = []; let straight = 0, rough = 0, fly = 0; osm = false;
   for (let i = 1; i < got.length; i++) {
     const a = got[i - 1], b = got[i]; if (a == b) continue; const st = hav(a.lat, a.lon, b.lat, b.lon); let r = null;
     if (net && B.road) { say(`Road ka rasta dekh rahe hain: ${a.n} se ${b.n}`); try { const l = (await osrm([a, b]))?.[0]; if (l && l.km < st * 3 + 100 && l.pts.length > 1) { const k = l.km / plen(l.pts); for (const p of l.pts) pts.push({ ...p, m: 'car', k: pts.length ? k : 1 }); osm = true; continue; } } catch { /* neeche mota naksha */ } }
     r = road(a, b); if (r) rough++;
-    if (!r) straight++;
+    if (!r) st > 400 ? fly++ : straight++;
     pts.push({ lat: a.lat, lon: a.lon, m: r ? 'car' : hav(a.lat, a.lon, b.lat, b.lon) > 400 ? 'plane' : 'car' });
     if (r) for (const p of r) pts.push({ lat: p[0], lon: p[1], m: 'car' });
     pts.push({ lat: b.lat, lon: b.lon, m: r ? 'car' : hav(a.lat, a.lon, b.lat, b.lon) > 400 ? 'plane' : 'car' });
   }
-  srcTxt = straight ? 'Jahan road nahi mila wahan seedhi doori hai.' : rough ? 'Lagbhag km, mote highway naksha se.' : 'Road ke asli raste se.';
-  return { pts, straight, names: got.map(c => c.n) };
+  srcTxt = straight ? 'Kuch hisse mein road nahi mili, wahan seedhi doori hai. Asli km thoda zyada hoga.' : fly && !osm && !rough ? 'Hawai jahaz ki seedhi doori.' : rough ? 'Lagbhag km, mote highway naksha se.' : 'Road ke asli raste se.';
+  return { pts, straight, fly, got, names: got.map(c => c.n) };
 }
 
 /* ---------- Timeline file ---------- */
@@ -276,7 +297,7 @@ function setTrip(raw, f = 1) {
   // nazdeeki shehar aur rajya
   const seen = new Map(), st = new Set(); let cur = '';
   for (let i = 0; i <= N; i++) {
-    const p = at(i / N), a = near(p.lat, p.lon, 40, 12000), big = near(p.lat, p.lon, 14, 100000)[0]; if (a[0]) cur = a[0][1].n; p.n = a[0] ? cur : '';
+    const p = at(i / N), a = [...near(p.lat, p.lon, 40, 12000), ...stops.map(q => [hav(p.lat, p.lon, q.lat, q.lon), q]).filter(q => q[0] < 40)].sort((x, y) => x[0] - y[0]), big = near(p.lat, p.lon, 14, 100000)[0]; if (a[0]) cur = a[0][1].n; p.n = cur;
     if (big && !seen.has(big[1])) seen.set(big[1], p.d); if (a[0]?.[0] < 14 && STATE[a[0][1].st]) st.add(STATE[a[0][1].st]); T.keys.push(p);
   }
   T.cities = seen.size; T.states = [...st]; days = {};
@@ -324,7 +345,7 @@ const tripF = tm => { const u = clamp((tm - IN) / travel(), 0, 1), e = .04; retu
 function setup() {
   const [W, H] = $('size').value.split('x').map(Number); if (cv.width != W || cv.height != H) { cv.width = W; cv.height = H; }
   const s = Math.min(W, H) / 1080, side = W > H; T.s = s;
-  T.pad = side ? [130 * s, 90 * s, 380 * s, 90 * s] : W == H ? [180 * s, 80 * s, 390 * s, 80 * s] : [330 * s, 90 * s, 640 * s, 90 * s];
+  T.pad = side ? [225 * s, 100 * s, 390 * s, 100 * s] : W == H ? [240 * s, 90 * s, 400 * s, 90 * s] : [390 * s, 100 * s, 650 * s, 100 * s];
   const [pt, pr, pb, pl] = T.pad, fw = W - pl - pr, fh = H - pt - pb, z = +$('cam').value;
   const kmU = 40075 / S0 * Math.cos(at(.5).lat * rad); // ek unit mein km
   const fit = (a, b, c, d, min) => { const w = Math.max(c - a, min), h = Math.max(d - b, min); return [(a + c) / 2, (b + d) / 2, Math.log(Math.min(fw / w, fh / h))]; };
@@ -413,13 +434,24 @@ function draw(g, tm) {
   g.strokeStyle = C.halo; g.lineWidth = 21 * s; line(0, now.i, 1); g.strokeStyle = C.route; g.lineWidth = 13 * s; line(0, now.i, 1);
   // shehar ke naam
   const used = [[0, 0, W, (side ? 165 : W == H ? 185 : 300) * s], [0, H - pb * (side ? .92 : .9), W, H], [X(now.x) - 60 * s, Y(now.y) - 60 * s, X(now.x) + 60 * s, Y(now.y) + 60 * s]], outro = clamp((tm - dur() + OUT - .7) / .6, 0, 1); let n = 0;
-  const ms = T.marks, gap = 118 * s, put = []; let lx = -1e9, ly = 0;
-  for (let i = ms.length - 1; i >= 0; i--) { const m = ms[i]; if (m.f > f) continue; const x = X(m.x), y = Y(m.y); if (x < -80 || x > W + 80 || y < 0 || y > H + 90 || Math.hypot(x - lx, y - ly) < gap) continue; lx = x; ly = y; put.push([m, x, y]); used.push([x - 40 * s, y - 94 * s, x + 40 * s, y]); }
+  const ms = T.marks, gap = 118 * s, put = [];
+  for (let i = ms.length - 1; i >= 0; i--) { const m = ms[i]; if (m.f > f) continue; const x = X(m.x), y = Y(m.y); if (x < -80 || x > W + 80 || y < 0 || y > H + 90 || put.some(q => Math.abs(q[1] - x) < 84 * s && Math.abs(q[2] - y) < 100 * s || Math.hypot(q[1] - x, q[2] - y) < gap)) continue; put.push([m, x, y]); used.push([x - 40 * s, y - 94 * s, x + 40 * s, y]); }
   if (wm) used.push([W - 215 * s, (H > W ? 280 : 20) * s, W, (H > W ? 480 : 195) * s]);
   g.textBaseline = 'middle'; g.textAlign = 'left';
+  // Safar ki apni jagahon ke naam hamesha: daayein, baayein, upar ya neeche jahan khaali ho
+  const own = [];
+  for (const q of stops) {
+    const x = X(mx(q.lon)), y = Y(my(q.lat)); if (x < 10 || x > W - 10 || y < used[0][3] || y > used[1][1] || own.some(o => Math.hypot(o[0] - x, o[1] - y) < 30 * s)) continue; own.push([x, y]);
+    const px = 36 * s; g.font = `800 ${px}px ${FONT}`; const w = g.measureText(q.n).width; g.fillStyle = '#fff'; g.beginPath(); g.arc(x, y, 14 * s, 0, 7); g.fill(); g.fillStyle = C.route; g.beginPath(); g.arc(x, y, 9 * s, 0, 7); g.fill();
+const mid = clamp(x - w / 2, 16 * s, W - 16 * s - w);
+    for (const [tx, ty] of [[x + 22 * s, y], [x - 22 * s - w, y], [mid, y + 40 * s], [mid, y - 40 * s], [x + 66 * s, y], [x - 66 * s - w, y], [mid, y + 84 * s], [mid, y - 84 * s], [mid, y - 122 * s]]) {
+      const b = [tx - 6 * s, ty - px * .6, tx + w + 6 * s, ty + px * .6]; if (b[0] < 8 || b[2] > W - 8 || used.some(u => b[0] < u[2] && b[2] > u[0] && b[1] < u[3] && b[3] > u[1])) continue;
+      used.push(b); g.lineWidth = 8 * s; g.strokeStyle = C.halo; g.strokeText(q.n, tx, ty); g.fillStyle = C.text; g.fillText(q.n, tx, ty); break;
+    }
+  }
   for (const c of cities) {
     if (n >= 13) break; if (c.x < V[0] || c.x > V[2] || c.y < V[1] || c.y > V[3]) continue; if (c.p < (k > 150 ? 0 : k > 50 ? 15000 : 90000)) break;
-    const big = c.p > 9e5, px = (big ? 36 : 29) * s, x = X(c.x), y = Y(c.y); g.font = `${big ? 800 : 600} ${px}px ${FONT}`; const w = g.measureText(c.n).width, b = [x - 10 * s, y - px * .6, x + w + 18 * s, y + px * .6];
+    const big = c.p > 9e5, px = (big ? 36 : 29) * s, x = X(c.x), y = Y(c.y); if (stops.some(q => q.n == c.n) || own.some(o => Math.hypot(o[0] - x, o[1] - y) < 34 * s)) continue; g.font = `${big ? 800 : 600} ${px}px ${FONT}`; const w = g.measureText(c.n).width, b = [x - 10 * s, y - px * .6, x + w + 18 * s, y + px * .6];
     if (b[0] < 8 || b[2] > W - 8 || used.some(u => b[0] < u[2] + 14 * s && b[2] > u[0] - 14 * s && b[1] < u[3] + 8 * s && b[3] > u[1] - 8 * s)) continue;
     used.push(b); n++; g.fillStyle = C.halo; g.beginPath(); g.arc(x, y, 9 * s, 0, 7); g.fill(); g.fillStyle = C.text; g.beginPath(); g.arc(x, y, 6 * s, 0, 7); g.fill(); g.lineWidth = 7 * s; g.strokeStyle = C.halo; g.strokeText(c.n, x + 15 * s, y); g.fillText(c.n, x + 15 * s, y);
   }
@@ -477,7 +509,7 @@ async function open(file) {
   if (!file || busy) return; play(false); say('File padhi ja rahi hai…'); await new Promise(r => setTimeout(r, 40));
   try {
     const p = parse(await file.text()); if (p.length < 2) { say('Is file mein Timeline ke points nahi mile. Google Maps se “Export Timeline data” wali file kholiye.', 1); return; }
-    all = p; sample = false; sums = {}; roadC = {}; const timed = p[0].t != null;
+    all = p; stops = []; sample = false; sums = {}; roadC = {}; const timed = p[0].t != null;
     $('dates').hidden = !timed; $('dates').style.display = timed ? 'grid' : 'none'; const ti = $('title'); ti.value = 'Mera safar';
     if (!timed) { gen++; osm = false; srcTxt = 'File ke points jodkar.'; $('rbox').hidden = true; if (setTrip(p)) say('File khul gayi.'); return; }
     for (let i = 1; i < p.length; i++) { const k = dkey(p[i].t); sums[k] = (sums[k] || 0) + hav(p[i - 1].lat, p[i - 1].lon, p[i].lat, p[i].lon); }
@@ -507,8 +539,9 @@ for (const [e, on] of [['dragover', 1], ['dragleave', 0], ['drop', 0]]) $('drop'
 async function manual(isSample) {
   if (busy || !cities.length) return; play(false); const my = ++gen; $('mk').disabled = true; let r; try { r = await byNames($('route').value, !isSample); } finally { $('mk').disabled = false; } if (my != gen) return; if (r.err) return say(r.err, 1);
   $('rbox').hidden = true;
-  sample = !!isSample; all = null; $('dates').hidden = true; $('dates').style.display = 'none'; if (!isSample) $('title').value = `${r.names[0]} se ${r.names[r.names.length - 1]}`;
-  if (setTrip(r.pts)) say(isSample ? '' : r.straight ? `Rasta taiyar. ${r.straight} hisse mein highway nahi mila, wahan seedhi line hai.` : 'Rasta taiyar.');
+  sample = !!isSample; all = null; stops = r.got; $('dates').hidden = true; $('dates').style.display = 'none';
+  if (!isSample) { const a = r.got[0], z = r.got[r.got.length - 1], far = r.got.reduce((q, c) => hav(a.lat, a.lon, c.lat, c.lon) > hav(a.lat, a.lon, q.lat, q.lon) ? c : q, a); $('title').value = (hav(a.lat, a.lon, z.lat, z.lon) < 2 ? `${a.n} se ${far.n} aur wapas` : `${a.n} se ${z.n}`).slice(0, 40); }
+  if (setTrip(r.pts)) say(isSample ? '' : (r.straight ? `Rasta taiyar. ${r.straight} hisse mein road nahi mili, wahan seedhi line hai.` : 'Rasta taiyar.') + (r.fly ? ' Door ka hissa hawai jahaz se dikhaya hai.' : ''));
 }
 $('mk').onclick = async () => { await manual(); keep(); }; $('route').onkeydown = e => { if (e.key == 'Enter') $('mk').click(); };
 for (const i of ['size', 'dur', 'look', 'step', 'veh', 'cam', 'title', 'by']) $(i).addEventListener(i == 'title' || i == 'by' ? 'input' : 'change', () => { if (!T || busy) return; const f = t; setup(); t = Math.min(f, dur()); drop(); draw(ctx, t); ui(); });

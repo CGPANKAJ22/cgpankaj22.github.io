@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="hi-Latn"><head><meta charset="utf-8">
 <title>Timeline safar video</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://*.trycloudflare.com https://routing.openstreetmap.de; img-src 'self' data: blob:; media-src blob:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://*.trycloudflare.com https://routing.openstreetmap.de https://nominatim.openstreetmap.org; img-src 'self' data: blob:; media-src blob:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Google Maps Timeline se map video banaiye: km ka patthar, raste ke facts, Reel aur YouTube size. Free, file upload nahi hoti. PANKAJ CHOICE CENTER">
 <meta name="theme-color" content="#0b2a86">
@@ -66,7 +66,8 @@ label{display:grid;gap:3px;font-weight:600;font-size:15px}
 <div id="dates" hidden style="display:grid;gap:10px"><div class="chips" id="pre"></div><div class="row"><label>Kab se<input id="from" type="date"></label><label>Kab tak<input id="to" type="date"></label></div></div>
 <div id="rbox" hidden style="display:grid;gap:6px"><button id="rgo">Asli road se km nikalo</button><small>Dabane par is safar ke gaadi wale points OpenStreetMap ki road service (FOSSGIS) ko jaate hain, wahan ke log mein reh sakte hain. Na dabayein to file phone mein hi rehti hai.</small></div>
 <div id="kbox" hidden style="display:grid;gap:6px"><label>Kul km<span class="cr"><input id="tkm" type="number" min="0" step="any" inputmode="decimal" readonly tabindex="-1"></span></label><small><span id="ksrc"></span></small></div>
-<label>File nahi hai? Sheharon ke naam likhiye<input id="route" value="Delhi, Agra, Jaipur, Udaipur, Ahmedabad, Mumbai" autocomplete="off"></label>
+<label>File nahi hai? Jagahon ke naam likhiye<input id="route" value="Delhi, Agra, Jaipur, Udaipur, Ahmedabad, Mumbai" autocomplete="off"></label>
+<small>Gaon ya shehar, English ya Hindi mein, beech mein comma. Naam aur road OpenStreetMap se khoje jaate hain.</small>
 <button id="mk">Is raste ka video banao</button>
 </section>
 <section class="card"><h2>Video ka roop</h2>
@@ -106,7 +107,7 @@ ol{margin:0;padding-left:22px;display:grid;gap:4px}.how{grid-template-columns:re
 <div><h2>Km kaise ginte hain</h2><p>Timeline mein Google ka naapa hua km liya jaata hai. “Asli road se km nikalo” dabane par gaadi wale hisse sadak ke raste se naape jaate hain. Train, hawai jahaz aur paidal ka km file se hi aata hai.</p><small>Naksha: Natural Earth. Shehar: GeoNames. Road: OSRM / FOSSGIS, <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>, <a href="https://www.openstreetmap.org/fixthemap">naksha sudhariye</a>.</small></div>
 </section>
 </main>
-<footer class="foot"><div><b>Created by PANKAJ CHOICE CENTER</b><a class="btn" href="tel:+917771358028">Call</a><a class="btn w" href="https://wa.me/918770882942" target="_blank" rel="noopener noreferrer">WhatsApp</a><small>Yeh tool Google ka nahi hai aur Google se juda nahi hai. Google Maps Google LLC ka trademark hai.</small><small>Last updated: <time>27 Dec 2026, 9:36 pm</time></small></div></footer>
+<footer class="foot"><div><b>Created by PANKAJ CHOICE CENTER</b><a class="btn" href="tel:+917771358028">Call</a><a class="btn w" href="https://wa.me/918770882942" target="_blank" rel="noopener noreferrer">WhatsApp</a><small>Yeh tool Google ka nahi hai aur Google se juda nahi hai. Google Maps Google LLC ka trademark hai.</small><small>Last updated: <time>27 Dec 2026, 10:05 pm</time></small></div></footer>
 <script src="mp4-muxer.js"></script>
 <script src="app.js"></script>
 </body></html>
