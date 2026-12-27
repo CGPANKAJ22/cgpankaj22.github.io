@@ -12,7 +12,10 @@ const LOOK = {
   raat: { sea: '#0d1c2e', land: '#22344a', border: '#7f96ad', state: '#3f566f', road: '#4d6580', edge: '#22344a', river: '#0d1c2e', text: '#eef4fa', halo: '#14243a', route: '#ffcf0a', ahead: '#ffcf0a55' }
 };
 const STATE = { '01': 'Andaman', '02': 'Andhra Pradesh', '03': 'Assam', '05': 'Chandigarh', '07': 'Delhi', '09': 'Gujarat', '10': 'Haryana', '11': 'Himachal', '12': 'Jammu-Kashmir', '13': 'Kerala', '16': 'Maharashtra', '17': 'Manipur', '18': 'Meghalaya', '19': 'Karnataka', '20': 'Nagaland', '21': 'Odisha', '22': 'Puducherry', '23': 'Punjab', '24': 'Rajasthan', '25': 'Tamil Nadu', '26': 'Tripura', '28': 'West Bengal', '29': 'Sikkim', '30': 'Arunachal', '31': 'Mizoram', '33': 'Goa', '34': 'Bihar', '35': 'Madhya Pradesh', '36': 'Uttar Pradesh', '37': 'Chhattisgarh', '38': 'Jharkhand', '39': 'Uttarakhand', '40': 'Telangana', '41': 'Ladakh' };
-const ALIAS = { 'new delhi': 'delhi', dilli: 'delhi', bombay: 'mumbai', bangalore: 'bengaluru', calcutta: 'kolkata', madras: 'chennai', banaras: 'varanasi', kashi: 'varanasi', allahabad: 'prayagraj', gurgaon: 'gurugram', cochin: 'kochi', mysore: 'mysuru', trivandrum: 'thiruvananthapuram', vizag: 'visakhapatnam', baroda: 'vadodara', poona: 'pune', simla: 'shimla', goa: 'panaji', darjeeling: 'darjiling', mangalore: 'mangaluru', pondicherry: 'puducherry', hubli: 'hubballi', dehradoon: 'dehradun', calicut: 'kozhikode', rameshwaram: 'rameswaram' };
+const ALIAS = { 'new delhi': 'delhi', dilli: 'delhi', bombay: 'mumbai', bangalore: 'bengaluru', calcutta: 'kolkata', madras: 'chennai', banaras: 'varanasi', kashi: 'varanasi', allahabad: 'prayagraj', gurgaon: 'gurugram', cochin: 'kochi', mysore: 'mysuru', trivandrum: 'thiruvananthapuram', vizag: 'visakhapatnam', baroda: 'vadodara', poona: 'pune', simla: 'shimla', goa: 'panaji', darjeeling: 'darjiling', mangalore: 'mangaluru', pondicherry: 'puducherry', hubli: 'hubballi', dehradoon: 'dehradun', calicut: 'kozhikode', chirimiri: 'chirmiri', khadgawa: 'khadgawan', khadganva: 'khadgawan', khargawan: 'khadgawan', rameshwaram: 'rameswaram' };
+// Dukaan ke aas-paas ki jagah jo bade shehron ki list ya OpenStreetMap me (is spelling se) nahi: [naam, lat, lon, aabaadi]
+const LOCAL = [['Khadgawan', 23.103, 82.384, 3400], ['Chirmiri', 23.192, 82.354, 85317], ['Manendragarh', 23.217, 82.204, 33000], ['Surajpur', 23.217, 82.867, 20000], ['Jilda', 23.051, 82.476, 1500]];
+const HINDI = { 'खड़गवां': 'khadgawan', 'खड़गवाँ': 'khadgawan', 'चिरमिरी': 'chirmiri', 'मनेन्द्रगढ़': 'manendragarh', 'मनेंद्रगढ़': 'manendragarh', 'बैकुंठपुर': 'baikunthpur', 'बैकुण्ठपुर': 'baikunthpur', 'सूरजपुर': 'surajpur', 'जिल्दा': 'jilda', 'अंबिकापुर': 'ambikapur', 'अम्बिकापुर': 'ambikapur', 'कोरबा': 'korba', 'बिलासपुर': 'bilaspur', 'रायपुर': 'raipur', 'दुर्ग': 'durg', 'भिलाई': 'bhilai', 'रायगढ़': 'raigarh', 'जगदलपुर': 'jagdalpur', 'पेंड्रा': 'pendra', 'शहडोल': 'shahdol', 'अनूपपुर': 'anuppur', 'अमरकंटक': 'amarkantak', 'दिल्ली': 'delhi', 'मुंबई': 'mumbai', 'कोलकाता': 'kolkata', 'जयपुर': 'jaipur', 'आगरा': 'agra', 'वाराणसी': 'varanasi', 'बनारस': 'varanasi', 'अयोध्या': 'ayodhya', 'प्रयागराज': 'prayagraj', 'लखनऊ': 'lucknow', 'पटना': 'patna', 'भोपाल': 'bhopal', 'इंदौर': 'indore', 'जबलपुर': 'jabalpur', 'नागपुर': 'nagpur', 'पुणे': 'pune', 'पुरी': 'puri' };
 // jagah ke facts: [naam, lat, lon, fact]
 const PLACE = [
   ['Delhi', 28.65, 77.23, 'Dilli: Qutub Minar 72.5 metre ooncha hai'],
@@ -76,6 +79,7 @@ async function load() {
   const [c, ...maps] = await Promise.all(['cities.json', ...(document.body.dataset.map || 'map.json').split(' ')].map(async u => { const r = await fetch(u); if (!r.ok) throw Error(u); return r.json(); }));
   const m = maps.flat();
   cities = c.map(a => ({ n: a[0], lat: a[1], lon: a[2], p: a[3], cc: a[4], st: a[5], x: mx(a[2]), y: my(a[1]) }));
+  for (const [n, lat, lon, p] of LOCAL) if (!cities.some(q => q.n == n && hav(q.lat, q.lon, lat, lon) < 15)) cities.push({ n, lat, lon, p, cc: 'IN', st: '37', x: mx(lon), y: my(lat) }); cities.sort((a, b) => b.p - a.p);
   for (const q of cities) (grid[Math.floor(q.lat) + ',' + Math.floor(q.lon)] ||= []).push(q);
   for (const [k, big, rs] of m) for (const r of rs) {
     const p = new Path2D(); let b = [1e9, 1e9, -1e9, -1e9];
@@ -128,13 +132,16 @@ async function geo(name) {
   for (const cc of ['&countrycodes=in', '']) {
     const w = lastGeo + 1100 - Date.now(); if (w > 0) await new Promise(r => setTimeout(r, w)); lastGeo = Date.now(); // niyam: 1 second me 1
     const r = await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=8&accept-language=en&q=' + encodeURIComponent(name) + cc, { referrerPolicy: 'origin', credentials: 'omit', signal: AbortSignal.timeout(12000) }); if (!r.ok) throw Error('geo');
-    const o = (await r.json()).filter(q => /^(place|boundary)$/.test(q.category)).map(q => ({ n: String(q.name || name).split(/[,(]/)[0].trim().slice(0, 30), lat: +q.lat, lon: +q.lon, p: 1e4 * (1 + 9 * (+q.importance || 0)) ** 2 }));
+    // Pehle gaon / shehar, phir railway station, aakhir me zila (zile ka beech shehar se door hota hai)
+    const j = await r.json(), kind = [q => q.category == 'place' && /^(city|town|village|hamlet|suburb|municipality|locality|neighbourhood|quarter)$/.test(q.type), q => q.category == 'railway' && q.type == 'station', q => /^(place|boundary)$/.test(q.category)];
+    const o = (kind.map(f => j.filter(f)).find(a => a.length) || []).map(q => ({ n: String(q.name || name).split(/[,(]/)[0].trim().slice(0, 30), lat: +q.lat, lon: +q.lon, p: 1e4 * (1 + 9 * (+q.importance || 0)) ** 2 }));
     if (o.length) return placeC[k] = o;
   }
   return [];
 }
 /** Ek naam ke kai shehar ho to safar ke baaki shehron ke paas wala, par bahut bade shehar ko pehle */
 const pickNear = (list, ref) => !ref || list.length < 2 ? list[0] : list.map(c => [(hav(c.lat, c.lon, ref.lat, ref.lon) + 30) / Math.sqrt(Math.max(c.p, 1000)), c]).sort((a, b) => a[0] - b[0])[0][1];
+for (const k in HINDI) ALIAS[clean(k)] = HINDI[k];
 async function byNames(txt, net) {
   const names = (' ' + txt + ' ').split(SEP).map(s => s.trim().replace(/\s+(tak|तक)$/i, '')).filter(Boolean).slice(0, 25), miss = [], opts = []; let netBad = false;
   for (const n of names) {
