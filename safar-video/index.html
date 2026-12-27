@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="hi-Latn"><head><meta charset="utf-8">
 <title>Timeline safar video</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://*.trycloudflare.com; img-src 'self' data: blob:; media-src blob:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://*.trycloudflare.com https://routing.openstreetmap.de; img-src 'self' data: blob:; media-src blob:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Google Maps Timeline se map video banaiye: km ka patthar, raste ke facts, Reel aur YouTube size. Free, file upload nahi hoti. PANKAJ CHOICE CENTER">
 <meta name="theme-color" content="#0b2a86">
@@ -20,7 +20,7 @@ input,select{width:100%}button{cursor:pointer;font-weight:600}button:disabled{op
 small{font-size:14px;color:var(--sub);line-height:1.4;display:block}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body data-map="map1.json map2.json map3.json" data-site="cgpankaj22.github.io" data-name="PANKAJ CHOICE CENTER" data-logo="../img/own/logo-mx6fcczb.png" data-wjson="../w.json">
+</style></head><body data-map="map1.json map2.json map3.json" data-road="1" data-site="cgpankaj22.github.io" data-name="PANKAJ CHOICE CENTER" data-logo="../img/own/logo-mx6fcczb.png" data-wjson="../w.json">
 <style>
 .top{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}.top div{max-width:1152px;min-height:62px;margin:auto;padding:6px 16px;display:flex;align-items:center;gap:12px}
 .logo{flex:none;width:40px;height:40px;border-radius:50%;background:#1e4fd8;color:#fff;display:grid;place-items:center;font-weight:800;font-size:16px;text-decoration:none}
@@ -48,7 +48,7 @@ label{display:grid;gap:3px;font-weight:600;font-size:15px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips button[aria-pressed=true]{background:#1e4fd8;color:#fff;border-color:#1e4fd8}
 #msg{font-weight:600}#msg.bad{color:var(--red)}
 .opt{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}.opt label{display:flex;gap:10px;align-items:center;padding:12px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;font-size:17px}.opt label:has(:checked){border-color:#1e4fd8;background:var(--soft)}.opt label:has(:disabled){opacity:.55}
-.opt input{flex:none;width:22px;height:22px;min-height:0;accent-color:#1e4fd8}.opt small{font-weight:400}#cbox{display:grid;gap:10px}#cmsg{font-weight:600}#cmsg.bad{color:var(--red)}.cr{display:flex;gap:8px}.cr input{text-transform:uppercase;letter-spacing:1px}.cr button{flex:none}.ask{display:grid;gap:8px;padding:12px;border-radius:12px;background:var(--soft)}.ask .btn{justify-content:center;font-size:17px;white-space:nowrap}
+.opt input{flex:none;width:22px;height:22px;min-height:0;accent-color:#1e4fd8}.opt small{font-weight:400}#cbox{display:grid;gap:10px}#cmsg{font-weight:600}#cmsg.bad{color:var(--red)}.cr{display:flex;gap:8px}.cr #code{text-transform:uppercase;letter-spacing:1px}.cr button{flex:none}.ask{display:grid;gap:8px;padding:12px;border-radius:12px;background:var(--soft)}.ask .btn{justify-content:center;font-size:17px;white-space:nowrap}
 .logo img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
 </style>
 <main>
@@ -61,9 +61,11 @@ label{display:grid;gap:3px;font-weight:600;font-size:15px}
 <div class="panel">
 <section class="card"><h2>Apna safar chuniye</h2>
 <label class="drop" id="drop"><span>Timeline.json file kholiye</span><small>Ya yahan drop kijiye. Records.json aur GPX bhi chalega.</small><input id="file" type="file" accept=".json,.gpx,application/json"></label>
-<small>File isi browser mein padhi jaati hai, kahin upload nahi hoti.</small>
+<small>File isi browser mein padhi jaati hai, upload nahi hoti.</small>
 <p id="msg" role="status"></p>
 <div id="dates" hidden style="display:grid;gap:10px"><div class="chips" id="pre"></div><div class="row"><label>Kab se<input id="from" type="date"></label><label>Kab tak<input id="to" type="date"></label></div></div>
+<div id="rbox" hidden style="display:grid;gap:6px"><button id="rgo">Asli road se km nikalo</button><small>Dabane par is safar ke gaadi wale points OpenStreetMap ki road service (FOSSGIS) ko jaate hain, wahan ke log mein reh sakte hain. Na dabayein to file phone mein hi rehti hai.</small></div>
+<div id="kbox" hidden style="display:grid;gap:6px"><label>Kul km<span class="cr"><input id="tkm" type="number" min="0" step="any" inputmode="decimal"><button id="kauto">Apne aap</button></span></label><small><span id="ksrc"></span> Google Maps ya gaadi ke meter mein alag km ho to wahi yahan likh dijiye.</small></div>
 <label>File nahi hai? Sheharon ke naam likhiye<input id="route" value="Delhi, Agra, Jaipur, Udaipur, Ahmedabad, Mumbai" autocomplete="off"></label>
 <button id="mk">Is raste ka video banao</button>
 </section>
@@ -101,10 +103,10 @@ ol{margin:0;padding-left:22px;display:grid;gap:4px}.how{grid-template-columns:re
 <section class="card how">
 <div><h2>Android se Timeline file</h2><ol><li>Phone ki Settings kholiye</li><li>Location, phir Location services, phir Timeline</li><li>“Export Timeline data” dabaiye</li><li>Timeline.json save karke yahan kholiye</li></ol></div>
 <div><h2>iPhone se Timeline file</h2><ol><li>Google Maps mein apni photo dabaiye</li><li>Settings, phir Location &amp; Privacy (purane app mein Personal content)</li><li>“Export Timeline data” dabaiye</li><li>Save to Files chuniye, phir location-history.json yahan kholiye</li></ol></div>
-<div><h2>Km kaise ginte hain</h2><p>File ke points ke beech ki doori jodkar. Points kam hon to asli doori thodi zyada ho sakti hai. Sheharon wale raste ka km bade highway ke naksha se lagbhag hota hai.</p><small>Naksha: Natural Earth. Shehar: GeoNames.</small></div>
+<div><h2>Km kaise ginte hain</h2><p>Timeline mein Google ka naapa hua km liya jaata hai. “Asli road se km nikalo” dabane par gaadi wale hisse sadak ke raste se naape jaate hain. Train, hawai jahaz aur paidal ka km file se hi aata hai.</p><small>Naksha: Natural Earth. Shehar: GeoNames. Road: OSRM / FOSSGIS, <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>, <a href="https://www.openstreetmap.org/fixthemap">naksha sudhariye</a>.</small></div>
 </section>
 </main>
-<footer class="foot"><div><b>Created by PANKAJ CHOICE CENTER</b><a class="btn" href="tel:+917771358028">Call</a><a class="btn w" href="https://wa.me/918770882942" target="_blank" rel="noopener noreferrer">WhatsApp</a><small>Yeh tool Google ka nahi hai aur Google se juda nahi hai. Google Maps Google LLC ka trademark hai.</small><small>Last updated: <time>27 Dec 2026, 8:56 pm</time></small></div></footer>
+<footer class="foot"><div><b>Created by PANKAJ CHOICE CENTER</b><a class="btn" href="tel:+917771358028">Call</a><a class="btn w" href="https://wa.me/918770882942" target="_blank" rel="noopener noreferrer">WhatsApp</a><small>Yeh tool Google ka nahi hai aur Google se juda nahi hai. Google Maps Google LLC ka trademark hai.</small><small>Last updated: <time>27 Dec 2026, 9:01 pm</time></small></div></footer>
 <script src="mp4-muxer.js"></script>
 <script src="app.js"></script>
 </body></html>

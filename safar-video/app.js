@@ -121,7 +121,7 @@ function road(a, b) {
   const o = []; for (let u = e; u >= 0; u = P[u]) o.push(N[u]); return o.reverse();
 }
 const clean = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
-function byNames(txt) {
+async function byNames(txt, net) {
   const names = txt.split(/,|→|->|\n|\bse\b/i).map(s => s.trim()).filter(Boolean), miss = [], got = [];
   for (const n of names) {
     let k = clean(n); k = ALIAS[k] || k;
@@ -130,14 +130,17 @@ function byNames(txt) {
   }
   if (miss.length) return { err: 'Yeh naam nahi mile: ' + miss.join(', ') + '. Spelling dekhiye ya paas ka bada shehar likhiye.' };
   if (got.length < 2) return { err: 'Kam se kam do shehar likhiye, beech mein comma lagakar.' };
-  const pts = []; let straight = 0;
+  const pts = []; let straight = 0, rough = 0; osm = false;
   for (let i = 1; i < got.length; i++) {
-    const a = got[i - 1], b = got[i]; if (a == b) continue; const r = road(a, b);
+    const a = got[i - 1], b = got[i]; if (a == b) continue; const st = hav(a.lat, a.lon, b.lat, b.lon); let r = null;
+    if (net && B.road) { say(`Road ka rasta dekh rahe hain: ${a.n} se ${b.n}`); try { const l = (await osrm([a, b]))?.[0]; if (l && l.km < st * 3 + 100 && l.pts.length > 1) { const k = l.km / plen(l.pts); for (const p of l.pts) pts.push({ ...p, m: 'car', k: pts.length ? k : 1 }); osm = true; continue; } } catch { /* neeche mota naksha */ } }
+    r = road(a, b); if (r) rough++;
     if (!r) straight++;
     pts.push({ lat: a.lat, lon: a.lon, m: r ? 'car' : hav(a.lat, a.lon, b.lat, b.lon) > 400 ? 'plane' : 'car' });
     if (r) for (const p of r) pts.push({ lat: p[0], lon: p[1], m: 'car' });
     pts.push({ lat: b.lat, lon: b.lon, m: r ? 'car' : hav(a.lat, a.lon, b.lat, b.lon) > 400 ? 'plane' : 'car' });
   }
+  srcTxt = straight ? 'Jahan road nahi mila wahan seedhi doori hai.' : rough ? 'Lagbhag km, mote highway naksha se.' : 'Road ke asli raste se.';
   return { pts, straight, names: got.map(c => c.n) };
 }
 
@@ -145,29 +148,32 @@ function byNames(txt) {
 const mode = s => { s = String(s || '').toUpperCase(); return /FLY|PLANE/.test(s) ? 'plane' : /TRAIN|SUBWAY|TRAM|RAIL/.test(s) ? 'train' : /BUS/.test(s) ? 'bus' : /CYCL|BIKE/.test(s) ? 'bike' : /WALK|RUN|FOOT/.test(s) ? 'walk' : /VEHICLE|DRIV|CAR|TAXI/.test(s) ? 'car' : ''; };
 const ll = s => { if (!s) return null; if (typeof s == 'object') { if (s.latLng) return ll(s.latLng); if (s.latitudeE7 != null) return [s.latitudeE7 / 1e7, s.longitudeE7 / 1e7]; if (s.latE7 != null) return [s.latE7 / 1e7, s.lngE7 / 1e7]; return null; } const m = String(s).match(/-?\d+(\.\d+)?/g); return m && m.length > 1 ? [+m[0], +m[1]] : null; };
 function parse(txt) {
-  const pts = [], acts = [], add = (c, tm, m) => { if (c && isFinite(tm) && Math.abs(c[0]) <= 90 && Math.abs(c[1]) <= 180 && (c[0] || c[1])) pts.push({ lat: c[0], lon: c[1], t: +tm, m: m || '' }); }, D = s => Date.parse(s);
+  const pts = [], acts = [], visits = [], add = (c, tm, m) => { if (c && isFinite(tm) && Math.abs(c[0]) <= 90 && Math.abs(c[1]) <= 180 && (c[0] || c[1])) pts.push({ lat: c[0], lon: c[1], t: +tm, m: m || '' }); }, D = s => Date.parse(s);
   if (/^\s*</.test(txt)) {
     let i = 0; for (const e of new DOMParser().parseFromString(txt, 'text/xml').querySelectorAll('trkpt,rtept')) { const q = e.querySelector('time'); add([+e.getAttribute('lat'), +e.getAttribute('lon')], q ? D(q.textContent) : i++); }
-    pts.forEach(p => { if (p.t < 1e9) p.t = null; }); return pts;
+    pts.forEach(p => { if (p.t < 1e9) p.t = null; }); ACT = []; return pts;
   }
   const j = JSON.parse(txt), seg = Array.isArray(j) ? j : j.semanticSegments || [];
   for (const s of seg) {
     const a = D(s.startTime), b = D(s.endTime);
     for (const p of s.timelinePath || []) add(ll(p.point), p.time ? D(p.time) : a + (+p.durationMinutesOffsetFromStartTime || 0) * 6e4);
-    if (s.activity) { const m = mode(s.activity.topCandidate?.type); acts.push([a, b, m]); add(ll(s.activity.start), a, m); add(ll(s.activity.end), b, m); }
-    if (s.visit) { const c = ll(s.visit.topCandidate?.placeLocation); add(c, a); }
+    if (s.activity) { const m = mode(s.activity.topCandidate?.type); acts.push([a, b, m, +s.activity.distanceMeters / 1000 || 0]); add(ll(s.activity.start), a, m); add(ll(s.activity.end), b, m); }
+    if (s.visit) { const c = ll(s.visit.topCandidate?.placeLocation); add(c, a); if (b > a) visits.push([a, b]); }
   }
   for (const o of j.timelineObjects || []) {
     const s = o.activitySegment, v = o.placeVisit;
-    if (s) { const d = s.duration || {}, a = D(d.startTimestamp) || +d.startTimestampMs, b = D(d.endTimestamp) || +d.endTimestampMs, m = mode(s.activityType); acts.push([a, b, m]); add(ll(s.startLocation), a, m); const w = s.simplifiedRawPath?.points || s.waypointPath?.waypoints || []; w.forEach((p, i) => add(ll(p), a + (b - a) * (i + 1) / (w.length + 1), m)); add(ll(s.endLocation), b, m); }
+    if (s) { const d = s.duration || {}, a = D(d.startTimestamp) || +d.startTimestampMs, b = D(d.endTimestamp) || +d.endTimestampMs, m = mode(s.activityType); acts.push([a, b, m, (+s.waypointPath?.distanceMeters || +s.simplifiedRawPath?.distanceMeters || +s.distance || 0) / 1000]); add(ll(s.startLocation), a, m); const w = s.simplifiedRawPath?.points || s.waypointPath?.waypoints || []; w.forEach((p, i) => add(ll(p), a + (b - a) * (i + 1) / (w.length + 1), m)); add(ll(s.endLocation), b, m); }
     if (v) { const d = v.duration || {}; add(ll(v.location), D(d.startTimestamp) || +d.startTimestampMs); }
   }
   for (const l of j.locations || []) if (!(l.accuracy > 200)) add(ll(l), D(l.timestamp) || +l.timestampMs);
   pts.sort((a, b) => a.t - b.t); acts.sort((a, b) => a[0] - b[0]);
-  let k = 0; for (const p of pts) { while (k < acts.length - 1 && acts[k][1] < p.t) k++; const a = acts[k]; if (!p.m && a && p.t >= a[0] && p.t <= a[1]) p.m = a[2]; }
+  let k = 0; for (const p of pts) { while (k < acts.length - 1 && acts[k][1] < p.t) k++; const a = acts[k]; if (a && p.t >= a[0] && p.t <= a[1]) { p.ai = k; if (!p.m) p.m = a[2]; } }
+  // Ek jagah ruke hue GPS idhar-udhar hilta hai: woh km me na jude
+  visits.sort((a, b) => a[0] - b[0]); let v = 0; const still = p => { while (v < visits.length - 1 && visits[v][1] < p.t) v++; const q = visits[v]; return q && p.ai === undefined && p.t > q[0] && p.t < q[1]; };
+  ACT = acts;
   const o = [];
   for (const p of pts) {
-    const q = o[o.length - 1]; if (q) { const d = hav(q.lat, q.lon, p.lat, p.lon), h = Math.max((p.t - q.t) / 36e5, 1e-3); if (d < .04) continue; if (d > 3 && d / h > 1200) continue; if (!p.m && d > 150 && d / h > 250) p.m = 'plane'; }
+    if (still(p)) continue; const q = o[o.length - 1]; if (q) { const d = hav(q.lat, q.lon, p.lat, p.lon), h = Math.max((p.t - q.t) / 36e5, 1e-3); if (d < (p.ai === undefined && !p.m ? .1 : .03) && p.ai === q.ai) continue; if (d > 3 && d / h > 1200) continue; if (!p.m && d > 150 && d / h > 250) p.m = 'plane'; }
     o.push(p);
   }
   return o;
@@ -176,15 +182,74 @@ const dkey = tm => { const d = new Date(tm); return d.getFullYear() + '-' + Stri
 const dshow = tm => { const d = new Date(tm); return d.getDate() + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getMonth()] + ' ' + d.getFullYear(); };
 const addDays = (k, n) => { const [y, m, d] = k.split('-').map(Number); return dkey(new Date(y, m - 1, d + n)); };
 
+/* ---------- sahi km: Google ka naapa hua km + asli road (OSRM, OpenStreetMap) ---------- */
+let ACT = [], roadC = {}, rawTrip = null, mul = 1, osm = false, srcTxt = '', gen = 0;
+const plen = a => { let d = 0; for (let i = 1; i < a.length; i++) d += hav(a[i - 1].lat, a[i - 1].lon, a[i].lat, a[i].lon); return d; };
+const ROAD = /^(car|bus|bike)$/, OSRM = 'https://routing.openstreetmap.de/routed-car/route/v1/driving/';
+function unpoly(str) { const o = []; let i = 0, la = 0, lo = 0; const n = () => { let b, sh = 0, v = 0; do { b = str.charCodeAt(i++) - 63; v |= (b & 31) << sh; sh += 5; } while (b >= 32); return v & 1 ? ~(v >> 1) : v >> 1; }; while (i < str.length) { la += n(); lo += n(); o.push({ lat: la / 1e5, lon: lo / 1e5 }); } return o; }
+let lastReq = 0, reqs = 0;
+/** Points (lat, lon) ke beech road: [{ km, pts }] har hisse ka; na mile to null */
+async function osrm(W, extra = '') {
+  const wait = lastReq + 1100 - Date.now(); if (wait > 0) await new Promise(r => setTimeout(r, wait)); lastReq = Date.now(); reqs++; // service ka niyam: 1 second me 1
+  const r = await fetch(OSRM + W.map(p => p.lon.toFixed(5) + ',' + p.lat.toFixed(5)).join(';') + '?overview=false&steps=true&geometries=polyline&continue_straight=false' + extra, { referrerPolicy: 'origin', credentials: 'omit', signal: AbortSignal.timeout(25000) });
+  if (r.status == 429 || r.status >= 500) throw Error('busy'); const j = await r.json(); if (j.code != 'Ok') return null;
+  return j.routes[0].legs.map((l, i) => ({ km: l.distance / 1000, snap: Math.max(j.waypoints[i].distance, j.waypoints[i + 1].distance), pts: l.steps.flatMap(q => unpoly(q.geometry)) }));
+}
+/** Har point line se kitni door (km) */
+function offs(A, line) {
+  const cs = Math.cos(A[0].lat * rad), X = p => p.lon * 111.32 * cs, Y = p => p.lat * 110.57, L = line.map(p => [X(p), Y(p)]);
+  return A.map(p => { const x = X(p), y = Y(p); let m = 1e9; for (let i = 1; i < L.length; i++) { const [ax, ay] = L[i - 1], [bx, by] = L[i], dx = bx - ax, dy = by - ay, q = dx * dx + dy * dy, u = q ? clamp(((x - ax) * dx + (y - ay) * dy) / q, 0, 1) : 0, d = Math.hypot(x - ax - u * dx, y - ay - u * dy); if (d < m) m = d; } return m; });
+}
+const brg = (a, b) => Math.round((Math.atan2((b.lon - a.lon) * Math.cos(a.lat * rad), b.lat - a.lat) / rad + 360) % 360);
+/** Ek gaadi wala hissa (Timeline activity) road par: pehle shuru se ant tak ka rasta; file ka jo point sabse door ho sirf usi se
+ *  hokar dobara. Har point ko rasta-point banane se GPS ki galti par km badh jata tha. Rasta file se na mile to null */
+async function onRoad(A) {
+  const last = A.length - 1, L = plen(A); let W = [0, last];
+  for (let n = 0; n < 8 && reqs < 150; n++) {
+    const b = W.length > 2 ? '&bearings=' + W.map(i => i == 0 || i == last ? '' : brg(A[i - 1], A[i + 1]) + ',70').join(';') : ''; // disha: doosri taraf ki sadak na pakde
+    let l = await osrm(W.map(i => A[i]), b); if (!l && b) l = await osrm(W.map(i => A[i])); if (!l) return null;
+    const pts = l.flatMap(q => q.pts); if (pts.length < 2) return null; const o = offs(A, pts); let w = 0, wi = -1; o.forEach((d, i) => { if (d > w && !W.includes(i)) { w = d; wi = i; } });
+    if (Math.max(...o) <= .25 || (n == 7 && Math.max(...o) <= .6)) {
+      const km = l.reduce((q, x) => q + x.km, 0), g = plen(pts) || 1, a = A[0], z = A[last]; if (km < L * .85 || km > L * 2.6 + 1.5) return null; let d = 0;
+      return pts.map((p, i) => { if (i) d += plen([pts[i - 1], p]); return { ...p, t: a.t == null ? null : a.t + (z.t - a.t) * Math.min(1, d / g), m: z.m, ai: z.ai, k: km / g }; });
+    }
+    if (wi < 0) return null; W = [...W, wi].sort((x, y) => x - y);
+  }
+  return null;
+}
+/** Chune hue points -> sahi km wale points. road = internet se asli road bhi */
+async function exact(p, road, tick = () => {}) {
+  const groups = []; for (const q of p) { const g = groups[groups.length - 1]; g && g.ai === q.ai ? g.a.push(q) : groups.push({ ai: q.ai, a: [q] }); }
+  const todo = road ? groups.filter(g => g.ai !== undefined && ROAD.test(ACT[g.ai]?.[2]) && g.a.length > 1 && plen(g.a) > .3).sort((x, y) => plen(y.a) - plen(x.a)).slice(0, 80) : [];
+  reqs = 0; let done = 0, fail = 0, roadKm = 0, gKm = 0, all = 0; const my = gen;
+  for (const g of todo) {
+    if (my != gen) return null; tick(done, todo.length); const key = g.ai + ':' + g.a.length;
+    if (roadC[key] === undefined && fail < 3) { try { roadC[key] = await onRoad(g.a); fail = 0; } catch { fail++; } }
+    if (roadC[key]) { g.a = roadC[key]; g.road = true; } done++;
+  }
+  if (my != gen) return null;
+  for (const g of groups) {
+    let L = 0; for (let i = 1; i < g.a.length; i++) L += plen([g.a[i - 1], g.a[i]]) * (g.a[i].k || 1);
+    // Google ne us hisse ka jo km naapa hai woh road se bahut zyada ho (beech me ghoomkar gaye) to Google ka, warna road ka
+    const G = g.ai === undefined ? 0 : ACT[g.ai]?.[3] || 0, whole = G && L > .05 && G > L * .6 && G < L * 2.5;
+    if (g.road && !(whole && G > L * 1.15 && G < L * 2)) { roadKm += L; all += L; continue; }
+    if (whole) { const f = G / L; g.a = g.a.map(q => ({ ...q, k: (q.k || 1) * f })); gKm += G; all += G; } else all += L;
+  }
+  osm = groups.some(g => g.road);
+  srcTxt = roadKm > all * .5 ? 'Road ke asli raste se.' : gKm > all * .5 ? 'Google ke naape hue km se.' : 'File ke points jodkar.'; if (fail) srcTxt += ' Road service se poora jawab nahi mila, thodi der baad dobara dabaiye.';
+  return groups.flatMap(g => g.a);
+}
+
 /* ---------- safar taiyar karna ---------- */
-function setTrip(raw) {
+function setTrip(raw, f = 1) {
+  const L2 = (a, b) => hav(a.lat, a.lon, b.lat, b.lon) * (b.k || 1) * f;
   if (raw.length < 2) { say('Is samay mein koi safar nahi mila. Doosri tareekh chuniye.', 1); return false; }
-  let tot = 0; for (let i = 1; i < raw.length; i++) tot += hav(raw[i - 1].lat, raw[i - 1].lon, raw[i].lat, raw[i].lon);
+  let tot = 0; for (let i = 1; i < raw.length; i++) tot += L2(raw[i - 1], raw[i]);
   if (tot < .2) { say('Is samay mein safar 200 metre se kam hai. Doosri tareekh chuniye.', 1); return false; }
   const P = []; let d = 0, w = 0, held = 0, last = null; const eps = tot / 15000;
   for (const r of raw) {
     if (!last) { P.push({ ...r, d: 0, w: 0, x: mx(r.lon), y: my(r.lat) }); last = r; continue; }
-    const s = hav(last.lat, last.lon, r.lat, r.lon); held += s; const prev = P[P.length - 1];
+    held += L2(last, r); const prev = P[P.length - 1];
     last = r; if (held < eps && r !== raw[raw.length - 1]) continue;
     const x = mx(r.lon), y = my(r.lat), n = held > 200 ? 48 : 1, dw = held > 120 ? 120 + (held - 120) * .25 : held;
     const bend = r.m == 'plane' ? .12 : 0, dx = x - prev.x, dy = y - prev.y, x0 = prev.x, y0 = prev.y, sg = dx > 0 ? 1 : -1;
@@ -206,6 +271,7 @@ function setTrip(raw) {
   T.days = days; T.nd = Object.values(days).filter(v => v > .5).length;
   T.top = Object.entries(days).sort((a, b) => b[1] - a[1])[0];
   let b = [1e9, 1e9, -1e9, -1e9]; for (const p of P) b = [Math.min(b[0], p.x), Math.min(b[1], p.y), Math.max(b[2], p.x), Math.max(b[3], p.y)]; T.b = b;
+  rawTrip = raw; mul = f; $('tkm').value = T.km < 20 ? T.km.toFixed(1) : Math.round(T.km); $('ksrc').textContent = f != 1 ? 'Aapka likha hua km.' : srcTxt; $('kbox').hidden = false;
   mkFacts(); setup(); t = 0; draw(ctx, t); drop(); stat(); return true;
 }
 function at(f) { // f: 0..1 safar ka hissa
@@ -376,6 +442,7 @@ function draw(g, tm) {
     if (wm) ticker(g, tm, y + h - 54 * s, 54 * s); else if (by) { g.fillStyle = '#0b2a86'; g.fillRect(0, y + h - 54 * s, W, 54 * s); g.fillStyle = '#fff'; g.textAlign = 'center'; fitText(g, by, W - 100 * s, 30 * s, 600); g.fillText(by, W / 2, y + h - 26 * s); g.fillStyle = '#191917'; }
     rows.forEach(([v, l], i) => { const x = wide ? W * (.6 + .36 * (i + .5) / rows.length) : W * (i + .5) / cols, q = wide ? y + h * .33 : y + 285 * s; g.font = `800 ${92 * s}px ${FONT}`; g.fillText(nf(v), x, q); g.font = `600 ${38 * s}px ${FONT}`; g.fillText(l, x, q + 70 * s); });
   }
+  if (osm) { g.font = `600 ${20 * s}px ${FONT}`; g.textAlign = 'left'; g.textBaseline = 'middle'; g.lineWidth = 4 * s; g.strokeStyle = C.halo; g.fillStyle = C.text; g.globalAlpha = .85; g.strokeText('© OpenStreetMap', 20 * s, 24 * s); g.fillText('© OpenStreetMap', 20 * s, 24 * s); }
   g.restore(); if (wm) drawLogo(g, W, H);
 }
 
@@ -397,9 +464,9 @@ async function open(file) {
   if (!file || busy) return; play(false); say('File padhi ja rahi hai…'); await new Promise(r => setTimeout(r, 40));
   try {
     const p = parse(await file.text()); if (p.length < 2) { say('Is file mein Timeline ke points nahi mile. Google Maps se “Export Timeline data” wali file kholiye.', 1); return; }
-    all = p; sample = false; sums = {}; const timed = p[0].t != null;
+    all = p; sample = false; sums = {}; roadC = {}; const timed = p[0].t != null;
     $('dates').hidden = !timed; $('dates').style.display = timed ? 'grid' : 'none'; const ti = $('title'); ti.value = 'Mera safar';
-    if (!timed) { if (setTrip(p)) say('File khul gayi.'); return; }
+    if (!timed) { gen++; osm = false; srcTxt = 'File ke points jodkar.'; $('rbox').hidden = true; if (setTrip(p)) say('File khul gayi.'); return; }
     for (let i = 1; i < p.length; i++) { const k = dkey(p[i].t); sums[k] = (sums[k] || 0) + hav(p[i - 1].lat, p[i - 1].lon, p[i].lat, p[i].lon); }
     first = dkey(p[0].t); lastD = dkey(p[p.length - 1].t); for (const i of ['from', 'to']) { $(i).min = first; $(i).max = lastD; }
     const ks = Object.keys(sums), best = n => { let b = ['', -1]; for (const k of ks) { let v = 0; for (let i = 0; i < n; i++) v += sums[addDays(k, i)] || 0; if (v > b[1]) b = [k, v]; } return [b[0], addDays(b[0], n - 1)]; };
@@ -408,19 +475,25 @@ async function open(file) {
     range(...pre[1][1], $('pre').children[1]);
   } catch (e) { console.error(e); say('Yeh file nahi khuli. Timeline.json, Records.json ya GPX file chuniye.', 1); }
 }
-function range(a, b, btn) {
-  if (busy) return; play(false); if (a < first) a = first; if (b > lastD) b = lastD; $('from').value = a; $('to').value = b; for (const c of $('pre').children) c.setAttribute('aria-pressed', c === btn);
-  const p = all.filter(q => { const k = dkey(q.t); return k >= a && k <= b; }); if (setTrip(p)) say(`${dshow(p[0].t)} se ${dshow(p[p.length - 1].t)} tak ka safar chuna gaya.`);
+async function range(a, b, btn, road) {
+  if (busy) return; play(false); gen++; picked = [a, b, btn]; if (a < first) a = first; if (b > lastD) b = lastD; $('from').value = a; $('to').value = b; for (const c of $('pre').children) c.setAttribute('aria-pressed', c === btn);
+  const p = all.filter(q => { const k = dkey(q.t); return k >= a && k <= b; }); if (p.length < 2) return setTrip(p);
+  $('rbox').hidden = !B.road; $('rgo').disabled = !!road; const x = await exact(p, road, (i, n) => say(`Road ka rasta nikal rahe hain: ${i + 1} / ${n}`)); $('rgo').disabled = false;
+  if (x && setTrip(x)) say(`${dshow(p[0].t)} se ${dshow(p[p.length - 1].t)} tak ka safar chuna gaya.`);
 }
+let picked = null; $('rgo').onclick = () => picked && range(...picked, true);
+$('tkm').onchange = () => { const v = +$('tkm').value; if (!T || busy || !rawTrip) return; const auto = T.km / mul; if (!(v > 0) || v > auto * 5 || v < auto / 5) { $('tkm').value = Math.round(T.km * 10) / 10; return say('Km sahi nahi laga. Dobara likhiye.', 1); } setTrip(rawTrip, v / auto); };
+$('kauto').onclick = () => { if (T && !busy) setTrip(rawTrip); };
 for (const i of ['from', 'to']) $(i).onchange = () => { const a = $('from').value, b = $('to').value; if (!a || !b) return; a > b ? say('“Kab se” ki tareekh “Kab tak” se pehle honi chahiye.', 1) : range(a, b); };
 $('file').onchange = e => { open(e.target.files[0]); e.target.value = ''; };
 for (const [e, on] of [['dragover', 1], ['dragleave', 0], ['drop', 0]]) $('drop').addEventListener(e, v => { v.preventDefault(); $('drop').classList.toggle('on', !!on); if (e == 'drop') open(v.dataTransfer.files[0]); });
-function manual(isSample) {
-  if (busy || !cities.length) return; play(false); const r = byNames($('route').value); if (r.err) return say(r.err, 1);
+async function manual(isSample) {
+  if (busy || !cities.length) return; play(false); const my = ++gen; $('mk').disabled = true; let r; try { r = await byNames($('route').value, !isSample); } finally { $('mk').disabled = false; } if (my != gen) return; if (r.err) return say(r.err, 1);
+  $('rbox').hidden = true;
   sample = !!isSample; all = null; $('dates').hidden = true; $('dates').style.display = 'none'; if (!isSample) $('title').value = `${r.names[0]} se ${r.names[r.names.length - 1]}`;
   if (setTrip(r.pts)) say(isSample ? '' : r.straight ? `Rasta taiyar. ${r.straight} hisse mein highway nahi mila, wahan seedhi line hai.` : 'Rasta taiyar.');
 }
-$('mk').onclick = () => { manual(); keep(); }; $('route').onkeydown = e => { if (e.key == 'Enter') $('mk').click(); };
+$('mk').onclick = async () => { await manual(); keep(); }; $('route').onkeydown = e => { if (e.key == 'Enter') $('mk').click(); };
 for (const i of ['size', 'dur', 'look', 'step', 'veh', 'cam', 'title', 'by']) $(i).addEventListener(i == 'title' || i == 'by' ? 'input' : 'change', () => { if (!T || busy) return; const f = t; setup(); t = Math.min(f, dur()); drop(); draw(ctx, t); ui(); });
 $('addf').onclick = () => { if (!T) return; facts.push({ km: Math.round(at(tripF(t)).d * 10) / 10, s: 'Yahan apna fact likhiye', on: true }); showFacts(); edited(); const q = $('facts').lastElementChild.querySelector('.t'); q.focus(); q.select(); };
 $('resf').onclick = () => { if (T) { mkFacts(); edited(); } };
@@ -513,7 +586,7 @@ async function start(h) {
   try { await load(); } catch (e) { console.error(e); $('stat').textContent = 'Map load nahi hua. Page ko dobara kholiye.'; return; }
   if (B.logo) { try { logo.src = B.logo; await logo.decode(); logoOk = true; } catch {} }
   try { await Promise.all([600, 800].map(w => document.fonts.load(`${w} 40px Mukta`))); } catch {}
-  const ti = $('title').value; manual(o ? o.sample !== false : true); if (!T) { $('route').value = 'Delhi, Agra, Jaipur, Udaipur, Ahmedabad, Mumbai'; manual(true); } else if (o) $('title').value = ti;
+  const ti = $('title').value; await manual(o ? o.sample !== false : true); if (!T) { $('route').value = 'Delhi, Agra, Jaipur, Udaipur, Ahmedabad, Mumbai'; await manual(true); } else if (o) $('title').value = ti;
   if (Array.isArray(o?.facts)) { facts = o.facts.map(f => ({ km: +f.km || 0, s: String(f.s || ''), on: !!f.on })); showFacts(); edited(); }
   t = IN + travel() * .3; draw(ctx, t); ui();
 }
