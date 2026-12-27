@@ -1,0 +1,521 @@
+{
+const $ = i => document.getElementById(i), cv = $('cv'), ctx = cv.getContext('2d');
+const R = 6371, rad = Math.PI / 180, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), ease = t => t * t * (3 - 2 * t);
+const nf = n => Math.round(n).toLocaleString('en-IN');
+const hav = (a, b, c, d) => { const s = Math.sin((c - a) * rad / 2), t = Math.sin((d - b) * rad / 2); return 2 * R * Math.asin(Math.min(1, Math.sqrt(s * s + Math.cos(a * rad) * Math.cos(c * rad) * t * t))); };
+const S0 = 4096, mx = lon => (lon + 180) / 360 * S0, my = lat => (1 - Math.asinh(Math.tan(clamp(lat, -84, 84) * rad)) / Math.PI) / 2 * S0;
+const invLat = y => Math.atan(Math.sinh(Math.PI * (1 - 2 * y / S0))) / rad;
+const BOX = [mx(66.2), my(37.2), mx(98.2), my(5.3)];
+const LOOK = {
+  din: { sea: '#a5d2e8', land: '#f7f2e3', border: '#8d8674', state: '#c9c1aa', road: '#ffffff', edge: '#d8cda9', river: '#a5d2e8', text: '#2b2a25', halo: '#ffffff', route: '#d81f26', ahead: '#d81f2655' },
+  hara: { sea: '#5fb2c8', land: '#cfe0ae', border: '#5f7743', state: '#a4bd7c', road: '#fdf8dd', edge: '#a9b880', river: '#5fb2c8', text: '#1e2c14', halo: '#f3f8e4', route: '#c2185b', ahead: '#c2185b55' },
+  raat: { sea: '#0d1c2e', land: '#22344a', border: '#7f96ad', state: '#3f566f', road: '#4d6580', edge: '#22344a', river: '#0d1c2e', text: '#eef4fa', halo: '#14243a', route: '#ffcf0a', ahead: '#ffcf0a55' }
+};
+const STATE = { '01': 'Andaman', '02': 'Andhra Pradesh', '03': 'Assam', '05': 'Chandigarh', '07': 'Delhi', '09': 'Gujarat', '10': 'Haryana', '11': 'Himachal', '12': 'Jammu-Kashmir', '13': 'Kerala', '16': 'Maharashtra', '17': 'Manipur', '18': 'Meghalaya', '19': 'Karnataka', '20': 'Nagaland', '21': 'Odisha', '22': 'Puducherry', '23': 'Punjab', '24': 'Rajasthan', '25': 'Tamil Nadu', '26': 'Tripura', '28': 'West Bengal', '29': 'Sikkim', '30': 'Arunachal', '31': 'Mizoram', '33': 'Goa', '34': 'Bihar', '35': 'Madhya Pradesh', '36': 'Uttar Pradesh', '37': 'Chhattisgarh', '38': 'Jharkhand', '39': 'Uttarakhand', '40': 'Telangana', '41': 'Ladakh' };
+const ALIAS = { 'new delhi': 'delhi', dilli: 'delhi', bombay: 'mumbai', bangalore: 'bengaluru', calcutta: 'kolkata', madras: 'chennai', banaras: 'varanasi', kashi: 'varanasi', allahabad: 'prayagraj', gurgaon: 'gurugram', cochin: 'kochi', mysore: 'mysuru', trivandrum: 'thiruvananthapuram', vizag: 'visakhapatnam', baroda: 'vadodara', poona: 'pune', simla: 'shimla', goa: 'panaji', darjeeling: 'darjiling', mangalore: 'mangaluru', pondicherry: 'puducherry', hubli: 'hubballi', dehradoon: 'dehradun', calicut: 'kozhikode', rameshwaram: 'rameswaram' };
+// jagah ke facts: [naam, lat, lon, fact]
+const PLACE = [
+  ['Delhi', 28.65, 77.23, 'Dilli: Qutub Minar 72.5 metre ooncha hai'],
+  ['Agra', 27.18, 78.02, 'Agra: Taj Mahal Shah Jahan ne Mumtaz ki yaad mein banwaya'],
+  ['Jaipur', 26.92, 75.82, 'Jaipur: Hawa Mahal mein 953 chhoti khidkiyan hain'],
+  ['Udaipur', 24.58, 73.69, 'Udaipur: ise Jheelon ka Shehar kehte hain'],
+  ['Ahmedabad', 23.03, 72.58, 'Ahmedabad: Bharat ka pehla UNESCO World Heritage City (2017)'],
+  ['Mumbai', 19.0, 72.84, 'Mumbai: Bharat ki pehli passenger train 1853 mein yahin se chali'],
+  ['Varanasi', 25.32, 83.01, 'Varanasi: duniya ke sabse purane base sheharon mein se ek'],
+  ['Lucknow', 26.85, 80.95, 'Lucknow: Bara Imambara mein mashhoor Bhool Bhulaiya hai'],
+  ['Prayagraj', 25.43, 81.85, 'Prayagraj: yahan Ganga aur Yamuna milti hain'],
+  ['Patna', 25.6, 85.12, 'Patna: iska purana naam Pataliputra tha'],
+  ['Gaya', 24.7, 84.99, 'Bodh Gaya: yahin Buddha ko gyaan mila'],
+  ['Kolkata', 22.57, 88.36, 'Kolkata: Bharat ki pehli metro 1984 mein yahan chali'],
+  ['Amritsar', 31.62, 74.87, 'Amritsar: Golden Temple ka langar roz hazaaron logon ko khilata hai'],
+  ['Chandigarh', 30.74, 76.78, 'Chandigarh: shehar ka plan Le Corbusier ne banaya'],
+  ['Shimla', 31.1, 77.17, 'Shimla: angrezon ki garmi ki rajdhani thi'],
+  ['Leh', 34.16, 77.58, 'Leh: yeh lagbhag 3,500 metre ki oonchai par hai'],
+  ['Srinagar', 34.09, 74.8, 'Srinagar: Dal Lake mein tairti sabzi mandi lagti hai'],
+  ['Haridwar', 29.95, 78.16, 'Haridwar: yahan Ganga pahadon se maidan mein utarti hai'],
+  ['Rishikesh', 30.1, 78.29, 'Rishikesh: ise duniya ki Yoga Capital kehte hain'],
+  ['Ayodhya', 26.8, 82.2, 'Ayodhya: yeh Saryu nadi ke kinare basa hai'],
+  ['Bhopal', 23.26, 77.41, 'Bhopal: ise Jheelon ki Nagri bhi kehte hain'],
+  ['Khajuraho', 24.85, 79.93, 'Khajuraho: yahan ke mandir UNESCO World Heritage hain'],
+  ['Nagpur', 21.15, 79.09, 'Nagpur: santre ke liye mashhoor, Orange City'],
+  ['Pune', 18.52, 73.86, 'Pune: Shaniwar Wada Peshwaon ka mahal tha'],
+  ['Nashik', 20.0, 73.79, 'Nashik: Kumbh Mela ke chaar sthanon mein se ek'],
+  ['Aurangabad', 19.88, 75.34, 'Paas mein Ellora: Kailasa mandir ek hi chattan se kaata gaya'],
+  ['Surat', 21.17, 72.83, 'Surat: duniya ke zyadatar heere yahin tarashe jaate hain'],
+  ['Kevadia', 21.84, 73.72, 'Statue of Unity: 182 metre, duniya ki sabse oonchi murti'],
+  ['Jodhpur', 26.28, 73.02, 'Jodhpur: neele gharon ki wajah se Blue City'],
+  ['Jaisalmer', 26.91, 70.92, 'Jaisalmer: is kile ke andar aaj bhi log rehte hain'],
+  ['Ajmer', 26.45, 74.64, 'Ajmer: yahan Khwaja Moinuddin Chishti ki dargah hai'],
+  ['Hyderabad', 17.38, 78.48, 'Hyderabad: Charminar 1591 mein bana'],
+  ['Bengaluru', 12.97, 77.59, 'Bengaluru: Bharat ki Silicon Valley'],
+  ['Mysuru', 12.3, 76.65, 'Mysuru: Dasara par mahal lakhon bulb se jagmagata hai'],
+  ['Hampi', 15.34, 76.46, 'Hampi: Vijayanagara samrajya ki rajdhani thi'],
+  ['Panaji', 15.49, 73.83, 'Goa: kshetrafal mein Bharat ka sabse chhota rajya'],
+  ['Chennai', 13.08, 80.27, 'Chennai: Marina Beach Bharat ka sabse lamba shehri beach hai'],
+  ['Madurai', 9.92, 78.12, 'Madurai: yahan Meenakshi Amman mandir hai'],
+  ['Kanyakumari', 8.09, 77.55, 'Kanyakumari: Bharat ki mukhya bhoomi ka dakshini chhor'],
+  ['Kochi', 9.97, 76.26, 'Kochi: yahan bade Chinese fishing nets lage hain'],
+  ['Puri', 19.81, 85.83, 'Puri: har saal Jagannath Rath Yatra nikalti hai'],
+  ['Konark', 19.89, 86.1, 'Konark: Surya mandir ek vishal rath jaisa bana hai'],
+  ['Guwahati', 26.14, 91.74, 'Guwahati: Brahmaputra ke kinare basa Purvottar ka dwar'],
+  ['Darjeeling', 27.04, 88.26, 'Darjeeling: iski Toy Train UNESCO World Heritage hai'],
+  ['Shillong', 25.57, 91.88, 'Meghalaya: naam ka matlab hai “badalon ka ghar”'],
+  ['Kanpur', 26.45, 80.33, 'Kanpur: chamde ke udyog ke liye duniya mein mashhoor'],
+  ['Gwalior', 26.22, 78.18, 'Gwalior: pahadi par bana kila lagbhag 3 km lamba hai'],
+  ['Indore', 22.72, 75.86, 'Indore: raat ka Sarafa Bazaar khane ke liye mashhoor hai'],
+  ['Ujjain', 23.18, 75.78, 'Ujjain: yahan Mahakaleshwar Jyotirlinga hai'],
+  ['Ranchi', 23.34, 85.31, 'Ranchi: jharnon ka shehar, City of Waterfalls'],
+  ['Dubai', 25.2, 55.27, 'Dubai: Burj Khalifa 828 metre ooncha hai']
+];
+
+let layers = [], cities = [], grid = {}, roads = [], graph = null;
+let all = null, days = {}, sample = true, T = null, facts = [], t = 0, playing = false, busy = false, cancel = false, blob = null, fileName = '';
+
+/* ---------- map data ---------- */
+async function load() {
+  const [c, ...maps] = await Promise.all(['cities.json', ...(document.body.dataset.map || 'map.json').split(' ')].map(async u => { const r = await fetch(u); if (!r.ok) throw Error(u); return r.json(); }));
+  const m = maps.flat();
+  cities = c.map(a => ({ n: a[0], lat: a[1], lon: a[2], p: a[3], cc: a[4], st: a[5], x: mx(a[2]), y: my(a[1]) }));
+  for (const q of cities) (grid[Math.floor(q.lat) + ',' + Math.floor(q.lon)] ||= []).push(q);
+  for (const [k, big, rs] of m) for (const r of rs) {
+    const p = new Path2D(); let b = [1e9, 1e9, -1e9, -1e9];
+    for (let i = 0; i < r.length; i += 2) {
+      const x = mx(r[i]), y = my(r[i + 1]); i ? p.lineTo(x, y) : p.moveTo(x, y);
+      b = [Math.min(b[0], x), Math.min(b[1], y), Math.max(b[2], x), Math.max(b[3], y)];
+    }
+    layers.push({ k, big, p, b }); if (k == 'road') roads.push(r);
+  }
+}
+const near = (lat, lon, km, minP = 0) => {
+  const o = [], a = Math.floor(lat), b = Math.floor(lon);
+  for (let i = a - 1; i <= a + 1; i++) for (let j = b - 1; j <= b + 1; j++) for (const c of grid[i + ',' + j] || []) if (c.p >= minP) { const d = hav(lat, lon, c.lat, c.lon); if (d <= km) o.push([d, c]); }
+  return o.sort((x, y) => x[0] - y[0]);
+};
+
+/* ---------- shehar se shehar, highway par ---------- */
+function mkGraph() {
+  const id = new Map(), N = [], A = [], g2 = {};
+  const node = (lo, la) => { const k = lo + ',' + la; let i = id.get(k); if (i === undefined) { i = N.length; id.set(k, i); N.push([la, lo]); A.push([]); (g2[Math.floor(la * 10) + ',' + Math.floor(lo * 10)] ||= []).push(i); } return i; };
+  const link = (a, b, f = 1) => { if (a == b) return; const d = hav(...N[a], ...N[b]); A[a].push([b, d, d * f]); A[b].push([a, d, d * f]); };
+  const ends = [];
+  for (const r of roads) { let q = -1; for (let i = 0; i < r.length; i += 2) { const n = node(r[i], r[i + 1]); if (q >= 0) { const [la, lo] = N[q], k = Math.ceil(hav(la, lo, r[i + 1], r[i]) / 4); for (let j = 1; j < k; j++) { const z = node(lo + (r[i] - lo) * j / k, la + (r[i + 1] - la) * j / k); link(q, z); q = z; } link(q, n); } else ends.push(n); q = n; } ends.push(q); }
+  const close = (la, lo, w) => { const o = [], a = Math.floor(la * 10), b = Math.floor(lo * 10); for (let i = a - w; i <= a + w; i++) for (let j = b - w; j <= b + w; j++) o.push(...g2[i + ',' + j] || []); return o; };
+  for (const e of ends) if (A[e].length < 2) { let best = -1, bd = 6; for (const n of close(...N[e], 1)) if (n != e && !A[e].some(z => z[0] == n)) { const d = hav(...N[e], ...N[n]); if (d < bd) { bd = d; best = n; } } if (best >= 0) link(e, best, 1.5); }
+  // tukde jode: chhote hisson ko sabse bade highway jaal se milao
+  const comp = new Int32Array(N.length).fill(-1), size = [];
+  for (let i = 0; i < N.length; i++) if (comp[i] < 0) { const q = [i]; let n = 0; comp[i] = size.length; while (q.length) { const u = q.pop(); n++; for (const [v] of A[u]) if (comp[v] < 0) { comp[v] = size.length; q.push(v); } } size.push(n); }
+  const main = size.indexOf(Math.max(...size)), best = new Map(), ok = new Set([main]);
+  for (let i = 0; i < N.length; i++) if (comp[i] != main) for (const n of close(...N[i], 2)) if (comp[n] == main) { const d = hav(...N[i], ...N[n]), b = best.get(comp[i]); if (d < 20 && (!b || d < b[0])) best.set(comp[i], [d, i, n]); }
+  for (const [c, [, i, n]] of best) { link(i, n, 1.3); ok.add(c); }
+  graph = { N, A, close, use: i => ok.has(comp[i]) };
+}
+function road(a, b) {
+  if (!graph) mkGraph(); const { N, A, close, use } = graph;
+  const snap = c => { let best = -1, bd = 70; for (const n of close(c.lat, c.lon, 7)) if (use(n)) { const d = hav(c.lat, c.lon, ...N[n]); if (d < bd) { bd = d; best = n; } } return best; };
+  const s = snap(a), e = snap(b); if (s < 0 || e < 0) return null;
+  const D = new Float64Array(N.length).fill(Infinity), P = new Int32Array(N.length).fill(-1), H = [[0, s]]; D[s] = 0;
+  const pop = () => { const r = H[0], l = H.pop(); if (H.length) { let i = 0; for (;;) { let c = 2 * i + 1; if (c >= H.length) break; if (c + 1 < H.length && H[c + 1][0] < H[c][0]) c++; if (H[c][0] >= l[0]) break; H[i] = H[c]; i = c; } H[i] = l; } return r; };
+  const push = v => { let i = H.length; while (i) { const p = (i - 1) >> 1; if (H[p][0] <= v[0]) break; H[i] = H[p]; i = p; } H[i] = v; };
+  while (H.length) { const [d, u] = pop(); if (u == e) break; if (d > D[u]) continue; for (const [v, , w] of A[u]) if (d + w < D[v]) { D[v] = d + w; P[v] = u; push([D[v], v]); } }
+  if (D[e] == Infinity || D[e] > 3 * hav(a.lat, a.lon, b.lat, b.lon) + 100) return null;
+  const o = []; for (let u = e; u >= 0; u = P[u]) o.push(N[u]); return o.reverse();
+}
+const clean = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+function byNames(txt) {
+  const names = txt.split(/,|→|->|\n|\bse\b/i).map(s => s.trim()).filter(Boolean), miss = [], got = [];
+  for (const n of names) {
+    let k = clean(n); k = ALIAS[k] || k;
+    const z = PLACE.find(p => clean(p[0]) == k), c = cities.find(c => c.cc == 'IN' && clean(c.n) == k) || (z && { n: z[0], lat: z[1], lon: z[2] }) || cities.find(c => clean(c.n) == k) || cities.find(c => k.length > 3 && clean(c.n).startsWith(k));
+    c ? got.push(c) : miss.push(n);
+  }
+  if (miss.length) return { err: 'Yeh naam nahi mile: ' + miss.join(', ') + '. Spelling dekhiye ya paas ka bada shehar likhiye.' };
+  if (got.length < 2) return { err: 'Kam se kam do shehar likhiye, beech mein comma lagakar.' };
+  const pts = []; let straight = 0;
+  for (let i = 1; i < got.length; i++) {
+    const a = got[i - 1], b = got[i]; if (a == b) continue; const r = road(a, b);
+    if (!r) straight++;
+    pts.push({ lat: a.lat, lon: a.lon, m: r ? 'car' : hav(a.lat, a.lon, b.lat, b.lon) > 400 ? 'plane' : 'car' });
+    if (r) for (const p of r) pts.push({ lat: p[0], lon: p[1], m: 'car' });
+    pts.push({ lat: b.lat, lon: b.lon, m: r ? 'car' : hav(a.lat, a.lon, b.lat, b.lon) > 400 ? 'plane' : 'car' });
+  }
+  return { pts, straight, names: got.map(c => c.n) };
+}
+
+/* ---------- Timeline file ---------- */
+const mode = s => { s = String(s || '').toUpperCase(); return /FLY|PLANE/.test(s) ? 'plane' : /TRAIN|SUBWAY|TRAM|RAIL/.test(s) ? 'train' : /BUS/.test(s) ? 'bus' : /CYCL|BIKE/.test(s) ? 'bike' : /WALK|RUN|FOOT/.test(s) ? 'walk' : /VEHICLE|DRIV|CAR|TAXI/.test(s) ? 'car' : ''; };
+const ll = s => { if (!s) return null; if (typeof s == 'object') { if (s.latLng) return ll(s.latLng); if (s.latitudeE7 != null) return [s.latitudeE7 / 1e7, s.longitudeE7 / 1e7]; if (s.latE7 != null) return [s.latE7 / 1e7, s.lngE7 / 1e7]; return null; } const m = String(s).match(/-?\d+(\.\d+)?/g); return m && m.length > 1 ? [+m[0], +m[1]] : null; };
+function parse(txt) {
+  const pts = [], acts = [], add = (c, tm, m) => { if (c && isFinite(tm) && Math.abs(c[0]) <= 90 && Math.abs(c[1]) <= 180 && (c[0] || c[1])) pts.push({ lat: c[0], lon: c[1], t: +tm, m: m || '' }); }, D = s => Date.parse(s);
+  if (/^\s*</.test(txt)) {
+    let i = 0; for (const e of new DOMParser().parseFromString(txt, 'text/xml').querySelectorAll('trkpt,rtept')) { const q = e.querySelector('time'); add([+e.getAttribute('lat'), +e.getAttribute('lon')], q ? D(q.textContent) : i++); }
+    pts.forEach(p => { if (p.t < 1e9) p.t = null; }); return pts;
+  }
+  const j = JSON.parse(txt), seg = Array.isArray(j) ? j : j.semanticSegments || [];
+  for (const s of seg) {
+    const a = D(s.startTime), b = D(s.endTime);
+    for (const p of s.timelinePath || []) add(ll(p.point), p.time ? D(p.time) : a + (+p.durationMinutesOffsetFromStartTime || 0) * 6e4);
+    if (s.activity) { const m = mode(s.activity.topCandidate?.type); acts.push([a, b, m]); add(ll(s.activity.start), a, m); add(ll(s.activity.end), b, m); }
+    if (s.visit) { const c = ll(s.visit.topCandidate?.placeLocation); add(c, a); }
+  }
+  for (const o of j.timelineObjects || []) {
+    const s = o.activitySegment, v = o.placeVisit;
+    if (s) { const d = s.duration || {}, a = D(d.startTimestamp) || +d.startTimestampMs, b = D(d.endTimestamp) || +d.endTimestampMs, m = mode(s.activityType); acts.push([a, b, m]); add(ll(s.startLocation), a, m); const w = s.simplifiedRawPath?.points || s.waypointPath?.waypoints || []; w.forEach((p, i) => add(ll(p), a + (b - a) * (i + 1) / (w.length + 1), m)); add(ll(s.endLocation), b, m); }
+    if (v) { const d = v.duration || {}; add(ll(v.location), D(d.startTimestamp) || +d.startTimestampMs); }
+  }
+  for (const l of j.locations || []) if (!(l.accuracy > 200)) add(ll(l), D(l.timestamp) || +l.timestampMs);
+  pts.sort((a, b) => a.t - b.t); acts.sort((a, b) => a[0] - b[0]);
+  let k = 0; for (const p of pts) { while (k < acts.length - 1 && acts[k][1] < p.t) k++; const a = acts[k]; if (!p.m && a && p.t >= a[0] && p.t <= a[1]) p.m = a[2]; }
+  const o = [];
+  for (const p of pts) {
+    const q = o[o.length - 1]; if (q) { const d = hav(q.lat, q.lon, p.lat, p.lon), h = Math.max((p.t - q.t) / 36e5, 1e-3); if (d < .04) continue; if (d > 3 && d / h > 1200) continue; if (!p.m && d > 150 && d / h > 250) p.m = 'plane'; }
+    o.push(p);
+  }
+  return o;
+}
+const dkey = tm => { const d = new Date(tm); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const dshow = tm => { const d = new Date(tm); return d.getDate() + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getMonth()] + ' ' + d.getFullYear(); };
+const addDays = (k, n) => { const [y, m, d] = k.split('-').map(Number); return dkey(new Date(y, m - 1, d + n)); };
+
+/* ---------- safar taiyar karna ---------- */
+function setTrip(raw) {
+  if (raw.length < 2) { say('Is samay mein koi safar nahi mila. Doosri tareekh chuniye.', 1); return false; }
+  let tot = 0; for (let i = 1; i < raw.length; i++) tot += hav(raw[i - 1].lat, raw[i - 1].lon, raw[i].lat, raw[i].lon);
+  if (tot < .2) { say('Is samay mein safar 200 metre se kam hai. Doosri tareekh chuniye.', 1); return false; }
+  const P = []; let d = 0, w = 0, held = 0, last = null; const eps = tot / 15000;
+  for (const r of raw) {
+    if (!last) { P.push({ ...r, d: 0, w: 0, x: mx(r.lon), y: my(r.lat) }); last = r; continue; }
+    const s = hav(last.lat, last.lon, r.lat, r.lon); held += s; const prev = P[P.length - 1];
+    last = r; if (held < eps && r !== raw[raw.length - 1]) continue;
+    const x = mx(r.lon), y = my(r.lat), n = held > 200 ? 48 : 1, dw = held > 120 ? 120 + (held - 120) * .25 : held;
+    const bend = r.m == 'plane' ? .12 : 0, dx = x - prev.x, dy = y - prev.y, x0 = prev.x, y0 = prev.y, sg = dx > 0 ? 1 : -1;
+    for (let i = 1; i <= n; i++) {
+      const f = i / n, b = bend * 4 * f * (1 - f), X = x0 + dx * f + dy * b * sg, Y = y0 + dy * f - dx * b * sg;
+      P.push({ lat: invLat(Y), lon: X / S0 * 360 - 180, t: r.t == null ? null : prev.t + (r.t - prev.t) * f, m: r.m, d: d + held * f, w: w + dw * f, x: X, y: Y });
+    }
+    d += held; w += dw; held = 0;
+  }
+  T = { P, km: d, W: w }; const N = 400; T.keys = [];
+  // nazdeeki shehar aur rajya
+  const seen = new Map(), st = new Set(); let cur = '';
+  for (let i = 0; i <= N; i++) {
+    const p = at(i / N), a = near(p.lat, p.lon, 40, 12000), big = near(p.lat, p.lon, 14, 100000)[0]; if (a[0]) cur = a[0][1].n; p.n = a[0] ? cur : '';
+    if (big && !seen.has(big[1])) seen.set(big[1], p.d); if (a[0]?.[0] < 14 && STATE[a[0][1].st]) st.add(STATE[a[0][1].st]); T.keys.push(p);
+  }
+  T.cities = seen.size; T.states = [...st]; days = {};
+  for (let i = 1; i < P.length; i++) if (P[i].t) { const k = dkey(P[i].t); days[k] = (days[k] || 0) + P[i].d - P[i - 1].d; }
+  T.days = days; T.nd = Object.values(days).filter(v => v > .5).length;
+  T.top = Object.entries(days).sort((a, b) => b[1] - a[1])[0];
+  let b = [1e9, 1e9, -1e9, -1e9]; for (const p of P) b = [Math.min(b[0], p.x), Math.min(b[1], p.y), Math.max(b[2], p.x), Math.max(b[3], p.y)]; T.b = b;
+  mkFacts(); setup(); t = 0; draw(ctx, t); drop(); stat(); return true;
+}
+function at(f) { // f: 0..1 safar ka hissa
+  const P = T.P, w = clamp(f, 0, 1) * T.W; let a = 0, b = P.length - 1; while (b - a > 1) { const m = (a + b) >> 1; P[m].w <= w ? a = m : b = m; }
+  const p = P[a], q = P[b], u = q.w > p.w ? (w - p.w) / (q.w - p.w) : 0, L = k => p[k] + (q[k] - p[k]) * u;
+  return { i: a, x: L('x'), y: L('y'), d: L('d'), lat: L('lat'), lon: L('lon'), t: q.t == null ? null : L('t'), m: q.m };
+}
+const atKm = km => { const P = T.P; let a = 0, b = P.length - 1; while (b - a > 1) { const m = (a + b) >> 1; P[m].d <= km ? a = m : b = m; } const p = P[a], q = P[b], u = q.d > p.d ? clamp((km - p.d) / (q.d - p.d), 0, 1) : 0; return { f: (p.w + (q.w - p.w) * u) / T.W, x: p.x + (q.x - p.x) * u, y: p.y + (q.y - p.y) * u }; };
+
+function mkFacts() {
+  const F = [], km = T.km, add = (k, s) => F.push({ km: Math.round(clamp(k, 0, km) * 10) / 10, s, on: true });
+  for (const [, la, lo, s] of PLACE) { let bd = 18, bk = -1; for (const p of T.P) { if (Math.abs(p.lat - la) > .3 || p.m == 'plane') continue; const d = hav(p.lat, p.lon, la, lo); if (d < bd) { bd = d; bk = p.d; } } if (bk >= 0) add(bk, s); }
+  const dm = hav(28.65, 77.23, 19.07, 72.88);
+  add(km * .16, km < 60 ? `Itna paidal chalte to lagbhag ${nf(km * 1300)} kadam lagte` : `${nf(km)} km = lagbhag ${nf(km * 1000 / 828)} Burj Khalifa ek ke upar ek`);
+  add(km * .5, `Aadha safar poora: ${km < 20 ? (km / 2).toFixed(1) : nf(km / 2)} km`);
+  if (km > 300) add(km * .33, km > dm ? `Poora safar Delhi-Mumbai ki seedhi doori ka ${(km / dm).toFixed(1)} guna hai` : `Poora safar Delhi-Mumbai ki seedhi doori ka ${nf(km / dm * 100)}% hai`);
+  if (km > 800) add(km * .7, `Yeh Dharti ke poore chakkar ka ${(km / 40075 * 100).toFixed(1)}% hai`);
+  if (T.top && T.nd > 1) { const p = T.P.find(p => p.t && dkey(p.t) == T.top[0]); add(p.d + T.top[1] * .4, `Sabse lamba din: ${dshow(p.t)}, ${nf(T.top[1])} km`); }
+  const s = T.P[0]; let far = [0, 0]; for (const p of T.P) { const d = hav(s.lat, s.lon, p.lat, p.lon); if (d > far[0]) far = [d, p.d]; }
+  if (far[0] > 5 && far[1] < km * .93) add(far[1], `Yahan aap shuruaat se sabse door the: seedhi ${nf(far[0])} km`);
+  facts = F.sort((a, b) => a.km - b.km); showFacts();
+}
+function showFacts() {
+  const box = $('facts'); box.textContent = '';
+  facts.forEach(f => {
+    const r = document.createElement('div'), mk = (tag, o) => Object.assign(document.createElement(tag), o);
+    const c = mk('input', { type: 'checkbox', checked: f.on, ariaLabel: 'Fact dikhao' }), k = mk('input', { type: 'number', min: 0, step: 'any', value: f.km, ariaLabel: 'Kis km par' }), s = mk('input', { className: 't', value: f.s, maxLength: 110, ariaLabel: 'Fact' }), x = mk('button', { textContent: 'Hatao' });
+    c.onchange = () => { f.on = c.checked; edited(); }; k.onchange = () => { f.km = clamp(+k.value || 0, 0, T.km); k.value = f.km; edited(); }; s.oninput = () => { f.s = s.value; edited(); }; x.onclick = () => { facts = facts.filter(z => z !== f); showFacts(); edited(); };
+    r.append(c, k, s, x); box.append(r);
+  });
+}
+const edited = () => { setup(); drop(); if (!playing) draw(ctx, t); };
+
+/* ---------- video ka hisaab: camera, facts ka samay ---------- */
+const IN = 1.8, OUT = 3.6, dur = () => +$('dur').value, travel = () => dur() - IN - OUT;
+const tripF = tm => { const u = clamp((tm - IN) / travel(), 0, 1), e = .04; return u < e ? u * u / (2 * e) / (1 - e) : u > 1 - e ? 1 - (1 - u) ** 2 / (2 * e) / (1 - e) : (u - e / 2) / (1 - e); };
+function setup() {
+  const [W, H] = $('size').value.split('x').map(Number); if (cv.width != W || cv.height != H) { cv.width = W; cv.height = H; }
+  const s = Math.min(W, H) / 1080, side = W > H; T.s = s;
+  T.pad = side ? [130 * s, 90 * s, 380 * s, 90 * s] : W == H ? [180 * s, 80 * s, 390 * s, 80 * s] : [330 * s, 90 * s, 640 * s, 90 * s];
+  const [pt, pr, pb, pl] = T.pad, fw = W - pl - pr, fh = H - pt - pb, z = +$('cam').value;
+  const kmU = 40075 / S0 * Math.cos(at(.5).lat * rad); // ek unit mein km
+  const fit = (a, b, c, d, min) => { const w = Math.max(c - a, min), h = Math.max(d - b, min); return [(a + c) / 2, (b + d) / 2, Math.log(Math.min(fw / w, fh / h))]; };
+  T.over = fit(...T.b, 1 / kmU);
+  const n = 300, raw = [], P = T.P;
+  for (let i = 0; i <= n; i++) {
+    const f = i / n, c = at(f), a = at(f - .045 * z), b = at(f + .06 * z); let B = [c.x, c.y, c.x, c.y];
+    const step = Math.max(1, Math.floor((b.i - a.i) / 60)); for (let j = a.i; j <= b.i; j += step) B = [Math.min(B[0], P[j].x), Math.min(B[1], P[j].y), Math.max(B[2], P[j].x), Math.max(B[3], P[j].y)];
+    const v = fit(...B, clamp(T.km * .035 * z, 1.2, 60) / kmU); raw.push([c.x * .55 + v[0] * .45, c.y * .55 + v[1] * .45, Math.max(v[2], T.over[2])]);
+  }
+  const q = Math.max(4, Math.round(n / travel() * 1.1)); let A = raw;
+  for (let pass = 0; pass < 2; pass++) A = A.map((_, i) => { const o = [0, 0, 0]; let c = 0; for (let j = Math.max(0, i - q); j <= Math.min(n, i + q); j++, c++) for (let k = 0; k < 3; k++) o[k] += A[j][k]; return o.map(v => v / c); });
+  T.camK = A;
+  let step = +$('step').value; if (!step) step = [.5, 1, 2, 5, 10, 25, 50, 100, 200, 250, 500, 1000, 2000, 5000].find(k => T.km / k <= 14) || 10000; while (T.km / step > 3000) step *= 10;
+  T.step = step; T.marks = []; for (let k = step; k < T.km; k += step) T.marks.push({ k, ...atKm(k) });
+  const on = facts.filter(f => f.on && f.s.trim()).sort((a, b) => a.km - b.km), end = IN + travel(), show = clamp((travel() - .5) / Math.max(1, on.length), 1.7, 3.8);
+  let free = IN + .3; T.sched = []; on.forEach(f => { let lo = 0, hi = 1; const want = atKm(f.km).f; for (let i = 0; i < 20; i++) { const m = (lo + hi) / 2; tripF(IN + m * travel()) < want ? lo = m : hi = m; } const a = Math.max(free, IN + lo * travel()); T.sched.push({ a, s: f.s }); free = a + show; });
+  // ant mein jagah kam ho to pehle khisakao
+  let lim = end + .2; for (let i = T.sched.length - 1; i >= 0; i--) { const f = T.sched[i]; f.b = Math.min(f.a + show, lim); if (f.b - f.a < show) f.a = Math.max(IN + .1, f.b - show); lim = f.a; }
+  T.sched = T.sched.filter(f => f.b - f.a > .9); T.hidden = on.length - T.sched.length;
+}
+function camera(tm) {
+  const f = tripF(tm) * (T.camK.length - 1), i = Math.min(T.camK.length - 2, Math.floor(f)), u = f - i, c = T.camK[i].map((v, k) => v + (T.camK[i + 1][k] - v) * u), o = T.over;
+  const g = tm < IN ? 1 - ease(clamp((tm - .5) / (IN - .5), 0, 1)) : tm > dur() - OUT ? ease(clamp((tm - dur() + OUT) / 1.4, 0, 1)) : 0;
+  if (!g) return [c[0], c[1], Math.exp(c[2])];
+  const k = c[2] + (o[2] - c[2]) * g, e = Math.exp(k), a = Math.exp(c[2]), b = Math.exp(o[2]), h = Math.abs(a - b) < b * .01 ? g : (1 / e - 1 / a) / (1 / b - 1 / a);
+  return [c[0] + (o[0] - c[0]) * h, c[1] + (o[1] - c[1]) * h, e];
+}
+
+/* ---------- frame ---------- */
+const B = document.body.dataset, SITE = B.site || '', SHOP = B.name || '', logo = new Image(); let wm = true, logoOk = false;
+/** Website ka link aur dukaan ka naam: neeli patti me baayein taraf chalta hua (scroll) */
+function ticker(g, tm, y, h) {
+  const W = cv.width, s = T.s, px = Math.min(32 * s, h * .62), parts = [SITE, SHOP].filter(Boolean);
+  g.save(); g.fillStyle = '#0b2a86'; g.fillRect(0, y, W, h); g.beginPath(); g.rect(0, y, W, h); g.clip(); g.font = `800 ${px}px ${FONT}`; g.textAlign = 'left'; g.textBaseline = 'middle';
+  const gap = 74 * s, ws = parts.map(p => g.measureText(p).width + gap), unit = ws.reduce((a, b) => a + b, 0);
+  for (let x = -((tm * 130 * s) % unit); x < W; x += unit) { let q = x; parts.forEach((p, i) => { g.fillStyle = i ? '#fff' : '#ffc400'; g.fillText(p, q, y + h / 2 + 2 * s); g.fillStyle = '#7d97ff'; g.beginPath(); g.arc(q + ws[i] - gap / 2, y + h / 2, 5 * s, 0, 7); g.fill(); q += ws[i]; }); }
+  g.restore();
+}
+/** Website ka logo: upar daayein kone me, poore video me */
+function drawLogo(g, W, H) {
+  const s = T.s, d = (W > H ? 150 : W == H ? 150 : 170) * s, x = W - d - 34 * s, y = (H > W ? 290 : 28) * s;
+  g.save(); g.fillStyle = '#0003'; g.beginPath(); g.arc(x + d / 2 + 2 * s, y + d / 2 + 5 * s, d / 2 + 5 * s, 0, 7); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.arc(x + d / 2, y + d / 2, d / 2 + 5 * s, 0, 7); g.fill();
+  g.beginPath(); g.arc(x + d / 2, y + d / 2, d / 2, 0, 7); g.clip();
+  if (logoOk) g.drawImage(logo, x, y, d, d); else { g.fillStyle = '#1e4fd8'; g.fillRect(x, y, d, d); g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; const i = SHOP.split(/\s+/).map(q => q[0]).join('').slice(0, 3).toUpperCase(); fitText(g, i, d * .7, d * .42); g.fillText(i, x + d / 2, y + d / 2); }
+  g.restore();
+}
+const FONT = 'Mukta, "Noto Sans", sans-serif';
+const rr = (g, x, y, w, h, r) => { g.beginPath(); g.roundRect(x, y, w, h, r); };
+const fitText = (g, s, w, px, wt = 800) => { g.font = `${wt} ${px}px ${FONT}`; const m = g.measureText(s).width; if (m > w) g.font = `${wt} ${px * w / m}px ${FONT}`; };
+function wrap(g, s, w) { const o = []; let l = ''; for (const x of s.split(/\s+/)) { const n = l ? l + ' ' + x : x; if (g.measureText(n).width > w && l) { o.push(l); l = x; } else l = n; } if (l) o.push(l); return o; }
+function vehicle(g, x, y, a, m, s, C) {
+  g.save(); g.translate(x, y); g.fillStyle = '#0003'; g.beginPath(); g.arc(5 * s, 8 * s, 46 * s, 0, 7); g.fill();
+  g.fillStyle = '#fff'; g.beginPath(); g.arc(0, 0, 46 * s, 0, 7); g.fill(); g.lineWidth = 7 * s; g.strokeStyle = C.route; g.stroke();
+  if (m != 'walk') g.rotate(a); g.scale(s, s); const dark = '#191917', body = '#d81f26';
+  if (m == 'plane') { g.fillStyle = '#0b4f8a'; g.beginPath(); g.moveTo(34, 0); g.quadraticCurveTo(28, -6, 12, -5); g.lineTo(-6, -31); g.lineTo(-14, -31); g.lineTo(-5, -5); g.lineTo(-20, -4); g.lineTo(-28, -13); g.lineTo(-33, -13); g.lineTo(-29, 0); g.lineTo(-33, 13); g.lineTo(-28, 13); g.lineTo(-20, 4); g.lineTo(-5, 5); g.lineTo(-14, 31); g.lineTo(-6, 31); g.lineTo(12, 5); g.quadraticCurveTo(28, 6, 34, 0); g.fill(); }
+  else if (m == 'walk') { g.strokeStyle = dark; g.lineWidth = 7; g.lineCap = g.lineJoin = 'round'; g.fillStyle = dark; g.beginPath(); g.arc(3, -25, 7, 0, 7); g.fill(); g.beginPath(); g.moveTo(1, -12); g.lineTo(-2, 6); g.lineTo(9, 15); g.lineTo(11, 29); g.moveTo(-2, 6); g.lineTo(-6, 17); g.lineTo(-15, 28); g.moveTo(1, -11); g.lineTo(13, -1); g.moveTo(1, -11); g.lineTo(-12, -2); g.stroke(); }
+  else if (m == 'bike') { g.fillStyle = dark; rr(g, 15, -4, 19, 8, 4); g.fill(); rr(g, -34, -4, 19, 8, 4); g.fill(); g.fillStyle = body; rr(g, -20, -8, 40, 16, 8); g.fill(); g.strokeStyle = dark; g.lineWidth = 5; g.lineCap = 'round'; g.beginPath(); g.moveTo(12, -17); g.lineTo(17, 0); g.lineTo(12, 17); g.stroke(); g.fillStyle = '#ffcf0a'; g.beginPath(); g.arc(-3, 0, 10, 0, 7); g.fill(); }
+  else { const L = m == 'car' ? 29 : 35, w = m == 'car' ? 16 : 13; g.fillStyle = m == 'train' ? '#0b4f8a' : m == 'bus' ? '#00693e' : body; rr(g, -L, -w, 2 * L, 2 * w, m == 'train' ? [4, 13, 13, 4] : 8); g.fill(); g.fillStyle = '#d6ecf5'; if (m == 'car') { rr(g, 6, -12, 9, 24, 4); g.fill(); rr(g, -20, -11, 6, 22, 3); g.fill(); g.fillStyle = '#0002'; rr(g, -13, -12, 18, 24, 3); g.fill(); } else { rr(g, L - 13, -10, 7, 20, 3); g.fill(); g.fillStyle = '#fff9'; for (let i = 0; i < 4; i++) g.fillRect(-L + 7 + i * 12, -7, 7, 14); } }
+  g.restore();
+}
+function stone(g, x, y, w, h, top, num, unit) {
+  const r = w / 2 * .92; g.save(); g.fillStyle = '#0003'; g.beginPath(); g.ellipse(x + w / 2 + 6, y + h, w * .62, h * .05, 0, 0, 7); g.fill();
+  const path = () => { g.beginPath(); g.moveTo(x, y + h); g.lineTo(x, y + r); g.bezierCurveTo(x, y + r * .25, x + w * .22, y, x + w / 2, y); g.bezierCurveTo(x + w * .78, y, x + w, y + r * .25, x + w, y + r); g.lineTo(x + w, y + h); g.closePath(); };
+  path(); g.fillStyle = '#fffdf4'; g.fill(); g.save(); path(); g.clip(); g.fillStyle = '#ffcf0a'; g.fillRect(x, y, w, h * .42); g.fillStyle = '#0000000f'; g.fillRect(x + w * .93, y, w * .07, h); g.restore();
+  g.strokeStyle = '#191917'; g.lineWidth = Math.max(2, w * .016); path(); g.stroke(); g.fillStyle = '#191917'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  if (top) { fitText(g, top, w * .74, h * .13); g.fillText(top, x + w / 2, y + h * .28); }
+  fitText(g, num, w * .86, h * .33); g.fillText(num, x + w / 2, y + h * (unit ? .63 : .72)); if (unit) { g.font = `800 ${h * .12}px ${FONT}`; g.fillText(unit, x + w / 2, y + h * .86); }
+  g.restore();
+}
+function draw(g, tm) {
+  const W = cv.width, H = cv.height, s = T.s, C = LOOK[$('look').value], [cx, cy, k] = camera(tm), [pt, pr, pb, pl] = T.pad, ox = pl + (W - pl - pr) / 2, oy = pt + (H - pt - pb) / 2;
+  const X = x => (x - cx) * k + ox, Y = y => (y - cy) * k + oy, V = [cx - ox / k, cy - oy / k, cx + (W - ox) / k, cy + (H - oy) / k], f = tripF(tm), now = at(f), side = W > H;
+  const asia = V[0] > BOX[0] && V[1] > BOX[1] && V[2] < BOX[2] && V[3] < BOX[3], hit = b => b[0] < V[2] && b[2] > V[0] && b[1] < V[3] && b[3] > V[1], L = { land: [], lake: [], river: [], state: [], road: [] };
+  g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = C.sea; g.fillRect(0, 0, W, H); g.save(); g.setTransform(k, 0, 0, k, ox - cx * k, oy - cy * k); g.lineJoin = g.lineCap = 'round';
+  for (const l of layers) if (hit(l.b)) { if (l.k == 'world' || l.k == 'asia') { if ((l.k == 'asia') == asia) L.land.push(l); } else L[l.k].push(l); }
+  g.fillStyle = C.land; g.strokeStyle = C.border; g.lineWidth = 3 * s / k; for (const l of L.land) g.fill(l.p); for (const l of L.land) g.stroke(l.p);
+  g.fillStyle = C.sea; for (const l of L.lake) g.fill(l.p);
+  g.strokeStyle = C.river; g.lineWidth = 3.5 * s / k; if (k > 12 * s) for (const l of L.river) g.stroke(l.p);
+  g.strokeStyle = C.state; g.lineWidth = 2.5 * s / k; g.setLineDash([12 * s / k, 7 * s / k]); for (const l of L.state) g.stroke(l.p); g.setLineDash([]);
+  if (k > 14 * s) { const w = clamp(k / 14, 2, 9) * s; for (const [c, e] of [[C.edge, 3 * s], [C.road, 0]]) { g.strokeStyle = c; for (const l of L.road) { g.lineWidth = (w * (l.big ? 1.3 : .8) + e) / k; g.stroke(l.p); } } }
+  g.restore(); g.save(); g.lineJoin = g.lineCap = 'round';
+  // rasta
+  const P = T.P, line = (a, b, end) => { g.beginPath(); let px = 1e9, py = 1e9; for (let i = a; i <= b; i++) { const x = X(P[i].x), y = Y(P[i].y); if (i == a) g.moveTo(x, y); else if (Math.abs(x - px) + Math.abs(y - py) > 1.5 || i == b) g.lineTo(x, y); else continue; px = x; py = y; } if (end) g.lineTo(X(now.x), Y(now.y)); g.stroke(); };
+  g.strokeStyle = C.ahead; g.lineWidth = 9 * s; g.setLineDash([2 * s, 20 * s]); line(now.i, P.length - 1); g.setLineDash([]);
+  g.strokeStyle = C.halo; g.lineWidth = 21 * s; line(0, now.i, 1); g.strokeStyle = C.route; g.lineWidth = 13 * s; line(0, now.i, 1);
+  // shehar ke naam
+  const used = [[0, 0, W, (side ? 165 : W == H ? 185 : 300) * s], [0, H - pb * (side ? .92 : .9), W, H], [X(now.x) - 60 * s, Y(now.y) - 60 * s, X(now.x) + 60 * s, Y(now.y) + 60 * s]], outro = clamp((tm - dur() + OUT - .7) / .6, 0, 1); let n = 0;
+  const ms = T.marks, gap = 118 * s, put = []; let lx = -1e9, ly = 0;
+  for (let i = ms.length - 1; i >= 0; i--) { const m = ms[i]; if (m.f > f) continue; const x = X(m.x), y = Y(m.y); if (x < -80 || x > W + 80 || y < 0 || y > H + 90 || Math.hypot(x - lx, y - ly) < gap) continue; lx = x; ly = y; put.push([m, x, y]); used.push([x - 40 * s, y - 94 * s, x + 40 * s, y]); }
+  if (wm) used.push([W - 215 * s, (H > W ? 280 : 20) * s, W, (H > W ? 480 : 195) * s]);
+  g.textBaseline = 'middle'; g.textAlign = 'left';
+  for (const c of cities) {
+    if (n >= 13) break; if (c.x < V[0] || c.x > V[2] || c.y < V[1] || c.y > V[3]) continue; if (c.p < (k > 150 ? 0 : k > 50 ? 15000 : 90000)) break;
+    const big = c.p > 9e5, px = (big ? 36 : 29) * s, x = X(c.x), y = Y(c.y); g.font = `${big ? 800 : 600} ${px}px ${FONT}`; const w = g.measureText(c.n).width, b = [x - 10 * s, y - px * .6, x + w + 18 * s, y + px * .6];
+    if (b[0] < 8 || b[2] > W - 8 || used.some(u => b[0] < u[2] + 14 * s && b[2] > u[0] - 14 * s && b[1] < u[3] + 8 * s && b[3] > u[1] - 8 * s)) continue;
+    used.push(b); n++; g.fillStyle = C.halo; g.beginPath(); g.arc(x, y, 9 * s, 0, 7); g.fill(); g.fillStyle = C.text; g.beginPath(); g.arc(x, y, 6 * s, 0, 7); g.fill(); g.lineWidth = 7 * s; g.strokeStyle = C.halo; g.strokeText(c.n, x + 15 * s, y); g.fillText(c.n, x + 15 * s, y);
+  }
+  // raste ke km patthar
+  for (const [m, x, y] of put) { const a = clamp((f - m.f) * travel() / .35, 0, 1), z = s * (a < 1 ? a * (1.6 - .6 * a) : 1); if (z > .05) stone(g, x - 38 * z, y - 92 * z, 76 * z, 88 * z, '', m.k < 1 ? '.5' : nf(m.k), ''); }
+  if (tm >= .3) { const b = at(f + .004), a0 = at(f - .002), an = Math.atan2(b.y - a0.y, b.x - a0.x); vehicle(g, X(now.x), Y(now.y), an, $('veh').value || now.m || 'car', s * 1.1, C); }
+  g.restore();
+  // upar title
+  const th = side ? 96 * s : W == H ? 112 * s : 150 * s, ty = side || W == H ? 28 * s : 100 * s, title = $('title').value.trim(), date = now.t ? dshow(now.t) : '';
+  g.save(); g.textBaseline = 'middle'; g.textAlign = 'center';
+  if (title || date) { const inn = ease(clamp(tm / .5, 0, 1)); g.globalAlpha = inn; g.font = `800 ${th * .5}px ${FONT}`; const tw = Math.min(W - (wm && W >= H ? 520 : 220) * s, Math.max(title ? g.measureText(title).width : 0, 300 * s)), bw = tw + 90 * s, bh = title && date ? th * 1.28 : th * .9; rr(g, (W - bw) / 2, ty, bw, bh, 16 * s); g.fillStyle = '#ffcf0a'; g.fill(); g.lineWidth = 4 * s; g.strokeStyle = '#191917'; rr(g, (W - bw) / 2 + 9 * s, ty + 9 * s, bw - 18 * s, bh - 18 * s, 10 * s); g.stroke(); g.fillStyle = '#191917'; if (title) { fitText(g, title, tw, th * .5); g.fillText(title, W / 2, ty + th * .49); } if (date) { g.font = `600 ${th * .29}px ${FONT}`; g.fillText(date, W / 2, title ? ty + th * .94 : ty + bh / 2 + 2 * s); } }
+  g.globalAlpha = 1;
+  // neeche: sadak, patthar, fact board
+  const by = wm ? 'x' : $('by').value.trim(), base = H - ((side ? 74 : W == H ? 78 : 250) + (by && H <= W ? 34 : 0)) * s, rh = 54 * s, sw = (side ? 230 : W == H ? 240 : 310) * s, sh = sw * 1.08, sx = 56 * s, hud = 1 - outro;
+  if (hud > 0) {
+    g.globalAlpha = hud; g.fillStyle = '#2c2c2a'; g.fillRect(0, base, W, rh); g.fillStyle = '#fffdf4'; g.fillRect(0, base + 5 * s, W, 3 * s); g.fillRect(0, base + rh - 8 * s, W, 3 * s);
+    for (let x = 0; x < W; x += 60 * s) { g.fillStyle = x < W * f ? '#ffcf0a' : '#8a8a84'; g.fillRect(x, base + rh / 2 - 4 * s, 34 * s, 8 * s); }
+    const key = T.keys[Math.round(f * (T.keys.length - 1))]; stone(g, sx, base - sh + 6 * s, sw, sh, key.n || 'Safar', T.km < 20 ? now.d.toFixed(1) : nf(now.d), 'KM');
+    const F = T.sched.find(q => tm >= q.a && tm < q.b);
+    if (F) {
+      const a = ease(clamp(Math.min((tm - F.a) / .3, (F.b - tm) / .22), 0, 1)), bx = sx + sw + 36 * s, bw = W - bx - 50 * s, px = (side ? 46 : 47) * s; g.globalAlpha = hud * a; g.font = `600 ${px}px ${FONT}`; const ls = wrap(g, F.s, bw - 72 * s), lh = px * 1.24, bh = ls.length * lh + 56 * s, by = base - Math.max(36 * s, (sh - bh) / 2) - bh + (1 - a) * 26 * s;
+      g.fillStyle = '#6b6b66'; g.fillRect(bx + bw * .16, by + bh - 4, 14 * s, base - by - bh + 4); g.fillRect(bx + bw * .8, by + bh - 4, 14 * s, base - by - bh + 4);
+      rr(g, bx, by, bw, bh, 18 * s); g.fillStyle = '#00693e'; g.fill(); rr(g, bx + 9 * s, by + 9 * s, bw - 18 * s, bh - 18 * s, 11 * s); g.lineWidth = 4 * s; g.strokeStyle = '#fff'; g.stroke(); g.fillStyle = '#fff'; g.textAlign = 'left'; ls.forEach((l, i) => g.fillText(l, bx + 36 * s, by + 28 * s + lh * (i + .53)));
+    }
+  }
+  // banane wale ka naam: sadak ke neeche ki patti
+  if (by && hud > 0) { const ch = 52 * s, cy2 = base + rh; g.globalAlpha = hud; const sh2 = H <= W ? H - cy2 : ch; if (wm) ticker(g, tm, cy2, sh2); else { g.fillStyle = '#0b2a86'; g.fillRect(0, cy2, W, sh2); g.fillStyle = '#fff'; g.textAlign = 'center'; fitText(g, by, W - 100 * s, 30 * s, 600); g.fillText(by, W / 2, cy2 + sh2 / 2 + 2 * s); } }
+  // ant ka hisaab
+  if (outro > 0) {
+    const wide = W >= H, e = ease(outro), rows = [[T.nd > 1 && T.nd, 'din'], [T.cities, 'bade shehar'], [T.states.length, 'rajya']].filter(r => r[0]), h = (wide ? 300 : 520) * s, y = H - h * e; g.globalAlpha = 1; g.fillStyle = '#ffcf0a'; g.fillRect(0, y, W, h); g.fillStyle = '#191917'; g.fillRect(0, y, W, 8 * s); g.textAlign = 'center';
+    const big = (T.km < 20 ? T.km.toFixed(1) : nf(T.km)) + ' km', cols = wide ? rows.length + 1.6 : rows.length;
+    if (wide) { g.textAlign = 'left'; fitText(g, big, W * .46, 130 * s); g.fillText(big, 70 * s, y + h * .45); g.textAlign = 'center'; } else { fitText(g, big, W - 120 * s, 170 * s); g.fillText(big, W / 2, y + 135 * s); }
+    if (wm) ticker(g, tm, y + h - 54 * s, 54 * s); else if (by) { g.fillStyle = '#0b2a86'; g.fillRect(0, y + h - 54 * s, W, 54 * s); g.fillStyle = '#fff'; g.textAlign = 'center'; fitText(g, by, W - 100 * s, 30 * s, 600); g.fillText(by, W / 2, y + h - 26 * s); g.fillStyle = '#191917'; }
+    rows.forEach(([v, l], i) => { const x = wide ? W * (.6 + .36 * (i + .5) / rows.length) : W * (i + .5) / cols, q = wide ? y + h * .33 : y + 285 * s; g.font = `800 ${92 * s}px ${FONT}`; g.fillText(nf(v), x, q); g.font = `600 ${38 * s}px ${FONT}`; g.fillText(l, x, q + 70 * s); });
+  }
+  g.restore(); if (wm) drawLogo(g, W, H);
+}
+
+/* ---------- chalana ---------- */
+const mmss = v => Math.floor(v / 60) + ':' + String(Math.floor(v % 60)).padStart(2, '0');
+const ui = () => { $('seek').value = t / dur() * 1000; $('clock').textContent = mmss(t) + ' / ' + mmss(dur()); };
+let lastT = 0;
+function loop(n) { if (!playing) return; t += Math.min(.1, (n - lastT) / 1000); lastT = n; if (t >= dur()) { t = dur(); playing = false; $('play').textContent = 'Phir se'; } draw(ctx, t); ui(); if (playing) requestAnimationFrame(loop); }
+function play(on) { if (!T || busy) return; playing = on; $('play').textContent = on ? 'Roko' : 'Chalao'; if (on) { if (t >= dur() - .05) t = 0; lastT = performance.now(); requestAnimationFrame(loop); } }
+$('play').onclick = () => play(!playing);
+$('seek').oninput = e => { if (!T || busy) return; play(false); t = e.target.value / 1000 * dur(); draw(ctx, t); ui(); };
+const stat = () => { ui(); $('stat').textContent = `${sample ? 'Namoona safar, ' : ''}${T.km < 20 ? T.km.toFixed(1) : nf(T.km)} km, ${T.cities} bade shehar${T.states.length ? ', ' + T.states.join(', ') : ''}`; };
+const say = (m, bad) => { $('msg').textContent = m; $('msg').className = bad ? 'bad' : ''; };
+const drop = () => { if (blob?.paid && !blob.saved) return; blob = null; $('save').hidden = $('out').hidden = true; $('rmsg').textContent = T?.hidden ? `${T.hidden} facts is lambai mein nahi aa rahe. Video lamba kijiye ya kuch facts band kijiye.` : ''; };
+
+/* ---------- file aur tareekh ---------- */
+let sums = {}, first = '', lastD = '';
+async function open(file) {
+  if (!file || busy) return; play(false); say('File padhi ja rahi hai…'); await new Promise(r => setTimeout(r, 40));
+  try {
+    const p = parse(await file.text()); if (p.length < 2) { say('Is file mein Timeline ke points nahi mile. Google Maps se “Export Timeline data” wali file kholiye.', 1); return; }
+    all = p; sample = false; sums = {}; const timed = p[0].t != null;
+    $('dates').hidden = !timed; $('dates').style.display = timed ? 'grid' : 'none'; const ti = $('title'); ti.value = 'Mera safar';
+    if (!timed) { if (setTrip(p)) say('File khul gayi.'); return; }
+    for (let i = 1; i < p.length; i++) { const k = dkey(p[i].t); sums[k] = (sums[k] || 0) + hav(p[i - 1].lat, p[i - 1].lon, p[i].lat, p[i].lon); }
+    first = dkey(p[0].t); lastD = dkey(p[p.length - 1].t); for (const i of ['from', 'to']) { $(i).min = first; $(i).max = lastD; }
+    const ks = Object.keys(sums), best = n => { let b = ['', -1]; for (const k of ks) { let v = 0; for (let i = 0; i < n; i++) v += sums[addDays(k, i)] || 0; if (v > b[1]) b = [k, v]; } return [b[0], addDays(b[0], n - 1)]; };
+    const pre = [['Sabse lamba din', best(1)], ['Sabse lamba hafta', best(7)], ['Pichhle 30 din', [addDays(lastD, -29), lastD]], ['Poori Timeline', [first, lastD]]]; $('pre').textContent = '';
+    pre.forEach(([n, r]) => { const b = document.createElement('button'); b.textContent = n; b.onclick = () => range(r[0], r[1], b); $('pre').append(b); });
+    range(...pre[1][1], $('pre').children[1]);
+  } catch (e) { console.error(e); say('Yeh file nahi khuli. Timeline.json, Records.json ya GPX file chuniye.', 1); }
+}
+function range(a, b, btn) {
+  if (busy) return; play(false); if (a < first) a = first; if (b > lastD) b = lastD; $('from').value = a; $('to').value = b; for (const c of $('pre').children) c.setAttribute('aria-pressed', c === btn);
+  const p = all.filter(q => { const k = dkey(q.t); return k >= a && k <= b; }); if (setTrip(p)) say(`${dshow(p[0].t)} se ${dshow(p[p.length - 1].t)} tak ka safar chuna gaya.`);
+}
+for (const i of ['from', 'to']) $(i).onchange = () => { const a = $('from').value, b = $('to').value; if (!a || !b) return; a > b ? say('“Kab se” ki tareekh “Kab tak” se pehle honi chahiye.', 1) : range(a, b); };
+$('file').onchange = e => { open(e.target.files[0]); e.target.value = ''; };
+for (const [e, on] of [['dragover', 1], ['dragleave', 0], ['drop', 0]]) $('drop').addEventListener(e, v => { v.preventDefault(); $('drop').classList.toggle('on', !!on); if (e == 'drop') open(v.dataTransfer.files[0]); });
+function manual(isSample) {
+  if (busy || !cities.length) return; play(false); const r = byNames($('route').value); if (r.err) return say(r.err, 1);
+  sample = !!isSample; all = null; $('dates').hidden = true; $('dates').style.display = 'none'; if (!isSample) $('title').value = `${r.names[0]} se ${r.names[r.names.length - 1]}`;
+  if (setTrip(r.pts)) say(isSample ? '' : r.straight ? `Rasta taiyar. ${r.straight} hisse mein highway nahi mila, wahan seedhi line hai.` : 'Rasta taiyar.');
+}
+$('mk').onclick = () => { manual(); keep(); }; $('route').onkeydown = e => { if (e.key == 'Enter') $('mk').click(); };
+for (const i of ['size', 'dur', 'look', 'step', 'veh', 'cam', 'title', 'by']) $(i).addEventListener(i == 'title' || i == 'by' ? 'input' : 'change', () => { if (!T || busy) return; const f = t; setup(); t = Math.min(f, dur()); drop(); draw(ctx, t); ui(); });
+$('addf').onclick = () => { if (!T) return; facts.push({ km: Math.round(at(tripF(t)).d * 10) / 10, s: 'Yahan apna fact likhiye', on: true }); showFacts(); edited(); const q = $('facts').lastElementChild.querySelector('.t'); q.focus(); q.select(); };
+$('resf').onclick = () => { if (T) { mkFacts(); edited(); } };
+
+/* ---------- bina watermark: dukaan ka code (ginti bot ke paas hoti hai, yahan nahi) ---------- */
+const hex = () => [...crypto.getRandomValues(new Uint8Array(16))].map(q => q.toString(16).padStart(2, '0')).join('');
+const mem = {}, ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k) ?? mem[k]; v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} if (v === undefined) return mem[k]; mem[k] = v ?? undefined; };
+const devId = () => { let v = ls('safarDev'); if (!v) ls('safarDev', v = hex()); return v; }, jobKey = () => 'safarJob:' + $('code').value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+const WHYS = { galat: 'yeh code sahi nahi hai.', khatam: 'is code ke saare video ban chuke hain.', band: 'yeh code dukaan ne band kar diya hai.', tareekh: 'is code ki aakhri tareekh nikal gayi.', doosra: 'yeh code kisi aur phone ya browser par chal chuka hai.', purana: 'yeh video pehle hi gina ja chuka hai. Dobara dabaiye.', dheere: 'bahut jaldi-jaldi koshish hui. Ek minute baad dabaiye.', net: 'dukaan ke computer se jawab nahi mila. Thodi der baad dabaiye ya WhatsApp kijiye.' }, WHY = w => WHYS[w] || WHYS.net;
+let codeOk = false, sure = false;
+async function ask(a) {
+  const c = $('code').value.trim(); if (!c) return { ok: false, why: 'galat' };
+  let j = ls(jobKey()); if (!j) { j = hex(); if (a == 'use') ls(jobKey(), j); }
+  try {
+    const w = await fetch(B.wjson + '?t=' + Date.now(), { cache: 'no-store', signal: AbortSignal.timeout(10000) }).then(r => r.ok ? r.json() : null), u = String(w?.u || '');
+    if (!/^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/.test(u)) return { ok: false, why: 'net' };
+    const r = await fetch(u + '/w/vcode', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ a, c, v: devId(), j }), credentials: 'omit', signal: AbortSignal.timeout(15000) });
+    if (r.status == 429) return { ok: false, why: 'dheere' }; if (!r.ok) return { ok: false, why: 'net' };
+    const o = await r.json(); if (o.why == 'purana') ls(jobKey(), null); return o;
+  } catch { return { ok: false, why: 'net' }; }
+}
+/** Video poora bana: is video ki pehchaan band, agla video nayi ginti */
+async function finish() { for (let i = 0; i < 4; i++) { const o = await ask('done'); if (o.ok) { ls(jobKey(), null); codeMsg(o); return; } await new Promise(r => setTimeout(r, 2500 * (i + 1))); } }
+function codeMsg(o) {
+  codeOk = !!o.ok; const m = $('cmsg'); m.className = o.ok ? '' : 'bad';
+  m.textContent = o.ok ? (o.again ? 'Code sahi hai. Pichhla adhoora video dobara bana sakte hain, nayi ginti nahi hogi.' : o.left ? `Code sahi hai. ${o.max} mein se ${o.left} video baaki.` : 'Is code ke saare video ban gaye.') : 'Nahi chala: ' + WHY(o.why);
+  if (!busy) wmMode();
+}
+/** Preview: code sahi ho tabhi bina logo; muft video me logo hamesha */
+function wmMode() { const c = $('mcode').checked; $('cbox').hidden = !c; $('byrow').hidden = !c; wm = !(c && codeOk); if (T) { setup(); draw(ctx, t); } }
+for (const i of ['mfree', 'mcode']) $(i).addEventListener('change', () => { if (!busy) wmMode(); });
+$('code').addEventListener('input', () => { codeOk = false; $('cmsg').textContent = ''; wmMode(); });
+$('chk').onclick = async () => { if (busy) return; $('chk').disabled = true; $('cmsg').className = ''; $('cmsg').textContent = 'Jaancha ja raha hai…'; codeMsg(await ask('check')); $('chk').disabled = false; };
+if (!B.wjson) { $('mcode').disabled = true; $('nocode').hidden = false; }
+
+/* ---------- video banana ---------- */
+let dl = null; (async () => {
+  if (window.claude?.use) { try { dl = await window.claude.use('downloads'); } catch {} return; }
+  // aam website: phone par share menu (Save Video), computer par seedha download
+  dl = { save: async ({ filename, data }) => {
+    const f = new File([data], filename, { type: data.type });
+    if (matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [f] })) { try { await navigator.share({ files: [f] }); return; } catch (e) { if (e.name == 'AbortError') throw { code: 'declined' }; } }
+    const a = document.createElement('a'), u = URL.createObjectURL(data); a.href = u; a.download = filename; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000);
+  } };
+})();
+const lock = on => { busy = on; for (const e of document.querySelectorAll('.panel input,.panel select,.panel button,#facts input,#facts button,#play,#seek,#addf,#resf')) if (e.id != 'stop') e.disabled = on || (e.id == 'mcode' && !B.wjson); $('prog').hidden = !on; $('prog').style.display = on ? 'grid' : 'none'; };
+async function pick(W, H, fps) {
+  if (!window.VideoEncoder || !window.Mp4Muxer) return null;
+  for (const [codec, mux] of [['avc1.640028', 'avc'], ['avc1.4d0028', 'avc'], ['avc1.42e028', 'avc'], ['vp09.00.40.08', 'vp9']]) { const c = { codec, width: W, height: H, bitrate: 9e6, framerate: fps }; try { if ((await VideoEncoder.isConfigSupported(c)).supported) return [c, mux]; } catch {} } return null;
+}
+async function fast(c, mux, fps, tick) {
+  const M = window.Mp4Muxer, target = new M.ArrayBufferTarget(), m = new M.Muxer({ target, video: { codec: mux, width: cv.width, height: cv.height, frameRate: fps }, fastStart: 'in-memory' }); let err = null;
+  const enc = new VideoEncoder({ output: (a, b) => m.addVideoChunk(a, b), error: e => err = e }); enc.configure(c); const N = Math.round(dur() * fps);
+  try {
+    for (let i = 0; i < N; i++) { if (err) throw err; if (cancel) return null; draw(ctx, i / fps); const f = new VideoFrame(cv, { timestamp: Math.round(i * 1e6 / fps), duration: Math.round(1e6 / fps) }); enc.encode(f, { keyFrame: i % (fps * 2) == 0 }); f.close(); while (enc.encodeQueueSize > 4 && !err) await new Promise(r => setTimeout(r, 4)); if (i % 3 == 0) { tick(i / N); await new Promise(r => setTimeout(r)); } }
+    await enc.flush(); if (err) throw err; m.finalize(); return new Blob([target.buffer], { type: 'video/mp4' });
+  } finally { if (enc.state != 'closed') enc.close(); }
+}
+function slow(fps, tick) {
+  const type = ['video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm'].find(q => window.MediaRecorder?.isTypeSupported(q)); if (!type) throw Error('no recorder');
+  return new Promise((ok, no) => { const st = cv.captureStream(fps), r = new MediaRecorder(st, { mimeType: type, videoBitsPerSecond: 9e6 }), ch = []; r.ondataavailable = e => e.data.size && ch.push(e.data); r.onerror = no; r.onstop = () => { st.getTracks().forEach(q => q.stop()); ok(cancel ? null : new Blob(ch, { type: type.split(';')[0] })); }; draw(ctx, 0); r.start(500); const a = performance.now(); const go = () => { const v = (performance.now() - a) / 1000; if (cancel || v >= dur()) return r.stop(); draw(ctx, v); tick(v / dur()); requestAnimationFrame(go); }; go(); });
+}
+$('rec').onclick = async () => {
+  if (!T || busy) return; play(false);
+  if (blob?.paid && !blob.saved && !sure) { sure = true; $('rmsg').textContent = 'Bina watermark wala video abhi save nahi hua. Pehle use save kijiye. Naya banane ke liye button dobara dabaiye, purana hat jayega.'; return; }
+  sure = false; blob = null; drop(); cancel = false; const paid = $('mcode').checked; lock(true);
+  if (paid) { $('rmsg').textContent = 'Code jaancha ja raha hai…'; const j = await ask('use'); if (!j.ok) { lock(false); codeMsg(j); $('rmsg').textContent = 'Video nahi bana: ' + WHY(j.why); return; } codeMsg(j); }
+  wm = !paid; $('rmsg').textContent = 'Video ban raha hai. Yeh tab khula rakhiye.'; const fps = 30, tick = v => { $('bar').value = v; };
+  try {
+    const c = await pick(cv.width, cv.height, fps); let b;
+    try { b = c ? await fast(c[0], c[1], fps, tick) : await slow(fps, tick); } catch (e) { if (!c) throw e; console.error(e); b = await slow(fps, tick); }
+    if (!b) { $('rmsg').textContent = 'Video rok diya gaya.' + (paid ? ' Dobara banaiye, usi ginti mein banega. Nayi ginti nahi lagegi.' : ''); }
+    else { blob = b; if (paid) { blob.paid = true; finish(); } const v = $('out'); if (v.src) URL.revokeObjectURL(v.src); v.src = URL.createObjectURL(b); v.hidden = false; $('save').hidden = !dl; $('rmsg').textContent = `Video taiyar hai, ${(b.size / 1048576).toFixed(1)} MB.` + (paid ? ' Ise abhi save kar lijiye.' : '') + (dl ? '' : ' Yahan save button nahi chalta, page ko claude.ai mein kholiye.'); }
+  } catch (e) { console.error(e); $('rmsg').textContent = 'Is browser mein video nahi ban paya. Naya Chrome ya Edge istemal kijiye.'; }
+  lock(false); wmMode(); ui();
+};
+$('stop').onclick = () => { cancel = true; };
+$('save').onclick = async () => {
+  if (!blob || !dl) return; const n = ($('title').value.replace(/[^\p{L}\p{N} _-]/gu, '').trim() || 'safar') + (blob.type.includes('mp4') ? '.mp4' : '.webm');
+  try { const b = blob; await dl.save({ filename: n, data: b }); b.saved = true; $('rmsg').textContent = 'Video save ho gaya.'; } catch (e) { $('rmsg').textContent = e?.code == 'declined' ? 'Save nahi kiya gaya. Dobara dabakar save kar sakte hain.' : 'Yahan save nahi ho paya. Page ko computer ke browser mein kholkar dobara koshish kijiye.'; }
+};
+
+/* ---------- shuruaat, pasand yaad rakhna ---------- */
+const IDS = ['route', 'title', 'size', 'dur', 'look', 'step', 'veh', 'cam'], state = () => ({ v: Object.fromEntries(IDS.map(i => [i, $(i).value])), facts: all ? null : facts, sample });
+const keep = () => { try { if (!all && T) localStorage.setItem('safar1', JSON.stringify(state())); } catch {} };
+addEventListener('change', () => setTimeout(keep)); window.claude?.hot?.snapshot?.(state);
+async function start(h) {
+  let o = h?.v ? h : null; if (!o) try { o = JSON.parse(localStorage.getItem('safar1')); } catch {}
+  if (o?.v) for (const i of IDS) if (o.v[i] != null) { const old = $(i).value; $(i).value = o.v[i]; if (!$(i).value && i != 'title' && i != 'veh') $(i).value = old; }
+  try { await load(); } catch (e) { console.error(e); $('stat').textContent = 'Map load nahi hua. Page ko dobara kholiye.'; return; }
+  if (B.logo) { try { logo.src = B.logo; await logo.decode(); logoOk = true; } catch {} }
+  try { await Promise.all([600, 800].map(w => document.fonts.load(`${w} 40px Mukta`))); } catch {}
+  const ti = $('title').value; manual(o ? o.sample !== false : true); if (!T) { $('route').value = 'Delhi, Agra, Jaipur, Udaipur, Ahmedabad, Mumbai'; manual(true); } else if (o) $('title').value = ti;
+  if (Array.isArray(o?.facts)) { facts = o.facts.map(f => ({ km: +f.km || 0, s: String(f.s || ''), on: !!f.on })); showFacts(); edited(); }
+  t = IN + travel() * .3; draw(ctx, t); ui();
+}
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data);
+}
