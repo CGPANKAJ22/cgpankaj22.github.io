@@ -48,7 +48,7 @@ label{display:grid;gap:3px;font-weight:600;font-size:15px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips button[aria-pressed=true]{background:#1e4fd8;color:#fff;border-color:#1e4fd8}
 #msg{font-weight:600}#msg.bad{color:var(--red)}
 .opt{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}.opt label{display:flex;gap:10px;align-items:center;padding:12px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;font-size:17px}.opt label:has(:checked){border-color:#1e4fd8;background:var(--soft)}.opt label:has(:disabled){opacity:.55}
-.opt input{flex:none;width:22px;height:22px;min-height:0;accent-color:#1e4fd8}.opt small{font-weight:400}#cbox{display:grid;gap:10px}#cmsg{font-weight:600}#cmsg.bad{color:var(--red)}.cr{display:flex;gap:8px}.cr #code{text-transform:uppercase;letter-spacing:1px}.cr button{flex:none}.ask{display:grid;gap:8px;padding:12px;border-radius:12px;background:var(--soft)}.ask .btn{justify-content:center;font-size:17px;white-space:nowrap}
+.opt input{flex:none;width:22px;height:22px;min-height:0;accent-color:#1e4fd8}.opt small{font-weight:400}#cbox{display:grid;gap:10px}#cmsg{font-weight:600}#cmsg.bad{color:var(--red)}.cr{display:flex;gap:8px}.cr #code{text-transform:uppercase;letter-spacing:1px}.cr button{flex:none}#tkm:read-only{background:none;border:0;padding:0;min-height:0;font-size:24px;font-weight:800;color:var(--brand);appearance:textfield;pointer-events:none;outline:0}.ask{display:grid;gap:8px;padding:12px;border-radius:12px;background:var(--soft)}.ask .btn{justify-content:center;font-size:17px;white-space:nowrap}
 .logo img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
 </style>
 <main>
@@ -65,7 +65,7 @@ label{display:grid;gap:3px;font-weight:600;font-size:15px}
 <p id="msg" role="status"></p>
 <div id="dates" hidden style="display:grid;gap:10px"><div class="chips" id="pre"></div><div class="row"><label>Kab se<input id="from" type="date"></label><label>Kab tak<input id="to" type="date"></label></div></div>
 <div id="rbox" hidden style="display:grid;gap:6px"><button id="rgo">Asli road se km nikalo</button><small>Dabane par is safar ke gaadi wale points OpenStreetMap ki road service (FOSSGIS) ko jaate hain, wahan ke log mein reh sakte hain. Na dabayein to file phone mein hi rehti hai.</small></div>
-<div id="kbox" hidden style="display:grid;gap:6px"><label>Kul km<span class="cr"><input id="tkm" type="number" min="0" step="any" inputmode="decimal"><button id="kauto">Apne aap</button></span></label><small><span id="ksrc"></span> Google Maps ya gaadi ke meter mein alag km ho to wahi yahan likh dijiye.</small></div>
+<div id="kbox" hidden style="display:grid;gap:6px"><label>Kul km<span class="cr"><input id="tkm" type="number" min="0" step="any" inputmode="decimal" readonly tabindex="-1"></span></label><small><span id="ksrc"></span></small></div>
 <label>File nahi hai? Sheharon ke naam likhiye<input id="route" value="Delhi, Agra, Jaipur, Udaipur, Ahmedabad, Mumbai" autocomplete="off"></label>
 <button id="mk">Is raste ka video banao</button>
 </section>
@@ -106,7 +106,7 @@ ol{margin:0;padding-left:22px;display:grid;gap:4px}.how{grid-template-columns:re
 <div><h2>Km kaise ginte hain</h2><p>Timeline mein Google ka naapa hua km liya jaata hai. “Asli road se km nikalo” dabane par gaadi wale hisse sadak ke raste se naape jaate hain. Train, hawai jahaz aur paidal ka km file se hi aata hai.</p><small>Naksha: Natural Earth. Shehar: GeoNames. Road: OSRM / FOSSGIS, <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>, <a href="https://www.openstreetmap.org/fixthemap">naksha sudhariye</a>.</small></div>
 </section>
 </main>
-<footer class="foot"><div><b>Created by PANKAJ CHOICE CENTER</b><a class="btn" href="tel:+917771358028">Call</a><a class="btn w" href="https://wa.me/918770882942" target="_blank" rel="noopener noreferrer">WhatsApp</a><small>Yeh tool Google ka nahi hai aur Google se juda nahi hai. Google Maps Google LLC ka trademark hai.</small><small>Last updated: <time>27 Dec 2026, 9:01 pm</time></small></div></footer>
+<footer class="foot"><div><b>Created by PANKAJ CHOICE CENTER</b><a class="btn" href="tel:+917771358028">Call</a><a class="btn w" href="https://wa.me/918770882942" target="_blank" rel="noopener noreferrer">WhatsApp</a><small>Yeh tool Google ka nahi hai aur Google se juda nahi hai. Google Maps Google LLC ka trademark hai.</small><small>Last updated: <time>27 Dec 2026, 9:36 pm</time></small></div></footer>
 <script src="mp4-muxer.js"></script>
 <script src="app.js"></script>
 </body></html>
