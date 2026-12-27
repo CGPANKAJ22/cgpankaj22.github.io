@@ -508,7 +508,7 @@ $('play').onclick = () => play(!playing);
 $('seek').oninput = e => { if (!T || busy) return; play(false); t = e.target.value / 1000 * dur(); draw(ctx, t); ui(); };
 const stat = () => { ui(); $('stat').textContent = `${sample ? 'Namoona safar, ' : ''}${T.km < 20 ? T.km.toFixed(1) : nf(T.km)} km, ${T.cities} bade shehar${T.states.length ? ', ' + T.states.join(', ') : ''}`; };
 const say = (m, bad) => { $('msg').textContent = m; $('msg').className = bad ? 'bad' : ''; };
-const drop = () => { if (blob?.paid && !blob.saved) return; blob = null; $('save').hidden = $('out').hidden = true; $('rmsg').textContent = T?.hidden ? `${T.hidden} facts is lambai mein nahi aa rahe. Video lamba kijiye ya kuch facts band kijiye.` : ''; };
+const drop = () => { if (blob?.paid && !blob.saved) { $('rmsg').textContent = 'Neeche wala video purani setting ka hai. Use save kijiye, ya naya banane ke liye “Video banao” dabaiye.'; return; } blob = null; $('save').hidden = $('out').hidden = true; $('rmsg').textContent = T?.hidden ? `${T.hidden} facts is lambai mein nahi aa rahe. Video lamba kijiye ya kuch facts band kijiye.` : ''; };
 
 /* ---------- file aur tareekh ---------- */
 let sums = {}, first = '', lastD = '';
@@ -516,8 +516,8 @@ async function open(file) {
   if (!file || busy) return; play(false); say('File padhi ja rahi hai…'); await new Promise(r => setTimeout(r, 40));
   try {
     const p = parse(await file.text()); if (p.length < 2) { say('Is file mein Timeline ke points nahi mile. Google Maps se “Export Timeline data” wali file kholiye.', 1); return; }
-    all = p; stops = []; sample = false; sums = {}; roadC = {}; const timed = p[0].t != null;
-    $('dates').hidden = !timed; $('dates').style.display = timed ? 'grid' : 'none'; const ti = $('title'); ti.value = 'Mera safar';
+    built = $('route').value; all = p; stops = []; sample = false; sums = {}; roadC = {}; const timed = p[0].t != null;
+    $('dates').hidden = !timed; $('dates').style.display = timed ? 'grid' : 'none'; const ti = $('title'); ti.value = 'Mera safar'; ownTitle = false;
     if (!timed) { gen++; osm = false; srcTxt = 'File ke points jodkar.'; $('rbox').hidden = true; if (setTrip(p)) say('File khul gayi.'); return; }
     for (let i = 1; i < p.length; i++) { const k = dkey(p[i].t); sums[k] = (sums[k] || 0) + hav(p[i - 1].lat, p[i - 1].lon, p[i].lat, p[i].lon); }
     first = dkey(p[0].t); lastD = dkey(p[p.length - 1].t); for (const i of ['from', 'to']) { $(i).min = first; $(i).max = lastD; }
@@ -529,7 +529,7 @@ async function open(file) {
 }
 let cut = new Set(), dateT = 0; const hm = tm => { const d = new Date(tm); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
 async function range(a, b, btn, road, ta = '', tb = '') {
-  clearTimeout(dateT); if (busy) return; play(false); gen++; $('rgo').disabled = false; picked = [a, b, btn, ta, tb]; if (a < first) a = first; if (b > lastD) b = lastD; $('from').value = a; $('to').value = b; $('tfrom').value = ta; $('tto').value = tb; for (const c of $('pre').children) c.setAttribute('aria-pressed', c === btn);
+  clearTimeout(dateT); dateI = ''; if (busy) return false; play(false); gen++; $('rgo').disabled = false; picked = [a, b, btn, ta, tb]; if (a < first) a = first; if (b > lastD) b = lastD; $('from').value = a; $('to').value = b; $('tfrom').value = ta; $('tto').value = tb; for (const c of $('pre').children) c.setAttribute('aria-pressed', c === btn);
   const p = all.filter(q => { const k = dkey(q.t); return k >= a && k <= b && (!ta || k > a || hm(q.t) >= ta) && (!tb || k < b || hm(q.t) <= tb); }); if (p.length < 2) return setTrip(p);
   // Chuna hua samay kisi gaadi wale hisse ke beech se kate to Google ka poore hisse wala km us par nahi lagta
   cut = new Set(); const i0 = all.indexOf(p[0]), i1 = all.indexOf(p[p.length - 1]); if (all[i0 - 1] && all[i0 - 1].ai === p[0].ai) cut.add(p[0].ai); if (all[i1 + 1] && all[i1 + 1].ai === all[i1].ai) cut.add(all[i1].ai);
@@ -537,31 +537,37 @@ async function range(a, b, btn, road, ta = '', tb = '') {
   const edge = (u, v, d, h) => { const m = +new Date(`${d}T${h}`); if (!u || !v || u.ai !== v.ai || !(m > u.t && m < v.t) || v.t - u.t > 72e5) return null; const f = (m - u.t) / (v.t - u.t); return { ...v, t: m, lat: u.lat + (v.lat - u.lat) * f, lon: u.lon + (v.lon - u.lon) * f }; };
   const e0 = ta && edge(all[i0 - 1], all[i0], a, ta), e1 = tb && edge(all[i1], all[i1 + 1], b, tb); if (e0) p.unshift(e0); if (e1) p.push(e1);
   $('rbox').hidden = !B.road; $('rgo').disabled = !!road; const x = await exact(p, road, (i, n) => say(`Road ka rasta nikal rahe hain: ${i + 1} / ${n}`)); $('rgo').disabled = false;
-  if (x && setTrip(x)) say(road && !osm ? 'Is safar mein road ka rasta nahi mila, isliye km file se hi liya gaya hai.' : `${dshow(p[0].t)}${ta ? ', ' + ta : ''} se ${dshow(p[p.length - 1].t)}${tb ? ', ' + tb : ''} tak ka safar chuna gaya.`);
+  if (!x || !setTrip(x)) return false;
+  say(road && !osm ? 'Is safar mein road ka rasta nahi mila, isliye km file se hi liya gaya hai.' : `${dshow(p[0].t)}${ta ? ', ' + ta : ''} se ${dshow(p[p.length - 1].t)}${tb ? ', ' + tb : ''} tak ka safar chuna gaya.`); return true;
 }
-let picked = null; $('rgo').onclick = () => picked && range(picked[0], picked[1], picked[2], true, picked[3], picked[4]);
+let picked = null, built = ''; // built: jis raste ka naam likha tha aur lag chuka hai
+$('rgo').onclick = () => picked && range(picked[0], picked[1], picked[2], true, picked[3], picked[4]);
 let kmOk = false;
 $('tkm').onchange = () => { const v = +$('tkm').value; if (!T || busy || !rawTrip) return; if (!kmOk) { $('tkm').value = Math.round(T.km * 10) / 10; return; } const auto = T.km / mul; if (!(v > 0) || v > auto * 5 || v < auto / 5) { $('tkm').value = Math.round(T.km * 10) / 10; return say('Yeh number sahi nahi laga.', 1); } setTrip(rawTrip, v / auto); };
 function openKm(o) {
-  if (!kmOk) { kmOk = true; $('tkm').readOnly = false; $('tkm').tabIndex = 0; const b = document.createElement('button'); b.textContent = o.btn || '↺'; b.onclick = () => { if (T && !busy) setTrip(rawTrip); }; $('tkm').after(b); }
-  codeOk = false; $('cmsg').textContent = ''; $('code').value = vid ? vid.c : ''; if (vid) codeMsg(vid.o); else { $('mfree').checked = true; wmMode(); } say(o.msg || ''); $('kbox').scrollIntoView({ block: 'center' }); $('tkm').focus({ preventScroll: true });
+  if (kmOk) return; kmOk = true; $('tkm').readOnly = false; $('tkm').tabIndex = 0; const b = document.createElement('button'); b.textContent = o.btn || '↺'; b.onclick = () => { if (T && !busy) setTrip(rawTrip); }; $('tkm').after(b); $('cbox').after($('kbox'));
 }
 // Likhte-likhte adhoori tareekh (saal 0002) par kuch na badle: rukne ke baad hi, aur galat ho to sirf batao
-for (const i of ['from', 'to', 'tfrom', 'tto']) $(i).onchange = () => { clearTimeout(dateT); dateT = setTimeout(() => {
-  let a = $('from').value, b = $('to').value; const ta = $('tfrom').value, tb = $('tto').value; if (!a || !b || busy) return;
-  if ([a, b].some(q => q < first || q > lastD)) return say(`Is file mein ${dshow(first + 'T12:00')} se ${dshow(lastD + 'T12:00')} tak ka safar hai. Isi beech ki tareekh chuniye.`, 1);
+let dateI = ''; const dateGo = () => {
+  const i = dateI; clearTimeout(dateT); dateI = ''; if (!i) return true;
+  let a = $('from').value, b = $('to').value; const ta = $('tfrom').value, tb = $('tto').value; if (!a || !b) return say('Dono tareekh chuniye.', 1), false; if (busy) return false;
+  if ([a, b].some(q => q < first || q > lastD)) return say(`Is file mein ${dshow(first + 'T12:00')} se ${dshow(lastD + 'T12:00')} tak ka safar hai. Isi beech ki tareekh chuniye.`, 1), false;
   if (a > b) i == 'from' ? b = a : a = b;
-  if (a == b && ta && tb && ta >= tb) return say('Ek hi din mein “Kitne baje se” ka samay “Kitne baje tak” se pehle hona chahiye.', 1);
-  range(a, b, null, false, ta, tb);
-}, 700); };
+  if (a == b && ta && tb && ta >= tb) return say('Ek hi din mein “Kitne baje se” ka samay “Kitne baje tak” se pehle hona chahiye.', 1), false;
+  return range(a, b, null, false, ta, tb);
+};
+for (const i of ['from', 'to', 'tfrom', 'tto']) $(i).onchange = () => { clearTimeout(dateT); dateI = i; dateT = setTimeout(dateGo, 700); };
 $('file').onchange = e => { open(e.target.files[0]); e.target.value = ''; };
 for (const [e, on] of [['dragover', 1], ['dragleave', 0], ['drop', 0]]) $('drop').addEventListener(e, v => { v.preventDefault(); $('drop').classList.toggle('on', !!on); if (e == 'drop') open(v.dataTransfer.files[0]); });
+let ownTitle = false; $('title').addEventListener('input', () => { ownTitle = true; }); $('route').addEventListener('input', () => { ownTitle = false; }); // khud likha title rasta lagne par na badle
 async function manual(isSample) {
-  if (busy || !cities.length) return; play(false); const my = ++gen; $('mk').disabled = true; let r; try { r = await byNames($('route').value, !isSample); } finally { $('mk').disabled = false; } if (my != gen) return; if (r.err) return say(r.err, 1);
+  if (busy || !cities.length) return; play(false); const my = ++gen, routeNow = $('route').value; $('mk').disabled = true; let r; try { r = await byNames($('route').value, !isSample); } finally { $('mk').disabled = false; } if (my != gen) return; if (r.err) return say(r.err, 1);
+  built = routeNow;
   $('rbox').hidden = true;
   sample = !!isSample; all = null; stops = r.got; $('dates').hidden = true; $('dates').style.display = 'none';
-  if (!isSample) { const a = r.got[0], z = r.got[r.got.length - 1], far = r.got.reduce((q, c) => hav(a.lat, a.lon, c.lat, c.lon) > hav(a.lat, a.lon, q.lat, q.lon) ? c : q, a); $('title').value = (hav(a.lat, a.lon, z.lat, z.lon) < 2 ? `${a.n} se ${far.n} aur wapas` : `${a.n} se ${z.n}`).slice(0, 40); }
-  if (setTrip(r.pts)) say(isSample ? '' : (r.straight ? `Rasta taiyar. ${r.straight} hisse mein road nahi mili, wahan seedhi line hai.` : 'Rasta taiyar.') + (r.fly ? ' Door ka hissa hawai jahaz se dikhaya hai.' : ''));
+  if (!isSample && !ownTitle) { const a = r.got[0], z = r.got[r.got.length - 1], far = r.got.reduce((q, c) => hav(a.lat, a.lon, c.lat, c.lon) > hav(a.lat, a.lon, q.lat, q.lon) ? c : q, a); $('title').value = (hav(a.lat, a.lon, z.lat, z.lon) < 2 ? `${a.n} se ${far.n} aur wapas` : `${a.n} se ${z.n}`).slice(0, 40); }
+  if (!setTrip(r.pts)) return;
+  say(isSample ? '' : (r.straight ? `Rasta taiyar. ${r.straight} hisse mein road nahi mili, wahan seedhi line hai.` : 'Rasta taiyar.') + (r.fly ? ' Door ka hissa hawai jahaz se dikhaya hai.' : '') + ' Ab neeche “Video banao” dabaiye.'); return true;
 }
 $('mk').onclick = async () => { await manual(); keep(); }; $('route').onkeydown = e => { if (e.key == 'Enter') $('mk').click(); };
 const secUi = () => { $('secl').hidden = $('dur').value != 'x'; };
@@ -575,7 +581,7 @@ const hex = () => [...crypto.getRandomValues(new Uint8Array(16))].map(q => q.toS
 const mem = {}, ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k) ?? mem[k]; v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} if (v === undefined) return mem[k]; mem[k] = v ?? undefined; };
 const devId = () => { let v = ls('safarDev'); if (!v) ls('safarDev', v = hex()); return v; }, jobKey = c => 'safarJob:' + c.toUpperCase().replace(/[^A-Z0-9]/g, '');
 const WHYS = { khaali: 'pehle code daaliye. Code nahi hai to neeche ke number par call ya WhatsApp kijiye.', galat: 'yeh code sahi nahi hai.', khatam: 'is code ke saare video ban chuke hain.', band: 'yeh code dukaan ne band kar diya hai.', tareekh: 'is code ki aakhri tareekh nikal gayi.', doosra: 'yeh code kisi aur phone ya browser par chal chuka hai.', purana: 'yeh video pehle hi gina ja chuka hai. Dobara dabaiye.', dheere: 'bahut jaldi-jaldi koshish hui. Ek minute baad dabaiye.', net: 'dukaan ke computer se jawab nahi mila. Thodi der baad dabaiye ya WhatsApp kijiye.' }, WHY = w => WHYS[w] || WHYS.net;
-let codeOk = false, sure = false, vid = null; // vid: jo video code sahi nikla, khaas code ke baad wahi wapas lagta hai
+let codeOk = false, sure = false, kinds = {}; // kinds: khaas code yaad, taaki video bhi usi ginti me bane
 /** Poora WhatsApp message paste ho, chhote akshar ya khali jagah ho: usme se code nikalo */
 const codeVal = () => { const v = $('code').value.toUpperCase().trim(), f = sep => v.match(RegExp('(?:^|[^A-Z0-9])([2-9A-HJ-NP-Z]{4})' + sep + '([2-9A-HJ-NP-Z]{4})(?![A-Z0-9])')), m = f('\\s*[-\u2010-\u2015]\\s*') || f('\\s*'); return m ? m[1] + '-' + m[2] : v; };
 async function ask(a, c = codeVal(), k) { let o = await ask1(a, c, k); if (o.why == 'net') { await new Promise(r => setTimeout(r, 1500)); o = await ask1(a, c, k); } if (a == 'use' && o.why == 'purana') o = await ask1(a, c, k); return o; }
@@ -591,34 +597,34 @@ async function ask1(a, c, k) {
   } catch { return { ok: false, why: 'net' }; }
 }
 /** Video poora bana: is video ki pehchaan band, agla video nayi ginti */
-async function finish(c) { for (let i = 0; i < 4; i++) { const o = await ask('done', c); if (o.ok) { ls(jobKey(c), null); if (!o.left) vid = null; if (codeVal() == c) codeMsg(o); return; } await new Promise(r => setTimeout(r, 2500 * (i + 1))); } }
-function codeMsg(o) {
-  if (o.ok && !o.kind) vid = { c: codeVal(), o };
-  codeOk = !!o.ok; const m = $('cmsg'); m.className = o.ok ? '' : 'bad';
-  m.textContent = o.ok ? (o.again ? 'Code sahi hai. Pichhla adhoora video dobara bana sakte hain, nayi ginti nahi hogi.' : o.left ? `Code sahi hai. ${o.max} mein se ${o.left} video baaki.` : 'Is code ke saare video ban gaye.') : 'Nahi chala: ' + WHY(o.why);
+async function finish(c) { for (let i = 0; i < 4; i++) { const o = await ask('done', c); if (o.ok) { ls(jobKey(c), null); if (codeVal() == c) codeMsg(o); return; } await new Promise(r => setTimeout(r, 2500 * (i + 1))); } }
+function codeMsg(o, using) {
+  codeOk = !!o.ok; const m = $('cmsg'); m.className = o.ok ? '' : 'bad'; const last = using ? 'Yeh is code ka aakhri video hai.' : 'Is code ke saare video ban gaye.';
+  m.textContent = !o.ok ? 'Nahi chala: ' + WHY(o.why) : o.kind ? `Code sahi hai. ${o.msg || ''} ${o.left ? `${o.max} mein se ${o.left} baar baaki.` : using ? 'Yeh is code ki aakhri baar hai.' : last}`
+    : o.again ? 'Code sahi hai. Pichhla adhoora video dobara bana sakte hain, nayi ginti nahi hogi.' : o.left ? `Code sahi hai. ${o.max} mein se ${o.left} video baaki.` : last;
   if (!busy) wmMode();
 }
 /** Preview: code sahi ho tabhi bina logo; muft video me logo hamesha */
-function wmMode() { const c = $('mcode').checked; $('cbox').hidden = !c; $('byrow').hidden = !c; wm = !(c && codeOk); if (T) { setup(); draw(ctx, t); } }
+function wmMode() { const c = $('mcode').checked; $('cbox').hidden = !c; $('byrow').hidden = !c; const q = document.querySelector('#cbox .ask'); if (q) q.hidden = codeOk; wm = !(c && codeOk); if (T) { setup(); draw(ctx, t); } }
 for (const i of ['mfree', 'mcode']) $(i).addEventListener('change', () => { if (busy) return; wmMode(); if (i == 'mcode') { $('code').focus({ preventScroll: true }); $('cbox').scrollIntoView({ block: 'center', behavior: 'smooth' }); } });
 $('code').addEventListener('input', () => { codeOk = false; $('cmsg').textContent = ''; wmMode(); });
-/** Khaas code: wahi ginkar kholo. true = khul gaya */
-async function special(c, o) { if (!o.ok || !o.kind) return o; const q = await ask('use', c, o.kind); if (q.ok) { openKm(q); return null; } return q; }
+/** Khaas code ho to ginkar km bhi kholo; baaki code waise ka waisa */
+async function special(c, o) { if (!o.ok || !o.kind) return o; const q = await ask('use', c, o.kind); if (q.ok) { kinds[c] = o.kind; openKm(q); } return q; }
 $('chk').onclick = async () => {
   if (busy || $('chk').disabled) return; const c = codeVal(); if ($('code').value && $('code').value != c) $('code').value = c;
   $('chk').disabled = $('rec').disabled = true; $('cmsg').className = ''; $('cmsg').textContent = 'Jaancha ja raha hai…';
-  try { let o = await ask('check', c); if (codeVal() == c) o = await special(c, o); if (o) codeVal() == c ? codeMsg(o) : $('cmsg').textContent = ''; } finally { $('chk').disabled = $('rec').disabled = false; }
+  try { let o = await ask('check', c); if (codeVal() == c) o = await special(c, o); if (codeVal() != c) $('cmsg').textContent = ''; else { codeMsg(o, !!o.kind); if (o.ok) { $('cmsg').textContent += ' Ab “Video banao” dabaiye.'; if (!blob) $('rmsg').textContent = ''; } } } finally { $('chk').disabled = $('rec').disabled = false; }
 };
 $('code').onkeydown = e => { if (e.key == 'Enter') { e.preventDefault(); $('chk').click(); } };
 if (!B.wjson) { $('mcode').disabled = true; $('nocode').hidden = false; }
 
 /* ---------- video banana ---------- */
-let dl = null; (async () => {
+let dl = null, noShare = false; (async () => {
   if (window.claude?.use) { try { dl = await window.claude.use('downloads'); } catch {} return; }
   // aam website: phone par share menu (Save Video), computer par seedha download
   dl = { save: async ({ filename, data }) => {
     const f = new File([data], filename, { type: data.type });
-    if (matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [f] })) { try { await navigator.share({ files: [f] }); return; } catch (e) { if (e.name == 'AbortError') throw { code: 'declined' }; } }
+    if (!noShare && matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [f] })) { try { await navigator.share({ files: [f] }); return; } catch (e) { noShare = true; if (e.name == 'AbortError') throw { code: 'declined' }; } }
     const a = document.createElement('a'), u = URL.createObjectURL(data); a.href = u; a.download = filename; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000);
   } };
 })();
@@ -639,24 +645,36 @@ function slow(fps, tick) {
   const type = ['video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm'].find(q => window.MediaRecorder?.isTypeSupported(q)); if (!type) throw Error('no recorder');
   return new Promise((ok, no) => { const st = cv.captureStream(fps), r = new MediaRecorder(st, { mimeType: type, videoBitsPerSecond: 9e6 }), ch = []; r.ondataavailable = e => e.data.size && ch.push(e.data); r.onerror = no; r.onstop = () => { st.getTracks().forEach(q => q.stop()); ok(cancel ? null : new Blob(ch, { type: type.split(';')[0] })); }; draw(ctx, 0); r.start(500); const a = performance.now(); const go = () => { const v = (performance.now() - a) / 1000; if (cancel || v >= dur()) return r.stop(); draw(ctx, v); tick(v / dur()); requestAnimationFrame(go); }; go(); });
 }
+let prep = false;
 $('rec').onclick = async () => {
-  if (!T || busy) return; play(false);
+  if (!T || busy || prep) return; play(false);
+  if ($('mcode').checked && !codeVal()) { codeMsg({ ok: false, why: 'khaali' }); $('rmsg').textContent = 'Video nahi bana: ' + WHY('khaali'); $('code').focus(); return; }
+  // Naya rasta / tareekh likha par lagaya nahi: pehle wahi lagao, warna purane raste ka video ban jata tha
+  if (dateI || $('route').value != built || $('mk').disabled) {
+    prep = true; $('rec').disabled = true; $('rmsg').textContent = 'Pehle rasta taiyar ho raha hai…'; let ok = true;
+    try { while ($('mk').disabled) await new Promise(q => setTimeout(q, 200)); if (dateI) ok = await dateGo(); else if ($('route').value != built) { ok = await manual(); keep(); } } catch (e) { console.error(e); ok = false; } finally { prep = false; $('rec').disabled = false; }
+    if (!ok) { $('rmsg').textContent = 'Video nahi bana: ' + ($('msg').textContent || 'rasta taiyar nahi hua.'); return; } $('rmsg').textContent = '';
+  }
   if (blob?.paid && !blob.saved && !sure) { sure = true; $('rmsg').textContent = 'Bina watermark wala video abhi save nahi hua. Pehle use save kijiye. Naya banane ke liye button dobara dabaiye, purana hat jayega.'; return; }
   sure = false; blob = null; drop(); cancel = false; const paid = $('mcode').checked, code = codeVal(); lock(true);
-  if (paid) { $('rmsg').textContent = 'Code jaancha ja raha hai…'; let j = await ask('use', code); if (j.why == 'galat') { j = await special(code, await ask('check', code)); if (!j) { lock(false); wmMode(); $('rmsg').textContent = ''; return; } if (j.ok) j = { ok: false, why: 'galat' }; } if (!j.ok) { lock(false); codeMsg(j); $('rmsg').textContent = 'Video nahi bana: ' + WHY(j.why); return; } codeMsg(j); }
-  wm = !paid; $('rmsg').textContent = 'Video ban raha hai. Yeh tab khula rakhiye.'; const fps = 30, tick = v => { $('bar').value = v; };
+  if (paid) {
+    $('rmsg').textContent = 'Code jaancha ja raha hai…'; let j = await ask('use', code, kinds[code]);
+    if (j.why == 'galat' && !kinds[code]) { const was = kmOk, q = await ask('check', code); if (!q.ok || q.kind) j = await special(code, q); if (j.ok && !was) { lock(false); codeMsg(j, true); $('rmsg').textContent = 'Kul km chaho to badaliye, phir “Video banao” dabaiye.'; return; } }
+    if (!j.ok) { lock(false); codeMsg(j); $('rmsg').textContent = 'Video nahi bana: ' + WHY(j.why); return; } codeMsg(j, true);
+  }
+  wm = !paid; $('rmsg').textContent = 'Video ban raha hai. Yeh tab khula rakhiye.'; let awake = null; try { awake = await navigator.wakeLock?.request('screen'); } catch {} const fps = 30, tick = v => { $('bar').value = v; };
   try {
     const c = await pick(cv.width, cv.height, fps); let b;
     try { b = c ? await fast(c[0], c[1], fps, tick) : await slow(fps, tick); } catch (e) { if (!c) throw e; console.error(e); b = await slow(fps, tick); }
     if (!b) { $('rmsg').textContent = 'Video rok diya gaya.' + (paid ? ' Dobara banaiye, usi ginti mein banega. Nayi ginti nahi lagegi.' : ''); }
     else { blob = b; if (paid) { blob.paid = true; finish(code); } const v = $('out'); if (v.src) URL.revokeObjectURL(v.src); v.src = URL.createObjectURL(b); v.hidden = false; $('save').hidden = !dl; $('rmsg').textContent = `Video taiyar hai, ${(b.size / 1048576).toFixed(1)} MB.` + (paid ? ' Ise abhi save kar lijiye.' : '') + (dl ? '' : ' Yahan save button nahi chalta, page ko claude.ai mein kholiye.'); }
   } catch (e) { console.error(e); $('rmsg').textContent = 'Is browser mein video nahi ban paya. Naya Chrome ya Edge istemal kijiye.'; }
-  lock(false); wmMode(); ui();
+  awake?.release().catch(() => {}); lock(false); wmMode(); ui(); if (blob) $('save').scrollIntoView({ block: 'center', behavior: 'smooth' });
 };
 $('stop').onclick = () => { cancel = true; };
 $('save').onclick = async () => {
   if (!blob || !dl) return; const n = ($('title').value.replace(/[^\p{L}\p{N} _-]/gu, '').trim() || 'safar') + (blob.type.includes('mp4') ? '.mp4' : '.webm');
-  try { const b = blob; await dl.save({ filename: n, data: b }); b.saved = true; $('rmsg').textContent = 'Video save ho gaya.'; } catch (e) { $('rmsg').textContent = e?.code == 'declined' ? 'Save nahi kiya gaya. Dobara dabakar save kar sakte hain.' : 'Yahan save nahi ho paya. Page ko computer ke browser mein kholkar dobara koshish kijiye.'; }
+  try { const b = blob; await dl.save({ filename: n, data: b }); b.saved = true; $('rmsg').textContent = 'Video save ho gaya. Phone mein Gallery ya Downloads dekhiye.'; } catch (e) { $('rmsg').textContent = e?.code == 'declined' ? 'Save nahi hua. “Video save karo” dobara dabaiye, is baar video seedha phone ke Downloads mein jayega.' : 'Yahan save nahi ho paya. Page ko computer ke browser mein kholkar dobara koshish kijiye.'; }
 };
 
 /* ---------- shuruaat, pasand yaad rakhna ---------- */
