@@ -14,8 +14,8 @@ const LOOK = {
 const STATE = { '01': 'Andaman', '02': 'Andhra Pradesh', '03': 'Assam', '05': 'Chandigarh', '07': 'Delhi', '09': 'Gujarat', '10': 'Haryana', '11': 'Himachal', '12': 'Jammu-Kashmir', '13': 'Kerala', '16': 'Maharashtra', '17': 'Manipur', '18': 'Meghalaya', '19': 'Karnataka', '20': 'Nagaland', '21': 'Odisha', '22': 'Puducherry', '23': 'Punjab', '24': 'Rajasthan', '25': 'Tamil Nadu', '26': 'Tripura', '28': 'West Bengal', '29': 'Sikkim', '30': 'Arunachal', '31': 'Mizoram', '33': 'Goa', '34': 'Bihar', '35': 'Madhya Pradesh', '36': 'Uttar Pradesh', '37': 'Chhattisgarh', '38': 'Jharkhand', '39': 'Uttarakhand', '40': 'Telangana', '41': 'Ladakh' };
 const ALIAS = { 'new delhi': 'delhi', dilli: 'delhi', bombay: 'mumbai', bangalore: 'bengaluru', calcutta: 'kolkata', madras: 'chennai', banaras: 'varanasi', kashi: 'varanasi', allahabad: 'prayagraj', gurgaon: 'gurugram', cochin: 'kochi', mysore: 'mysuru', trivandrum: 'thiruvananthapuram', vizag: 'visakhapatnam', baroda: 'vadodara', poona: 'pune', simla: 'shimla', goa: 'panaji', darjeeling: 'darjiling', mangalore: 'mangaluru', pondicherry: 'puducherry', hubli: 'hubballi', dehradoon: 'dehradun', calicut: 'kozhikode', chirimiri: 'chirmiri', khadgawa: 'khadgawan', khadganva: 'khadgawan', khargawan: 'khadgawan', rameshwaram: 'rameswaram' };
 // Dukaan ke aas-paas ki jagah jo bade shehron ki list ya OpenStreetMap me (is spelling se) nahi: [naam, lat, lon, aabaadi]
-const LOCAL = [['Khadgawan', 23.103, 82.384, 3400], ['Chirmiri', 23.192, 82.354, 85317], ['Manendragarh', 23.217, 82.204, 33000], ['Surajpur', 23.217, 82.867, 20000], ['Jilda', 23.051, 82.476, 1500]];
-const HINDI = { 'खड़गवां': 'khadgawan', 'खड़गवाँ': 'khadgawan', 'चिरमिरी': 'chirmiri', 'मनेन्द्रगढ़': 'manendragarh', 'मनेंद्रगढ़': 'manendragarh', 'बैकुंठपुर': 'baikunthpur', 'बैकुण्ठपुर': 'baikunthpur', 'सूरजपुर': 'surajpur', 'जिल्दा': 'jilda', 'अंबिकापुर': 'ambikapur', 'अम्बिकापुर': 'ambikapur', 'कोरबा': 'korba', 'बिलासपुर': 'bilaspur', 'रायपुर': 'raipur', 'दुर्ग': 'durg', 'भिलाई': 'bhilai', 'रायगढ़': 'raigarh', 'जगदलपुर': 'jagdalpur', 'पेंड्रा': 'pendra', 'शहडोल': 'shahdol', 'अनूपपुर': 'anuppur', 'अमरकंटक': 'amarkantak', 'दिल्ली': 'delhi', 'मुंबई': 'mumbai', 'कोलकाता': 'kolkata', 'जयपुर': 'jaipur', 'आगरा': 'agra', 'वाराणसी': 'varanasi', 'बनारस': 'varanasi', 'अयोध्या': 'ayodhya', 'प्रयागराज': 'prayagraj', 'लखनऊ': 'lucknow', 'पटना': 'patna', 'भोपाल': 'bhopal', 'इंदौर': 'indore', 'जबलपुर': 'jabalpur', 'नागपुर': 'nagpur', 'पुणे': 'pune', 'पुरी': 'puri' };
+const LOCAL = [['Khadgawan', 23.103, 82.384, 3400], ['Chirmiri', 23.192, 82.354, 85317], ['Manendragarh', 23.217, 82.204, 33000], ['Surajpur', 23.217, 82.867, 20000], ['Jilda', 23.051, 82.476, 1500], ['Janakpur', 23.72, 81.79, 9000]];
+const HINDI = { 'खड़गवां': 'khadgawan', 'खड़गवाँ': 'khadgawan', 'चिरमिरी': 'chirmiri', 'मनेन्द्रगढ़': 'manendragarh', 'मनेंद्रगढ़': 'manendragarh', 'बैकुंठपुर': 'baikunthpur', 'बैकुण्ठपुर': 'baikunthpur', 'सूरजपुर': 'surajpur', 'जिल्दा': 'jilda', 'जनकपुर': 'janakpur', 'अंबिकापुर': 'ambikapur', 'अम्बिकापुर': 'ambikapur', 'कोरबा': 'korba', 'बिलासपुर': 'bilaspur', 'रायपुर': 'raipur', 'दुर्ग': 'durg', 'भिलाई': 'bhilai', 'रायगढ़': 'raigarh', 'जगदलपुर': 'jagdalpur', 'पेंड्रा': 'pendra', 'शहडोल': 'shahdol', 'अनूपपुर': 'anuppur', 'अमरकंटक': 'amarkantak', 'दिल्ली': 'delhi', 'मुंबई': 'mumbai', 'कोलकाता': 'kolkata', 'जयपुर': 'jaipur', 'आगरा': 'agra', 'वाराणसी': 'varanasi', 'बनारस': 'varanasi', 'अयोध्या': 'ayodhya', 'प्रयागराज': 'prayagraj', 'लखनऊ': 'lucknow', 'पटना': 'patna', 'भोपाल': 'bhopal', 'इंदौर': 'indore', 'जबलपुर': 'jabalpur', 'नागपुर': 'nagpur', 'पुणे': 'pune', 'पुरी': 'puri' };
 // jagah ke facts: [naam, lat, lon, fact]
 const PLACE = [
   ['Delhi', 28.65, 77.23, 'Dilli: Qutub Minar 72.5 metre ooncha hai'],
@@ -272,7 +272,7 @@ async function exact(p, road, tick = () => {}) {
   for (const g of groups) {
     let L = 0; for (let i = 1; i < g.a.length; i++) L += plen([g.a[i - 1], g.a[i]]) * (g.a[i].k || 1);
     // Google ne us hisse ka jo km naapa hai woh road se bahut zyada ho (beech me ghoomkar gaye) to Google ka, warna road ka
-    const G = g.ai === undefined ? 0 : ACT[g.ai]?.[3] || 0, whole = G && L > .05 && G > L * .6 && G < L * 2.5;
+    const G = g.ai === undefined || cut.has(g.ai) ? 0 : ACT[g.ai]?.[3] || 0, whole = G && L > .05 && G > L * .6 && G < L * 2.5;
     if (g.road && !(whole && G > L * 1.15 && G < L * 2)) { roadKm += L; all += L; continue; }
     if (whole) { const f = G / L; g.a = g.a.map(q => ({ ...q, k: (q.k || 1) * f })); gKm += G; all += G; } else all += L;
   }
@@ -347,7 +347,7 @@ function showFacts() {
 const edited = () => { setup(); drop(); if (!playing) draw(ctx, t); };
 
 /* ---------- video ka hisaab: camera, facts ka samay ---------- */
-const IN = 1.8, OUT = 3.6, dur = () => +$('dur').value, travel = () => dur() - IN - OUT;
+const IN = 1.8, OUT = 3.6, dur = () => $('dur').value == 'x' ? clamp(Math.round(+$('sec').value) || 30, 10, 120) : +$('dur').value, travel = () => dur() - IN - OUT;
 const tripF = tm => { const u = clamp((tm - IN) / travel(), 0, 1), e = .04; return u < e ? u * u / (2 * e) / (1 - e) : u > 1 - e ? 1 - (1 - u) ** 2 / (2 * e) / (1 - e) : (u - e / 2) / (1 - e); };
 function setup() {
   const [W, H] = $('size').value.split('x').map(Number); if (cv.width != W || cv.height != H) { cv.width = W; cv.height = H; }
@@ -527,20 +527,33 @@ async function open(file) {
     range(...pre[1][1], $('pre').children[1]);
   } catch (e) { console.error(e); say('Yeh file nahi khuli. Timeline.json, Records.json ya GPX file chuniye.', 1); }
 }
-async function range(a, b, btn, road) {
-  if (busy) return; play(false); gen++; picked = [a, b, btn]; if (a < first) a = first; if (b > lastD) b = lastD; $('from').value = a; $('to').value = b; for (const c of $('pre').children) c.setAttribute('aria-pressed', c === btn);
-  const p = all.filter(q => { const k = dkey(q.t); return k >= a && k <= b; }); if (p.length < 2) return setTrip(p);
+let cut = new Set(), dateT = 0; const hm = tm => { const d = new Date(tm); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
+async function range(a, b, btn, road, ta = '', tb = '') {
+  clearTimeout(dateT); if (busy) return; play(false); gen++; $('rgo').disabled = false; picked = [a, b, btn, ta, tb]; if (a < first) a = first; if (b > lastD) b = lastD; $('from').value = a; $('to').value = b; $('tfrom').value = ta; $('tto').value = tb; for (const c of $('pre').children) c.setAttribute('aria-pressed', c === btn);
+  const p = all.filter(q => { const k = dkey(q.t); return k >= a && k <= b && (!ta || k > a || hm(q.t) >= ta) && (!tb || k < b || hm(q.t) <= tb); }); if (p.length < 2) return setTrip(p);
+  // Chuna hua samay kisi gaadi wale hisse ke beech se kate to Google ka poore hisse wala km us par nahi lagta
+  cut = new Set(); const i0 = all.indexOf(p[0]), i1 = all.indexOf(p[p.length - 1]); if (all[i0 - 1] && all[i0 - 1].ai === p[0].ai) cut.add(p[0].ai); if (all[i1 + 1] && all[i1 + 1].ai === all[i1].ai) cut.add(all[i1].ai);
+  // Samay do points ke beech pade to wahan ka anuman wala point jodo, taaki siron ka km na chhoote
+  const edge = (u, v, d, h) => { const m = +new Date(`${d}T${h}`); if (!u || !v || u.ai !== v.ai || !(m > u.t && m < v.t) || v.t - u.t > 72e5) return null; const f = (m - u.t) / (v.t - u.t); return { ...v, t: m, lat: u.lat + (v.lat - u.lat) * f, lon: u.lon + (v.lon - u.lon) * f }; };
+  const e0 = ta && edge(all[i0 - 1], all[i0], a, ta), e1 = tb && edge(all[i1], all[i1 + 1], b, tb); if (e0) p.unshift(e0); if (e1) p.push(e1);
   $('rbox').hidden = !B.road; $('rgo').disabled = !!road; const x = await exact(p, road, (i, n) => say(`Road ka rasta nikal rahe hain: ${i + 1} / ${n}`)); $('rgo').disabled = false;
-  if (x && setTrip(x)) say(road && !osm ? 'Is safar mein road ka rasta nahi mila, isliye km file se hi liya gaya hai.' : `${dshow(p[0].t)} se ${dshow(p[p.length - 1].t)} tak ka safar chuna gaya.`);
+  if (x && setTrip(x)) say(road && !osm ? 'Is safar mein road ka rasta nahi mila, isliye km file se hi liya gaya hai.' : `${dshow(p[0].t)}${ta ? ', ' + ta : ''} se ${dshow(p[p.length - 1].t)}${tb ? ', ' + tb : ''} tak ka safar chuna gaya.`);
 }
-let picked = null; $('rgo').onclick = () => picked && range(...picked, true);
+let picked = null; $('rgo').onclick = () => picked && range(picked[0], picked[1], picked[2], true, picked[3], picked[4]);
 let kmOk = false;
 $('tkm').onchange = () => { const v = +$('tkm').value; if (!T || busy || !rawTrip) return; if (!kmOk) { $('tkm').value = Math.round(T.km * 10) / 10; return; } const auto = T.km / mul; if (!(v > 0) || v > auto * 5 || v < auto / 5) { $('tkm').value = Math.round(T.km * 10) / 10; return say('Yeh number sahi nahi laga.', 1); } setTrip(rawTrip, v / auto); };
 function openKm(o) {
   if (!kmOk) { kmOk = true; $('tkm').readOnly = false; $('tkm').tabIndex = 0; const b = document.createElement('button'); b.textContent = o.btn || '↺'; b.onclick = () => { if (T && !busy) setTrip(rawTrip); }; $('tkm').after(b); }
-  codeOk = false; $('code').value = ''; $('cmsg').textContent = ''; $('mfree').checked = true; wmMode(); say(o.msg || ''); $('kbox').scrollIntoView({ block: 'center' }); $('tkm').focus({ preventScroll: true });
+  codeOk = false; $('cmsg').textContent = ''; $('code').value = vid ? vid.c : ''; if (vid) codeMsg(vid.o); else { $('mfree').checked = true; wmMode(); } say(o.msg || ''); $('kbox').scrollIntoView({ block: 'center' }); $('tkm').focus({ preventScroll: true });
 }
-for (const i of ['from', 'to']) $(i).onchange = () => { const a = $('from').value, b = $('to').value; if (!a || !b) return; a > b ? say('“Kab se” ki tareekh “Kab tak” se pehle honi chahiye.', 1) : range(a, b); };
+// Likhte-likhte adhoori tareekh (saal 0002) par kuch na badle: rukne ke baad hi, aur galat ho to sirf batao
+for (const i of ['from', 'to', 'tfrom', 'tto']) $(i).onchange = () => { clearTimeout(dateT); dateT = setTimeout(() => {
+  let a = $('from').value, b = $('to').value; const ta = $('tfrom').value, tb = $('tto').value; if (!a || !b || busy) return;
+  if ([a, b].some(q => q < first || q > lastD)) return say(`Is file mein ${dshow(first + 'T12:00')} se ${dshow(lastD + 'T12:00')} tak ka safar hai. Isi beech ki tareekh chuniye.`, 1);
+  if (a > b) i == 'from' ? b = a : a = b;
+  if (a == b && ta && tb && ta >= tb) return say('Ek hi din mein “Kitne baje se” ka samay “Kitne baje tak” se pehle hona chahiye.', 1);
+  range(a, b, null, false, ta, tb);
+}, 700); };
 $('file').onchange = e => { open(e.target.files[0]); e.target.value = ''; };
 for (const [e, on] of [['dragover', 1], ['dragleave', 0], ['drop', 0]]) $('drop').addEventListener(e, v => { v.preventDefault(); $('drop').classList.toggle('on', !!on); if (e == 'drop') open(v.dataTransfer.files[0]); });
 async function manual(isSample) {
@@ -551,7 +564,9 @@ async function manual(isSample) {
   if (setTrip(r.pts)) say(isSample ? '' : (r.straight ? `Rasta taiyar. ${r.straight} hisse mein road nahi mili, wahan seedhi line hai.` : 'Rasta taiyar.') + (r.fly ? ' Door ka hissa hawai jahaz se dikhaya hai.' : ''));
 }
 $('mk').onclick = async () => { await manual(); keep(); }; $('route').onkeydown = e => { if (e.key == 'Enter') $('mk').click(); };
-for (const i of ['size', 'dur', 'look', 'step', 'veh', 'cam', 'title', 'by']) $(i).addEventListener(i == 'title' || i == 'by' ? 'input' : 'change', () => { if (!T || busy) return; const f = t; setup(); t = Math.min(f, dur()); drop(); draw(ctx, t); ui(); });
+const secUi = () => { $('secl').hidden = $('dur').value != 'x'; };
+$('dur').addEventListener('change', () => { secUi(); if ($('dur').value == 'x') $('sec').focus({ preventScroll: true }); }); $('sec').addEventListener('change', () => { $('sec').value = dur(); });
+for (const i of ['size', 'dur', 'sec', 'look', 'step', 'veh', 'cam', 'title', 'by']) $(i).addEventListener(i == 'title' || i == 'by' ? 'input' : 'change', () => { if (!T || busy) return; const f = t; setup(); t = Math.min(f, dur()); drop(); draw(ctx, t); ui(); });
 $('addf').onclick = () => { if (!T) return; facts.push({ km: Math.round(at(tripF(t)).d * 10) / 10, s: 'Yahan apna fact likhiye', on: true }); showFacts(); edited(); const q = $('facts').lastElementChild.querySelector('.t'); q.focus(); q.select(); };
 $('resf').onclick = () => { if (T) { mkFacts(); edited(); } };
 
@@ -560,8 +575,11 @@ const hex = () => [...crypto.getRandomValues(new Uint8Array(16))].map(q => q.toS
 const mem = {}, ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k) ?? mem[k]; v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} if (v === undefined) return mem[k]; mem[k] = v ?? undefined; };
 const devId = () => { let v = ls('safarDev'); if (!v) ls('safarDev', v = hex()); return v; }, jobKey = c => 'safarJob:' + c.toUpperCase().replace(/[^A-Z0-9]/g, '');
 const WHYS = { khaali: 'pehle code daaliye. Code nahi hai to neeche ke number par call ya WhatsApp kijiye.', galat: 'yeh code sahi nahi hai.', khatam: 'is code ke saare video ban chuke hain.', band: 'yeh code dukaan ne band kar diya hai.', tareekh: 'is code ki aakhri tareekh nikal gayi.', doosra: 'yeh code kisi aur phone ya browser par chal chuka hai.', purana: 'yeh video pehle hi gina ja chuka hai. Dobara dabaiye.', dheere: 'bahut jaldi-jaldi koshish hui. Ek minute baad dabaiye.', net: 'dukaan ke computer se jawab nahi mila. Thodi der baad dabaiye ya WhatsApp kijiye.' }, WHY = w => WHYS[w] || WHYS.net;
-let codeOk = false, sure = false;
-async function ask(a, c = $('code').value.trim(), k) {
+let codeOk = false, sure = false, vid = null; // vid: jo video code sahi nikla, khaas code ke baad wahi wapas lagta hai
+/** Poora WhatsApp message paste ho, chhote akshar ya khali jagah ho: usme se code nikalo */
+const codeVal = () => { const v = $('code').value.toUpperCase().trim(), f = sep => v.match(RegExp('(?:^|[^A-Z0-9])([2-9A-HJ-NP-Z]{4})' + sep + '([2-9A-HJ-NP-Z]{4})(?![A-Z0-9])')), m = f('\\s*[-\u2010-\u2015]\\s*') || f('\\s*'); return m ? m[1] + '-' + m[2] : v; };
+async function ask(a, c = codeVal(), k) { let o = await ask1(a, c, k); if (o.why == 'net') { await new Promise(r => setTimeout(r, 1500)); o = await ask1(a, c, k); } if (a == 'use' && o.why == 'purana') o = await ask1(a, c, k); return o; }
+async function ask1(a, c, k) {
   if (!c) return { ok: false, why: 'khaali' };
   const key = jobKey(c); let j = ls(key); if (!j) { j = hex(); if (a == 'use') ls(key, j); }
   try {
@@ -573,8 +591,9 @@ async function ask(a, c = $('code').value.trim(), k) {
   } catch { return { ok: false, why: 'net' }; }
 }
 /** Video poora bana: is video ki pehchaan band, agla video nayi ginti */
-async function finish(c) { for (let i = 0; i < 4; i++) { const o = await ask('done', c); if (o.ok) { ls(jobKey(c), null); if ($('code').value.trim() == c) codeMsg(o); return; } await new Promise(r => setTimeout(r, 2500 * (i + 1))); } }
+async function finish(c) { for (let i = 0; i < 4; i++) { const o = await ask('done', c); if (o.ok) { ls(jobKey(c), null); if (!o.left) vid = null; if (codeVal() == c) codeMsg(o); return; } await new Promise(r => setTimeout(r, 2500 * (i + 1))); } }
 function codeMsg(o) {
+  if (o.ok && !o.kind) vid = { c: codeVal(), o };
   codeOk = !!o.ok; const m = $('cmsg'); m.className = o.ok ? '' : 'bad';
   m.textContent = o.ok ? (o.again ? 'Code sahi hai. Pichhla adhoora video dobara bana sakte hain, nayi ginti nahi hogi.' : o.left ? `Code sahi hai. ${o.max} mein se ${o.left} video baaki.` : 'Is code ke saare video ban gaye.') : 'Nahi chala: ' + WHY(o.why);
   if (!busy) wmMode();
@@ -583,7 +602,14 @@ function codeMsg(o) {
 function wmMode() { const c = $('mcode').checked; $('cbox').hidden = !c; $('byrow').hidden = !c; wm = !(c && codeOk); if (T) { setup(); draw(ctx, t); } }
 for (const i of ['mfree', 'mcode']) $(i).addEventListener('change', () => { if (busy) return; wmMode(); if (i == 'mcode') { $('code').focus({ preventScroll: true }); $('cbox').scrollIntoView({ block: 'center', behavior: 'smooth' }); } });
 $('code').addEventListener('input', () => { codeOk = false; $('cmsg').textContent = ''; wmMode(); });
-$('chk').onclick = async () => { if (busy) return; $('chk').disabled = true; $('cmsg').className = ''; $('cmsg').textContent = 'Jaancha ja raha hai…'; let o = await ask('check'); if (o.ok && o.kind) { const c = $('code').value.trim(), k = o.kind; o = await ask('use', c, k); if (o.why == 'purana') o = await ask('use', c, k); if (o.ok) { $('chk').disabled = false; return openKm(o); } } codeMsg(o); $('chk').disabled = false; };
+/** Khaas code: wahi ginkar kholo. true = khul gaya */
+async function special(c, o) { if (!o.ok || !o.kind) return o; const q = await ask('use', c, o.kind); if (q.ok) { openKm(q); return null; } return q; }
+$('chk').onclick = async () => {
+  if (busy || $('chk').disabled) return; const c = codeVal(); if ($('code').value && $('code').value != c) $('code').value = c;
+  $('chk').disabled = $('rec').disabled = true; $('cmsg').className = ''; $('cmsg').textContent = 'Jaancha ja raha hai…';
+  try { let o = await ask('check', c); if (codeVal() == c) o = await special(c, o); if (o) codeVal() == c ? codeMsg(o) : $('cmsg').textContent = ''; } finally { $('chk').disabled = $('rec').disabled = false; }
+};
+$('code').onkeydown = e => { if (e.key == 'Enter') { e.preventDefault(); $('chk').click(); } };
 if (!B.wjson) { $('mcode').disabled = true; $('nocode').hidden = false; }
 
 /* ---------- video banana ---------- */
@@ -616,8 +642,8 @@ function slow(fps, tick) {
 $('rec').onclick = async () => {
   if (!T || busy) return; play(false);
   if (blob?.paid && !blob.saved && !sure) { sure = true; $('rmsg').textContent = 'Bina watermark wala video abhi save nahi hua. Pehle use save kijiye. Naya banane ke liye button dobara dabaiye, purana hat jayega.'; return; }
-  sure = false; blob = null; drop(); cancel = false; const paid = $('mcode').checked, code = $('code').value.trim(); lock(true);
-  if (paid) { $('rmsg').textContent = 'Code jaancha ja raha hai…'; const j = await ask('use'); if (!j.ok) { lock(false); codeMsg(j); $('rmsg').textContent = 'Video nahi bana: ' + WHY(j.why); return; } codeMsg(j); }
+  sure = false; blob = null; drop(); cancel = false; const paid = $('mcode').checked, code = codeVal(); lock(true);
+  if (paid) { $('rmsg').textContent = 'Code jaancha ja raha hai…'; let j = await ask('use', code); if (j.why == 'galat') { j = await special(code, await ask('check', code)); if (!j) { lock(false); wmMode(); $('rmsg').textContent = ''; return; } if (j.ok) j = { ok: false, why: 'galat' }; } if (!j.ok) { lock(false); codeMsg(j); $('rmsg').textContent = 'Video nahi bana: ' + WHY(j.why); return; } codeMsg(j); }
   wm = !paid; $('rmsg').textContent = 'Video ban raha hai. Yeh tab khula rakhiye.'; const fps = 30, tick = v => { $('bar').value = v; };
   try {
     const c = await pick(cv.width, cv.height, fps); let b;
@@ -634,13 +660,13 @@ $('save').onclick = async () => {
 };
 
 /* ---------- shuruaat, pasand yaad rakhna ---------- */
-const IDS = ['route', 'title', 'size', 'dur', 'look', 'step', 'veh', 'cam'], state = () => ({ v: Object.fromEntries(IDS.map(i => [i, $(i).value])), facts: all ? null : facts, sample });
+const IDS = ['route', 'title', 'size', 'dur', 'sec', 'look', 'step', 'veh', 'cam'], state = () => ({ v: Object.fromEntries(IDS.map(i => [i, $(i).value])), facts: all ? null : facts, sample });
 const keep = () => { try { if (!all && T) localStorage.setItem('safar1', JSON.stringify(state())); } catch {} };
 addEventListener('change', () => setTimeout(keep)); window.claude?.hot?.snapshot?.(state);
 async function start(h) {
   let o = h?.v ? h : null; if (!o) try { o = JSON.parse(localStorage.getItem('safar1')); } catch {}
   if (o?.v) for (const i of IDS) if (o.v[i] != null) { const old = $(i).value; $(i).value = o.v[i]; if (!$(i).value && i != 'title' && i != 'veh') $(i).value = old; }
-  try { await load(); } catch (e) { console.error(e); $('stat').textContent = 'Map load nahi hua. Page ko dobara kholiye.'; return; }
+  secUi(); try { await load(); } catch (e) { console.error(e); $('stat').textContent = 'Map load nahi hua. Page ko dobara kholiye.'; return; }
   if (B.logo) { try { logo.src = B.logo; await logo.decode(); logoOk = true; } catch {} }
   try { await Promise.all([600, 800].map(w => document.fonts.load(`${w} 40px Mukta`))); } catch {}
   const ti = $('title').value; await manual(o ? o.sample !== false : true); if (!T) { $('route').value = 'Delhi, Agra, Jaipur, Udaipur, Ahmedabad, Mumbai'; await manual(true); } else if (o) $('title').value = ti;

@@ -63,7 +63,7 @@ label{display:grid;gap:3px;font-weight:600;font-size:15px}
 <label class="drop" id="drop"><span>Timeline.json file kholiye</span><small>Ya yahan drop kijiye. Records.json aur GPX bhi chalega.</small><input id="file" type="file" accept=".json,.gpx,application/json"></label>
 <small>File isi browser mein padhi jaati hai, upload nahi hoti.</small>
 <p id="msg" role="status"></p>
-<div id="dates" hidden style="display:grid;gap:10px"><div class="chips" id="pre"></div><div class="row"><label>Kab se<input id="from" type="date"></label><label>Kab tak<input id="to" type="date"></label></div></div>
+<div id="dates" hidden style="display:grid;gap:10px"><div class="chips" id="pre"></div><div class="row"><label>Kab se<input id="from" type="date"></label><label>Kab tak<input id="to" type="date"></label></div><div class="row"><label>Kitne baje se (chaho to)<input id="tfrom" type="time"></label><label>Kitne baje tak (chaho to)<input id="tto" type="time"></label></div></div>
 <div id="rbox" hidden style="display:grid;gap:6px"><button id="rgo">Asli road se km nikalo</button><small>Dabane par is safar ke gaadi wale points OpenStreetMap ki road service (FOSSGIS) ko jaate hain, wahan ke log mein reh sakte hain. Na dabayein to file phone mein hi rehti hai.</small></div>
 <div id="kbox" hidden style="display:grid;gap:6px"><label>Kul km<span class="cr"><input id="tkm" type="number" min="0" step="any" inputmode="decimal" readonly tabindex="-1"></span></label><small><span id="ksrc"></span></small></div>
 <label>File nahi hai? Jagahon ke naam likhiye<input id="route" value="Delhi, Agra, Jaipur, Udaipur, Ahmedabad, Mumbai" autocomplete="off"></label>
@@ -74,7 +74,8 @@ label{display:grid;gap:3px;font-weight:600;font-size:15px}
 <label>Title<input id="title" maxlength="40" value="Delhi se Mumbai"></label>
 <div class="row">
 <label>Size<select id="size"><option value="1080x1920">Reel / Shorts (9:16)</option><option value="1920x1080">YouTube (16:9)</option><option value="1080x1080">Square (1:1)</option></select></label>
-<label>Lambai<select id="dur"><option value="15">15 second</option><option value="30" selected>30 second</option><option value="45">45 second</option><option value="60">1 minute</option><option value="90">1.5 minute</option></select></label>
+<label>Lambai<select id="dur"><option value="15">15 second</option><option value="30" selected>30 second</option><option value="45">45 second</option><option value="60">1 minute</option><option value="90">1.5 minute</option><option value="x">Apna samay likhiye</option></select></label>
+<label id="secl" hidden>Kitne second (10 se 120)<input id="sec" type="number" min="10" max="120" step="1" inputmode="numeric" value="20"></label>
 <label>Map ka rang<select id="look"><option value="din">Din</option><option value="hara">Hariyali</option><option value="raat">Raat</option></select></label>
 <label>Km ka patthar<select id="step"><option value="0">Apne aap</option><option value="1">Har 1 km</option><option value="5">Har 5 km</option><option value="10">Har 10 km</option><option value="50">Har 50 km</option><option value="100">Har 100 km</option><option value="500">Har 500 km</option></select></label>
 <label>Gaadi<select id="veh"><option value="">Timeline ke hisaab se</option><option value="car">Car</option><option value="bike">Bike</option><option value="bus">Bus</option><option value="train">Train</option><option value="plane">Hawai jahaz</option><option value="walk">Paidal</option></select></label>
@@ -83,7 +84,7 @@ label{display:grid;gap:3px;font-weight:600;font-size:15px}
 <section class="card"><h2>Video banaiye</h2>
 <div class="opt"><label><input type="radio" name="wm" id="mfree" checked><span>Muft video<small>Website ka logo aur link dikhega</small></span></label>
 <label><input type="radio" name="wm" id="mcode"><span>Bina watermark<small>Yahan dabakar code daaliye</small></span></label></div>
-<div id="cbox" hidden><label>Apna code yahan daaliye<span class="cr"><input id="code" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD-2345"><button id="chk">Jaancho</button></span></label><p id="cmsg" role="status"></p><div class="ask"><b>Code nahi hai? Humse lijiye:</b><a class="btn" href="tel:+917771358028">📞 Mobile: 07771358028</a><a class="btn w" href="https://wa.me/918770882942?text=Namaste%2C%20mujhe%20bina%20watermark%20wale%20Timeline%20video%20ka%20code%20chahiye" target="_blank" rel="noopener noreferrer">💬 WhatsApp: +91 8770882942</a></div></div>
+<div id="cbox" hidden><label>Apna code yahan daaliye<span class="cr"><input id="code" maxlength="300" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD-2345"><button id="chk">Jaancho</button></span></label><p id="cmsg" role="status"></p><div class="ask"><b>Code nahi hai? Humse lijiye:</b><a class="btn" href="tel:+917771358028">📞 Mobile: 07771358028</a><a class="btn w" href="https://wa.me/918770882942?text=Namaste%2C%20mujhe%20bina%20watermark%20wale%20Timeline%20video%20ka%20code%20chahiye" target="_blank" rel="noopener noreferrer">💬 WhatsApp: +91 8770882942</a></div></div>
 <small id="nocode" hidden>Bina watermark wala video dukaan ki website par code se banta hai: <a href="https://cgpankaj22.github.io/safar-video/">cgpankaj22.github.io/safar-video</a></small>
 <label id="byrow" hidden>Video par apna naam (chaho to)<input id="by" maxlength="60" value=""></label>
 <button class="go" id="rec">Video banao</button>
@@ -107,7 +108,7 @@ ol{margin:0;padding-left:22px;display:grid;gap:4px}.how{grid-template-columns:re
 <div><h2>Km kaise ginte hain</h2><p>Timeline mein Google ka naapa hua km liya jaata hai. “Asli road se km nikalo” dabane par gaadi wale hisse sadak ke raste se naape jaate hain. Train, hawai jahaz aur paidal ka km file se hi aata hai.</p><small>Naksha: Natural Earth. Shehar: GeoNames. Road: OSRM / FOSSGIS, <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>, <a href="https://www.openstreetmap.org/fixthemap">naksha sudhariye</a>.</small></div>
 </section>
 </main>
-<footer class="foot"><div><b>Created by PANKAJ CHOICE CENTER</b><a class="btn" href="tel:+917771358028">Call</a><a class="btn w" href="https://wa.me/918770882942" target="_blank" rel="noopener noreferrer">WhatsApp</a><small>Yeh tool Google ka nahi hai aur Google se juda nahi hai. Google Maps Google LLC ka trademark hai.</small><small>Last updated: <time>27 Dec 2026, 10:05 pm</time></small></div></footer>
+<footer class="foot"><div><b>Created by PANKAJ CHOICE CENTER</b><a class="btn" href="tel:+917771358028">Call</a><a class="btn w" href="https://wa.me/918770882942" target="_blank" rel="noopener noreferrer">WhatsApp</a><small>Yeh tool Google ka nahi hai aur Google se juda nahi hai. Google Maps Google LLC ka trademark hai.</small><small>Last updated: <time>27 Dec 2026, 10:22 pm</time></small></div></footer>
 <script src="mp4-muxer.js"></script>
 <script src="app.js"></script>
 </body></html>
