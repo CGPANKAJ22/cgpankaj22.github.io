@@ -161,10 +161,12 @@ async function byNames(txt, net) {
   opts.forEach((c, i) => { const q = pickNear(c, got[i - 1] || (opts[i + 1]?.length == 1 ? opts[i + 1][0] : sureOne || opts[i + 1]?.[0])); got.push(q); });
   for (let i = got.length - 1; i > 0; i--) if (hav(got[i].lat, got[i].lon, got[i - 1].lat, got[i - 1].lon) < .3) got.splice(i, 1);
   if (got.length < 2) return { err: 'Kam se kam do alag jagah likhiye, beech mein comma lagakar. Jaise: Ambikapur, Raipur' };
-  const pts = []; let straight = 0, rough = 0, fly = 0, bad = 0; osm = false;
+  const pts = []; let straight = 0, rough = 0, fly = 0; osm = false;
+  if (net && B.road) { say('Road ka rasta dekh rahe hain…'); lateAt = Infinity; down = 0; }
+  const legs = net && B.road ? await Promise.all(got.slice(1).map((b, i) => osrm([got[i], b]).then(l => l?.[0], () => null))) : [];
   for (let i = 1; i < got.length; i++) {
     const a = got[i - 1], b = got[i]; if (a == b) continue; const st = hav(a.lat, a.lon, b.lat, b.lon); let r = null;
-    if (net && B.road && bad < 2) { say(`Road ka rasta dekh rahe hain: ${a.n} se ${b.n}`); try { const l = (await osrm([a, b]))?.[0]; if (l && l.km < st * 3 + 100 && l.pts.length > 1) { const k = l.km / plen(l.pts); for (const p of l.pts) pts.push({ ...p, m: 'car', k: pts.length ? k : 1 }); osm = true; bad = 0; continue; } } catch { bad++; /* neeche mota naksha */ } }
+    const l = legs[i - 1]; if (l && l.km < st * 3 + 100 && l.pts.length > 1) { const k = l.km / plen(l.pts); for (const p of l.pts) pts.push({ ...p, m: 'car', k: pts.length ? k : 1 }); osm = true; continue; }
     r = road(a, b); if (r) rough++;
     if (!r) st > 400 ? fly++ : straight++;
     pts.push({ lat: a.lat, lon: a.lon, m: r ? 'car' : hav(a.lat, a.lon, b.lat, b.lon) > 400 ? 'plane' : 'car' });
@@ -218,13 +220,28 @@ let ACT = [], roadC = {}, rawTrip = null, mul = 1, osm = false, srcTxt = '', gen
 const plen = a => { let d = 0; for (let i = 1; i < a.length; i++) d += hav(a[i - 1].lat, a[i - 1].lon, a[i].lat, a[i].lon); return d; };
 const ROAD = /^(car|bus|bike)$/, OSRM = 'https://routing.openstreetmap.de/routed-car/route/v1/driving/';
 function unpoly(str) { const o = []; let i = 0, la = 0, lo = 0; const n = () => { let b, sh = 0, v = 0; do { b = str.charCodeAt(i++) - 63; v |= (b & 31) << sh; sh += 5; } while (b >= 32); return v & 1 ? ~(v >> 1) : v >> 1; }; while (i < str.length) { la += n(); lo += n(); o.push({ lat: la / 1e5, lon: lo / 1e5 }); } return o; }
-let lastReq = 0, reqs = 0;
-/** Points (lat, lon) ke beech road: [{ km, pts }] har hisse ka; na mile to null */
-async function osrm(W, extra = '') {
-  const wait = lastReq + 1100 - Date.now(); if (wait > 0) await new Promise(r => setTimeout(r, wait)); lastReq = Date.now(); reqs++; // service ka niyam: 1 second me 1
-  const r = await fetch(OSRM + W.map(p => p.lon.toFixed(5) + ',' + p.lat.toFixed(5)).join(';') + '?overview=false&steps=true&geometries=polyline&continue_straight=false' + extra, { referrerPolicy: 'origin', credentials: 'omit', signal: AbortSignal.timeout(25000) });
-  if (r.status == 429 || r.status >= 500) throw Error('busy'); const j = await r.json(); if (j.code != 'Ok') return null;
-  return j.routes[0].legs.map((l, i) => ({ km: l.distance / 1000, snap: Math.max(j.waypoints[i].distance, j.waypoints[i + 1].distance), pts: l.steps.flatMap(q => unpoly(q.geometry)) }));
+let lastReq = 0, lateAt = Infinity, flying = 0, pumpT = 0, down = 0, queue = [];
+/** Points (lat, lon) ke beech road: [{ km, pts }] har hisse ka; na mile to null. B = har point ki disha.
+ *  Service 1 second me 1 hi sawaal leti hai, isliye ek saath aaye kai hisse jodkar ek hi sawaal me jaate hain (100 points tak) */
+function osrm(W, B = []) {
+  return new Promise((ok, no) => { if (Date.now() > lateAt) return no(Error('late')); queue.push({ W, B, ok, no, gen }); pump(); });
+}
+function pump() { clearTimeout(pumpT); if (queue.length && flying < 2) pumpT = setTimeout(send, Math.max(25, lastReq + 1100 - Date.now())); }
+async function send() {
+  queue = queue.filter(q => { const e = q.gen != gen ? 'purana' : Date.now() > lateAt ? 'late' : ''; if (e) q.no(Error(e)); return !e; }); if (!queue.length) return;
+  // Samay ke kram me, taaki ek safar ke ant se agle ki shuruaat paas ho; bade kram wale tukde (cap) phir se jaanche jaate hain
+  queue.sort((a, b) => (a.W[0].t || 0) - (b.W[0].t || 0)); const cap = queue[0].cap || 1e9, set = []; let n = 0, km = 0;
+  while (queue.length && set.length < cap) { const q = queue[0], z = set[set.length - 1]?.W.at(-1), d = plen(q.W) + (z ? plen([z, q.W[0]]) : 0); if (set.length && (n + q.W.length > 100 || km + d > 1500)) break; n += q.W.length; km += d; set.push(queue.shift()); }
+  lastReq = Date.now(); flying++; pump();
+  try {
+    const W = set.flatMap(q => q.W), B = set.flatMap(q => q.W.map((_, i) => q.B[i] || '')), url = OSRM + W.map(p => p.lon.toFixed(5) + ',' + p.lat.toFixed(5)).join(';') + '?overview=false&steps=true&geometries=polyline&continue_straight=false' + (B.some(Boolean) ? '&bearings=' + B.join(';') : '');
+    let r; for (let k = 0; ; k++) { try { r = await fetch(url, { referrerPolicy: 'origin', credentials: 'omit', signal: AbortSignal.timeout(15000) }); if (r.status == 429 || r.status >= 500) throw Error('busy'); break; } catch (e) { if (k || down) throw e; await new Promise(q => setTimeout(q, 2500)); lastReq = Date.now(); } }
+    const j = await r.json(); down = 0;
+    if (j.code == 'Ok') { let o = 0; for (const q of set) { const w = j.waypoints.slice(o, o + q.W.length); q.ok(j.routes[0].legs.slice(o, o + q.W.length - 1).map((l, i) => ({ km: l.distance / 1000, snap: Math.max(w[i].distance, w[i + 1].distance), pts: l.steps.flatMap(x => unpoly(x.geometry)) }))); o += q.W.length; } }
+    else if (set.length == 1) set[0].ok(null);
+    else { const c = Math.ceil(set.length / 2); set.forEach(q => q.cap = c); queue.unshift(...set); } // ek kharab point poore sawaal ko rok deta hai: aadha-aadha karke
+  } catch (e) { down++; set.forEach(q => q.no(e)); if (down > 1) queue.splice(0).forEach(q => q.no(e)); }
+  flying--; pump();
 }
 /** Har point line se kitni door (km) */
 function offs(A, line) {
@@ -235,16 +252,16 @@ const brg = (a, b) => Math.round((Math.atan2((b.lon - a.lon) * Math.cos(a.lat * 
 /** Ek gaadi wala hissa (Timeline activity) road par: pehle shuru se ant tak ka rasta; file ka jo point sabse door ho sirf usi se
  *  hokar dobara. Har point ko rasta-point banane se GPS ki galti par km badh jata tha. Rasta file se na mile to null */
 async function onRoad(A) {
-  const r = await oneRoad(A); if (r || A.length < 7 || plen(A) < 3 || reqs >= 150) return r;
+  const r = await oneRoad(A); if (r || A.length < 7 || plen(A) < 3) return r;
   // Lamba / ghuma-phira rasta ek baar me na mile to do hisson me: jitna mile utna asli road, baaki file ke points
-  const h = A.length >> 1, x = A.slice(0, h + 1), y = A.slice(h), a = await onRoad(x), b = await onRoad(y); if (!a && !b) return null;
+  const h = A.length >> 1, x = A.slice(0, h + 1), y = A.slice(h), [a, b] = await Promise.all([onRoad(x), onRoad(y)]); if (!a && !b) return null;
   return [...(a || x), ...(b || y).slice(1)];
 }
 async function oneRoad(A) {
   const last = A.length - 1, L = plen(A); let W = [0, last];
-  for (let n = 0; n < 8 && reqs < 150; n++) {
-    const b = W.length > 2 ? '&bearings=' + W.map(i => i == 0 || i == last ? '' : brg(A[i - 1], A[i + 1]) + ',70').join(';') : ''; // disha: doosri taraf ki sadak na pakde
-    let l = await osrm(W.map(i => A[i]), b); if (!l && b) l = await osrm(W.map(i => A[i])); if (!l) return null;
+  for (let n = 0; n < 8; n++) {
+    const b = W.length > 2 ? W.map(i => i == 0 || i == last ? '' : brg(A[i - 1], A[i + 1]) + ',70') : null; // disha: doosri taraf ki sadak na pakde
+    let l = await osrm(W.map(i => A[i]), b || []); if (!l && b) l = await osrm(W.map(i => A[i])); if (!l) return null;
     const pts = l.flatMap(q => q.pts); if (pts.length < 2) return null; const o = offs(A, pts); let w = 0, wi = -1; o.forEach((d, i) => { if (d > w && !W.includes(i)) { w = d; wi = i; } });
     if (Math.max(...o) <= .25 || (n == 7 && Math.max(...o) <= .6)) {
       const km = l.reduce((q, x) => q + x.km, 0), g = plen(pts) || 1, a = A[0], z = A[last]; if (km < L * .85 || km > L * 2.6 + 1.5) return null; let d = 0;
@@ -265,12 +282,12 @@ async function exact(p, road, tick = () => {}) {
   // Prakar likha ho to wahi; na likha ho to raftaar se: 12 se 160 km/ghanta = gaadi
   const byRoad = g => { const m = g.ai === undefined ? '' : ACT[g.ai]?.[2]; if (m) return ROAD.test(m); if (g.a.some(q => q.m && !ROAD.test(q.m))) return false; const v = plen(g.a) / Math.max((g.a[g.a.length - 1].t - g.a[0].t) / 36e5, 1e-3); return v > 12 && v < 160; };
   const todo = road ? groups.filter(g => byRoad(g) && g.a.length > 1 && plen(g.a) > .3).sort((x, y) => plen(y.a) - plen(x.a)).slice(0, 80) : [];
-  reqs = 0; let done = 0, fail = 0, roadKm = 0, gKm = 0, all = 0; const my = gen;
-  for (const g of todo) {
-    if (my != gen) return null; tick(done, todo.length); const key = g.a[0].t + ':' + g.a[g.a.length - 1].t + ':' + g.a.length;
-    if (roadC[key] === undefined && fail < 3) { try { roadC[key] = await onRoad(g.a); fail = 0; } catch { fail++; } }
-    if (roadC[key]) { g.a = roadC[key]; g.road = true; } done++;
-  }
+  let done = 0, fail = 0, roadKm = 0, gKm = 0, all = 0; const my = gen; down = 0; lateAt = Date.now() + 40000; if (todo.length) tick(0, todo.length);
+  await Promise.all(todo.map(async g => {
+    const key = g.a[0].t + ':' + g.a[g.a.length - 1].t + ':' + g.a.length;
+    if (roadC[key] === undefined) { try { roadC[key] = await onRoad(g.a); } catch { fail++; } }
+    if (my != gen) return; if (roadC[key]) { g.a = roadC[key]; g.road = true; } tick(++done, todo.length);
+  })); lateAt = Infinity;
   if (my != gen) return null;
   for (const g of groups) {
     let L = 0; for (let i = 1; i < g.a.length; i++) L += plen([g.a[i - 1], g.a[i]]) * (g.a[i].k || 1);
@@ -280,7 +297,7 @@ async function exact(p, road, tick = () => {}) {
     if (whole) { const f = G / L; g.a = g.a.map(q => ({ ...q, k: (q.k || 1) * f })); gKm += G; all += G; } else all += L;
   }
   osm = groups.some(g => g.road);
-  srcTxt = roadKm > all * .5 ? 'Road ke asli raste se.' : gKm > all * .5 ? 'Google ke naape hue km se.' : 'File ke points jodkar.'; if (fail) srcTxt += ' Road service se poora jawab nahi mila, thodi der baad dobara dabaiye.';
+  srcTxt = roadKm > all * .5 ? 'Road ke asli raste se.' : gKm > all * .5 ? 'Google ke naape hue km se.' : 'File ke points jodkar.'; if (fail) srcTxt += ` ${fail} hisse baaki reh gaye, unka km file se hai. Button dobara dabaiye, wahi baaki hisse nikalenge.`;
   return groups.flatMap(g => g.a);
 }
 
@@ -521,7 +538,7 @@ async function open(file) {
     const p = parse(await file.text()); if (p.length < 2) { say('Is file mein Timeline ke points nahi mile. Google Maps se “Export Timeline data” wali file kholiye.', 1); return; }
     built = $('route').value; all = p; stops = []; sample = false; sums = {}; roadC = {}; const timed = p[0].t != null;
     $('dates').hidden = !timed; $('dates').style.display = timed ? 'grid' : 'none'; const ti = $('title'); ti.value = 'Mera safar'; ownTitle = false;
-    if (!timed) { gen++; osm = false; srcTxt = 'File ke points jodkar.'; $('rbox').hidden = true; if (setTrip(p)) say('File khul gayi.'); return; }
+    if (!timed) { gen++; rgoFree(); osm = false; srcTxt = 'File ke points jodkar.'; $('rbox').hidden = true; if (setTrip(p)) say('File khul gayi.'); return; }
     for (let i = 1; i < p.length; i++) { const k = dkey(p[i].t); sums[k] = (sums[k] || 0) + hav(p[i - 1].lat, p[i - 1].lon, p[i].lat, p[i].lon); }
     first = dkey(p[0].t); lastD = dkey(p[p.length - 1].t); for (const i of ['from', 'to']) { $(i).min = first; $(i).max = lastD; }
     const ks = Object.keys(sums), best = n => { let b = ['', -1]; for (const k of ks) { let v = 0; for (let i = 0; i < n; i++) v += sums[addDays(k, i)] || 0; if (v > b[1]) b = [k, v]; } return [b[0], addDays(b[0], n - 1)]; };
@@ -532,18 +549,18 @@ async function open(file) {
 }
 let cut = new Set(), dateT = 0; const hm = tm => { const d = new Date(tm); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
 async function range(a, b, btn, road, ta = '', tb = '') {
-  clearTimeout(dateT); dateI = ''; if (busy) return false; play(false); gen++; $('rgo').disabled = false; picked = [a, b, btn, ta, tb]; if (a < first) a = first; if (b > lastD) b = lastD; $('from').value = a; $('to').value = b; $('tfrom').value = ta; $('tto').value = tb; for (const c of $('pre').children) c.setAttribute('aria-pressed', c === btn);
+  clearTimeout(dateT); dateI = ''; if (busy) return false; play(false); gen++; $('rgo').disabled = false; $('rgo').textContent = RGO; picked = [a, b, btn, ta, tb]; if (a < first) a = first; if (b > lastD) b = lastD; $('from').value = a; $('to').value = b; $('tfrom').value = ta; $('tto').value = tb; for (const c of $('pre').children) c.setAttribute('aria-pressed', c === btn);
   const p = all.filter(q => { const k = dkey(q.t); return k >= a && k <= b && (!ta || k > a || hm(q.t) >= ta) && (!tb || k < b || hm(q.t) <= tb); }); if (p.length < 2) return setTrip(p);
   // Chuna hua samay kisi gaadi wale hisse ke beech se kate to Google ka poore hisse wala km us par nahi lagta
   cut = new Set(); const i0 = all.indexOf(p[0]), i1 = all.indexOf(p[p.length - 1]); if (all[i0 - 1] && all[i0 - 1].ai === p[0].ai) cut.add(p[0].ai); if (all[i1 + 1] && all[i1 + 1].ai === all[i1].ai) cut.add(all[i1].ai);
   // Samay do points ke beech pade to wahan ka anuman wala point jodo, taaki siron ka km na chhoote
   const edge = (u, v, d, h) => { const m = +new Date(`${d}T${h}`); if (!u || !v || u.ai !== v.ai || !(m > u.t && m < v.t) || v.t - u.t > 72e5) return null; const f = (m - u.t) / (v.t - u.t); return { ...v, t: m, lat: u.lat + (v.lat - u.lat) * f, lon: u.lon + (v.lon - u.lon) * f }; };
   const e0 = ta && edge(all[i0 - 1], all[i0], a, ta), e1 = tb && edge(all[i1], all[i1 + 1], b, tb); if (e0) p.unshift(e0); if (e1) p.push(e1);
-  $('rbox').hidden = !B.road; $('rgo').disabled = !!road; const x = await exact(p, road, (i, n) => say(`Road ka rasta nikal rahe hain: ${i + 1} / ${n}`)); $('rgo').disabled = false;
+  $('rbox').hidden = !B.road; $('rgo').disabled = !!road; const x = await exact(p, road, (i, n) => { say(`Road ka rasta nikal rahe hain: ${i} / ${n}`); $('rgo').textContent = `Nikal rahe hain: ${i} / ${n}`; }); if (x) { $('rgo').disabled = false; $('rgo').textContent = RGO; }
   if (!x || !setTrip(x)) return false;
   say(road && !osm ? 'Is safar mein road ka rasta nahi mila, isliye km file se hi liya gaya hai.' : `${dshow(p[0].t)}${ta ? ', ' + ta : ''} se ${dshow(p[p.length - 1].t)}${tb ? ', ' + tb : ''} tak ka safar chuna gaya.`); return true;
 }
-let picked = null, built = ''; // built: jis raste ka naam likha tha aur lag chuka hai
+const RGO = 'Asli road se km nikalo', rgoFree = () => { $('rgo').disabled = false; $('rgo').textContent = RGO; }; let picked = null, built = ''; // built: jis raste ka naam likha tha aur lag chuka hai
 $('rgo').onclick = () => picked && range(picked[0], picked[1], picked[2], true, picked[3], picked[4]);
 let kmOk = false;
 $('tkm').onchange = () => { const v = +$('tkm').value; if (!T || busy || !rawTrip) return; if (!kmOk) { $('tkm').value = Math.round(T.km * 10) / 10; return; } const auto = T.km / mul; if (!(v > 0) || v > auto * 5 || v < auto / 5) { $('tkm').value = Math.round(T.km * 10) / 10; return say('Yeh number sahi nahi laga.', 1); } setTrip(rawTrip, v / auto); };
@@ -564,7 +581,7 @@ $('file').onchange = e => { open(e.target.files[0]); e.target.value = ''; };
 for (const [e, on] of [['dragover', 1], ['dragleave', 0], ['drop', 0]]) $('drop').addEventListener(e, v => { v.preventDefault(); $('drop').classList.toggle('on', !!on); if (e == 'drop') open(v.dataTransfer.files[0]); });
 let ownTitle = false; $('title').addEventListener('input', () => { ownTitle = true; }); $('route').addEventListener('input', () => { ownTitle = false; }); // khud likha title rasta lagne par na badle
 async function manual(isSample) {
-  if (busy) return; if (!cities.length) return say(WAIT(), 1); play(false); const my = ++gen, routeNow = $('route').value; $('mk').disabled = true; let r; try { r = await byNames($('route').value, !isSample); } finally { $('mk').disabled = false; } if (my != gen) return; if (r.err) return say(r.err, 1);
+  if (busy) return; if (!cities.length) return say(WAIT(), 1); play(false); const my = ++gen, routeNow = $('route').value; rgoFree(); $('mk').disabled = true; let r; try { r = await byNames($('route').value, !isSample); } finally { $('mk').disabled = false; } if (my != gen) return; if (r.err) return say(r.err, 1);
   built = routeNow;
   $('rbox').hidden = true;
   sample = !!isSample; all = null; stops = r.got; $('dates').hidden = true; $('dates').style.display = 'none';
@@ -653,9 +670,9 @@ $('rec').onclick = async () => {
   if (busy || prep) return; if (!T) { $('rmsg').textContent = WAIT(); return; } play(false);
   if ($('mcode').checked && !codeVal()) { codeMsg({ ok: false, why: 'khaali' }); $('rmsg').textContent = 'Video nahi bana: ' + WHY('khaali'); $('code').focus(); return; }
   // Naya rasta / tareekh likha par lagaya nahi: pehle wahi lagao, warna purane raste ka video ban jata tha
-  if (dateI || $('route').value != built || $('mk').disabled) {
+  if (dateI || $('route').value != built || $('mk').disabled || $('rgo').disabled) {
     prep = true; $('rec').disabled = true; $('rmsg').textContent = 'Pehle rasta taiyar ho raha hai…'; let ok = true;
-    try { while ($('mk').disabled) await new Promise(q => setTimeout(q, 200)); if (dateI) ok = await dateGo(); else if ($('route').value != built) { ok = await manual(); keep(); } } catch (e) { console.error(e); ok = false; } finally { prep = false; $('rec').disabled = false; }
+    try { while ($('mk').disabled || $('rgo').disabled) await new Promise(q => setTimeout(q, 200)); if (dateI) ok = await dateGo(); else if ($('route').value != built) { ok = await manual(); keep(); } } catch (e) { console.error(e); ok = false; } finally { prep = false; $('rec').disabled = false; }
     if (!ok) { $('rmsg').textContent = 'Video nahi bana: ' + ($('msg').textContent || 'rasta taiyar nahi hua.'); return; } $('rmsg').textContent = '';
   }
   if (blob?.paid && !blob.saved && !sure) { sure = true; $('rmsg').textContent = 'Bina watermark wala video abhi save nahi hua. Pehle use save kijiye. Naya banane ke liye button dobara dabaiye, purana hat jayega.'; return; }
