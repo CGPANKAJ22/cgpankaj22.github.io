@@ -75,8 +75,11 @@ let layers = [], cities = [], grid = {}, roads = [], graph = null;
 let all = null, days = {}, sample = true, T = null, facts = [], t = 0, playing = false, busy = false, cancel = false, blob = null, fileName = '';
 
 /* ---------- map data ---------- */
+/** Dheema net: 25 second me jawab na aaye to dobara, kul 4 koshish */
+async function getJson(u) { for (let n = 0; ; n++) try { const r = await fetch(u, { signal: AbortSignal.timeout(25000 + n * 15000) }); if (!r.ok) throw Error(u); return await r.json(); } catch (e) { if (n >= 3) throw e; $('stat').textContent = 'Net dheema hai, map dobara load kar rahe hain…'; await new Promise(q => setTimeout(q, 1500)); } }
+let loadBad = false; const WAIT = () => loadBad ? 'Map load nahi hua. Internet dekhiye, phir “Yeh rasta map par dikhao” dabaiye.' : 'Map abhi load ho raha hai. Thoda rukiye, phir dabaiye.';
 async function load() {
-  const [c, ...maps] = await Promise.all(['cities.json', ...(document.body.dataset.map || 'map.json').split(' ')].map(async u => { const r = await fetch(u); if (!r.ok) throw Error(u); return r.json(); }));
+  const [c, ...maps] = await Promise.all(['cities.json', ...(document.body.dataset.map || 'map.json').split(' ')].map(getJson));
   const m = maps.flat();
   cities = c.map(a => ({ n: a[0], lat: a[1], lon: a[2], p: a[3], cc: a[4], st: a[5], x: mx(a[2]), y: my(a[1]) }));
   for (const [n, lat, lon, p] of LOCAL) if (!cities.some(q => q.n == n && hav(q.lat, q.lon, lat, lon) < 15)) cities.push({ n, lat, lon, p, cc: 'IN', st: '37', x: mx(lon), y: my(lat) }); cities.sort((a, b) => b.p - a.p);
@@ -158,10 +161,10 @@ async function byNames(txt, net) {
   opts.forEach((c, i) => { const q = pickNear(c, got[i - 1] || (opts[i + 1]?.length == 1 ? opts[i + 1][0] : sureOne || opts[i + 1]?.[0])); got.push(q); });
   for (let i = got.length - 1; i > 0; i--) if (hav(got[i].lat, got[i].lon, got[i - 1].lat, got[i - 1].lon) < .3) got.splice(i, 1);
   if (got.length < 2) return { err: 'Kam se kam do alag jagah likhiye, beech mein comma lagakar. Jaise: Ambikapur, Raipur' };
-  const pts = []; let straight = 0, rough = 0, fly = 0; osm = false;
+  const pts = []; let straight = 0, rough = 0, fly = 0, bad = 0; osm = false;
   for (let i = 1; i < got.length; i++) {
     const a = got[i - 1], b = got[i]; if (a == b) continue; const st = hav(a.lat, a.lon, b.lat, b.lon); let r = null;
-    if (net && B.road) { say(`Road ka rasta dekh rahe hain: ${a.n} se ${b.n}`); try { const l = (await osrm([a, b]))?.[0]; if (l && l.km < st * 3 + 100 && l.pts.length > 1) { const k = l.km / plen(l.pts); for (const p of l.pts) pts.push({ ...p, m: 'car', k: pts.length ? k : 1 }); osm = true; continue; } } catch { /* neeche mota naksha */ } }
+    if (net && B.road && bad < 2) { say(`Road ka rasta dekh rahe hain: ${a.n} se ${b.n}`); try { const l = (await osrm([a, b]))?.[0]; if (l && l.km < st * 3 + 100 && l.pts.length > 1) { const k = l.km / plen(l.pts); for (const p of l.pts) pts.push({ ...p, m: 'car', k: pts.length ? k : 1 }); osm = true; bad = 0; continue; } } catch { bad++; /* neeche mota naksha */ } }
     r = road(a, b); if (r) rough++;
     if (!r) st > 400 ? fly++ : straight++;
     pts.push({ lat: a.lat, lon: a.lon, m: r ? 'car' : hav(a.lat, a.lon, b.lat, b.lon) > 400 ? 'plane' : 'car' });
@@ -503,7 +506,7 @@ const mmss = v => Math.floor(v / 60) + ':' + String(Math.floor(v % 60)).padStart
 const ui = () => { $('seek').value = t / dur() * 1000; $('clock').textContent = mmss(t) + ' / ' + mmss(dur()); };
 let lastT = 0;
 function loop(n) { if (!playing) return; t += Math.min(.1, (n - lastT) / 1000); lastT = n; if (t >= dur()) { t = dur(); playing = false; $('play').textContent = 'Phir se'; } draw(ctx, t); ui(); if (playing) requestAnimationFrame(loop); }
-function play(on) { if (!T || busy) return; playing = on; $('play').textContent = on ? 'Roko' : 'Chalao'; if (on) { if (t >= dur() - .05) t = 0; lastT = performance.now(); requestAnimationFrame(loop); } }
+function play(on) { if (!T && on) return say(WAIT(), 1); if (!T || busy) return; playing = on; $('play').textContent = on ? 'Roko' : 'Chalao'; if (on) { if (t >= dur() - .05) t = 0; lastT = performance.now(); requestAnimationFrame(loop); } }
 $('play').onclick = () => play(!playing);
 $('seek').oninput = e => { if (!T || busy) return; play(false); t = e.target.value / 1000 * dur(); draw(ctx, t); ui(); };
 const stat = () => { ui(); $('stat').textContent = `${sample ? 'Namoona safar, ' : ''}${T.km < 20 ? T.km.toFixed(1) : nf(T.km)} km, ${T.cities} bade shehar${T.states.length ? ', ' + T.states.join(', ') : ''}`; };
@@ -513,7 +516,7 @@ const drop = () => { if (blob?.paid && !blob.saved) { $('rmsg').textContent = 'N
 /* ---------- file aur tareekh ---------- */
 let sums = {}, first = '', lastD = '';
 async function open(file) {
-  if (!file || busy) return; play(false); say('File padhi ja rahi hai…'); await new Promise(r => setTimeout(r, 40));
+  if (!file || busy) return; if (!cities.length) return say(WAIT(), 1); play(false); say('File padhi ja rahi hai…'); await new Promise(r => setTimeout(r, 40));
   try {
     const p = parse(await file.text()); if (p.length < 2) { say('Is file mein Timeline ke points nahi mile. Google Maps se “Export Timeline data” wali file kholiye.', 1); return; }
     built = $('route').value; all = p; stops = []; sample = false; sums = {}; roadC = {}; const timed = p[0].t != null;
@@ -561,7 +564,7 @@ $('file').onchange = e => { open(e.target.files[0]); e.target.value = ''; };
 for (const [e, on] of [['dragover', 1], ['dragleave', 0], ['drop', 0]]) $('drop').addEventListener(e, v => { v.preventDefault(); $('drop').classList.toggle('on', !!on); if (e == 'drop') open(v.dataTransfer.files[0]); });
 let ownTitle = false; $('title').addEventListener('input', () => { ownTitle = true; }); $('route').addEventListener('input', () => { ownTitle = false; }); // khud likha title rasta lagne par na badle
 async function manual(isSample) {
-  if (busy || !cities.length) return; play(false); const my = ++gen, routeNow = $('route').value; $('mk').disabled = true; let r; try { r = await byNames($('route').value, !isSample); } finally { $('mk').disabled = false; } if (my != gen) return; if (r.err) return say(r.err, 1);
+  if (busy) return; if (!cities.length) return say(WAIT(), 1); play(false); const my = ++gen, routeNow = $('route').value; $('mk').disabled = true; let r; try { r = await byNames($('route').value, !isSample); } finally { $('mk').disabled = false; } if (my != gen) return; if (r.err) return say(r.err, 1);
   built = routeNow;
   $('rbox').hidden = true;
   sample = !!isSample; all = null; stops = r.got; $('dates').hidden = true; $('dates').style.display = 'none';
@@ -569,7 +572,7 @@ async function manual(isSample) {
   if (!setTrip(r.pts)) return;
   say(isSample ? '' : (r.straight ? `Rasta taiyar. ${r.straight} hisse mein road nahi mili, wahan seedhi line hai.` : 'Rasta taiyar.') + (r.fly ? ' Door ka hissa hawai jahaz se dikhaya hai.' : '') + ' Ab neeche “Video banao” dabaiye.'); return true;
 }
-$('mk').onclick = async () => { await manual(); keep(); }; $('route').onkeydown = e => { if (e.key == 'Enter') $('mk').click(); };
+$('mk').onclick = async () => { if (loadBad) return start(window.__s0); await manual(); keep(); }; $('route').onkeydown = e => { if (e.key == 'Enter') $('mk').click(); };
 const secUi = () => { $('secl').hidden = $('dur').value != 'x'; };
 $('dur').addEventListener('change', () => { secUi(); if ($('dur').value == 'x') $('sec').focus({ preventScroll: true }); }); $('sec').addEventListener('change', () => { $('sec').value = dur(); });
 for (const i of ['size', 'dur', 'sec', 'look', 'step', 'veh', 'cam', 'title', 'by']) $(i).addEventListener(i == 'title' || i == 'by' ? 'input' : 'change', () => { if (!T || busy) return; const f = t; setup(); t = Math.min(f, dur()); drop(); draw(ctx, t); ui(); });
@@ -647,7 +650,7 @@ function slow(fps, tick) {
 }
 let prep = false;
 $('rec').onclick = async () => {
-  if (!T || busy || prep) return; play(false);
+  if (busy || prep) return; if (!T) { $('rmsg').textContent = WAIT(); return; } play(false);
   if ($('mcode').checked && !codeVal()) { codeMsg({ ok: false, why: 'khaali' }); $('rmsg').textContent = 'Video nahi bana: ' + WHY('khaali'); $('code').focus(); return; }
   // Naya rasta / tareekh likha par lagaya nahi: pehle wahi lagao, warna purane raste ka video ban jata tha
   if (dateI || $('route').value != built || $('mk').disabled) {
@@ -682,12 +685,15 @@ const IDS = ['route', 'title', 'size', 'dur', 'sec', 'look', 'step', 'veh', 'cam
 const keep = () => { try { if (!all && T) localStorage.setItem('safar1', JSON.stringify(state())); } catch {} };
 addEventListener('change', () => setTimeout(keep)); window.claude?.hot?.snapshot?.(state);
 async function start(h) {
+  loadBad = false; window.__s0 = h; say(''); $('stat').textContent = 'Map load ho raha hai…'; const again = $('mk').dataset.again; $('mk').dataset.again = 1; const soon = p => Promise.race([p, new Promise(q => setTimeout(q, 5000))]);
   let o = h?.v ? h : null; if (!o) try { o = JSON.parse(localStorage.getItem('safar1')); } catch {}
+  if (again) o = { sample: $('route').value == $('route').defaultValue }; // dobara load: jo likha hai wahi rahe
   if (o?.v) for (const i of IDS) if (o.v[i] != null) { const old = $(i).value; $(i).value = o.v[i]; if (!$(i).value && i != 'title' && i != 'veh') $(i).value = old; }
-  secUi(); try { await load(); } catch (e) { console.error(e); $('stat').textContent = 'Map load nahi hua. Page ko dobara kholiye.'; return; }
-  if (B.logo) { try { logo.src = B.logo; await logo.decode(); logoOk = true; } catch {} }
-  try { await Promise.all([600, 800].map(w => document.fonts.load(`${w} 40px Mukta`))); } catch {}
-  const ti = $('title').value; await manual(o ? o.sample !== false : true); if (!T) { $('route').value = 'Delhi, Agra, Jaipur, Udaipur, Ahmedabad, Mumbai'; await manual(true); } else if (o) $('title').value = ti;
+  secUi(); try { await load(); } catch (e) { console.error(e); loadBad = true; $('stat').textContent = 'Map load nahi hua.'; say(WAIT(), 1); return; }
+  if (B.logo) { try { logo.src = B.logo; logo.onload = () => { logoOk = true; if (T && !busy && !playing) draw(ctx, t); }; await soon(logo.decode()); } catch {} }
+  try { await soon(Promise.all([600, 800].map(w => document.fonts.load(`${w} 40px Mukta`)))); } catch {}
+  const ti = $('title').value; if (o?.sample === false) { const q = await byNames($('route').value, false); if (!q.err) { stops = q.got; setTrip(q.pts); } } // pehle turant mota rasta, phir asli road
+  await manual(o ? o.sample !== false : true); if (!T) { $('route').value = 'Delhi, Agra, Jaipur, Udaipur, Ahmedabad, Mumbai'; await manual(true); } else if (o && (!again || ownTitle)) $('title').value = ti;
   if (Array.isArray(o?.facts)) { facts = o.facts.map(f => ({ km: +f.km || 0, s: String(f.s || ''), on: !!f.on })); showFacts(); edited(); }
   t = IN + travel() * .3; draw(ctx, t); ui();
 }
