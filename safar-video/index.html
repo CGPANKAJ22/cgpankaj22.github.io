@@ -48,7 +48,7 @@ label{display:grid;gap:3px;font-weight:600;font-size:15px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips button[aria-pressed=true]{background:#1e4fd8;color:#fff;border-color:#1e4fd8}
 #msg{font-weight:600}#msg.bad{color:var(--red)}
 .opt{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}.opt label{display:flex;gap:10px;align-items:center;padding:12px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;font-size:17px}.opt label:has(:checked){border-color:#1e4fd8;background:var(--soft)}.opt label:has(:disabled){opacity:.55}
-.opt input{flex:none;width:22px;height:22px;min-height:0;accent-color:#1e4fd8}.opt small{font-weight:400}#cbox{display:grid;gap:10px}#cmsg{font-weight:600}#cmsg.bad{color:var(--red)}.cr{display:flex;gap:8px}.cr input{text-transform:uppercase;letter-spacing:1px}.cr button{flex:none}
+.opt input{flex:none;width:22px;height:22px;min-height:0;accent-color:#1e4fd8}.opt small{font-weight:400}#cbox{display:grid;gap:10px}#cmsg{font-weight:600}#cmsg.bad{color:var(--red)}.cr{display:flex;gap:8px}.cr input{text-transform:uppercase;letter-spacing:1px}.cr button{flex:none}.ask{display:grid;gap:8px;padding:12px;border-radius:12px;background:var(--soft)}.ask .btn{justify-content:center;font-size:17px;white-space:nowrap}
 .logo img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
 </style>
 <main>
@@ -79,8 +79,8 @@ label{display:grid;gap:3px;font-weight:600;font-size:15px}
 </div></section>
 <section class="card"><h2>Video banaiye</h2>
 <div class="opt"><label><input type="radio" name="wm" id="mfree" checked><span>Muft video<small>Website ka logo aur link dikhega</small></span></label>
-<label><input type="radio" name="wm" id="mcode"><span>Bina watermark<small>Dukaan ka code chahiye</small></span></label></div>
-<div id="cbox" hidden><label>Code<span class="cr"><input id="code" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD-2345"><button id="chk">Jaancho</button></span></label><p id="cmsg" role="status"></p><small>Code nahi hai? <a href="https://wa.me/918770882942?text=Namaste%2C%20mujhe%20bina%20watermark%20wale%20Timeline%20video%20ka%20code%20chahiye" target="_blank" rel="noopener noreferrer">WhatsApp par maangiye</a></small></div>
+<label><input type="radio" name="wm" id="mcode"><span>Bina watermark<small>Yahan dabakar code daaliye</small></span></label></div>
+<div id="cbox" hidden><label>Apna code yahan daaliye<span class="cr"><input id="code" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD-2345"><button id="chk">Jaancho</button></span></label><p id="cmsg" role="status"></p><div class="ask"><b>Code nahi hai? Humse lijiye:</b><a class="btn" href="tel:+917771358028">📞 Mobile: 07771358028</a><a class="btn w" href="https://wa.me/918770882942?text=Namaste%2C%20mujhe%20bina%20watermark%20wale%20Timeline%20video%20ka%20code%20chahiye" target="_blank" rel="noopener noreferrer">💬 WhatsApp: +91 8770882942</a></div></div>
 <small id="nocode" hidden>Bina watermark wala video dukaan ki website par code se banta hai: <a href="https://cgpankaj22.github.io/safar-video/">cgpankaj22.github.io/safar-video</a></small>
 <label id="byrow" hidden>Video par apna naam (chaho to)<input id="by" maxlength="60" value=""></label>
 <button class="go" id="rec">Video banao</button>
@@ -104,7 +104,7 @@ ol{margin:0;padding-left:22px;display:grid;gap:4px}.how{grid-template-columns:re
 <div><h2>Km kaise ginte hain</h2><p>File ke points ke beech ki doori jodkar. Points kam hon to asli doori thodi zyada ho sakti hai. Sheharon wale raste ka km bade highway ke naksha se lagbhag hota hai.</p><small>Naksha: Natural Earth. Shehar: GeoNames.</small></div>
 </section>
 </main>
-<footer class="foot"><div><b>Created by PANKAJ CHOICE CENTER</b><a class="btn" href="tel:+917771358028">Call</a><a class="btn w" href="https://wa.me/918770882942" target="_blank" rel="noopener noreferrer">WhatsApp</a><small>Yeh tool Google ka nahi hai aur Google se juda nahi hai. Google Maps Google LLC ka trademark hai.</small><small>Last updated: <time>27 Dec 2026, 8:51 pm</time></small></div></footer>
+<footer class="foot"><div><b>Created by PANKAJ CHOICE CENTER</b><a class="btn" href="tel:+917771358028">Call</a><a class="btn w" href="https://wa.me/918770882942" target="_blank" rel="noopener noreferrer">WhatsApp</a><small>Yeh tool Google ka nahi hai aur Google se juda nahi hai. Google Maps Google LLC ka trademark hai.</small><small>Last updated: <time>27 Dec 2026, 8:56 pm</time></small></div></footer>
 <script src="mp4-muxer.js"></script>
 <script src="app.js"></script>
 </body></html>

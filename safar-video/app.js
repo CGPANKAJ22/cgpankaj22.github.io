@@ -428,22 +428,22 @@ $('resf').onclick = () => { if (T) { mkFacts(); edited(); } };
 /* ---------- bina watermark: dukaan ka code (ginti bot ke paas hoti hai, yahan nahi) ---------- */
 const hex = () => [...crypto.getRandomValues(new Uint8Array(16))].map(q => q.toString(16).padStart(2, '0')).join('');
 const mem = {}, ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k) ?? mem[k]; v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} if (v === undefined) return mem[k]; mem[k] = v ?? undefined; };
-const devId = () => { let v = ls('safarDev'); if (!v) ls('safarDev', v = hex()); return v; }, jobKey = () => 'safarJob:' + $('code').value.toUpperCase().replace(/[^A-Z0-9]/g, '');
-const WHYS = { galat: 'yeh code sahi nahi hai.', khatam: 'is code ke saare video ban chuke hain.', band: 'yeh code dukaan ne band kar diya hai.', tareekh: 'is code ki aakhri tareekh nikal gayi.', doosra: 'yeh code kisi aur phone ya browser par chal chuka hai.', purana: 'yeh video pehle hi gina ja chuka hai. Dobara dabaiye.', dheere: 'bahut jaldi-jaldi koshish hui. Ek minute baad dabaiye.', net: 'dukaan ke computer se jawab nahi mila. Thodi der baad dabaiye ya WhatsApp kijiye.' }, WHY = w => WHYS[w] || WHYS.net;
+const devId = () => { let v = ls('safarDev'); if (!v) ls('safarDev', v = hex()); return v; }, jobKey = c => 'safarJob:' + c.toUpperCase().replace(/[^A-Z0-9]/g, '');
+const WHYS = { khaali: 'pehle code daaliye. Code nahi hai to neeche ke number par call ya WhatsApp kijiye.', galat: 'yeh code sahi nahi hai.', khatam: 'is code ke saare video ban chuke hain.', band: 'yeh code dukaan ne band kar diya hai.', tareekh: 'is code ki aakhri tareekh nikal gayi.', doosra: 'yeh code kisi aur phone ya browser par chal chuka hai.', purana: 'yeh video pehle hi gina ja chuka hai. Dobara dabaiye.', dheere: 'bahut jaldi-jaldi koshish hui. Ek minute baad dabaiye.', net: 'dukaan ke computer se jawab nahi mila. Thodi der baad dabaiye ya WhatsApp kijiye.' }, WHY = w => WHYS[w] || WHYS.net;
 let codeOk = false, sure = false;
-async function ask(a) {
-  const c = $('code').value.trim(); if (!c) return { ok: false, why: 'galat' };
-  let j = ls(jobKey()); if (!j) { j = hex(); if (a == 'use') ls(jobKey(), j); }
+async function ask(a, c = $('code').value.trim()) {
+  if (!c) return { ok: false, why: 'khaali' };
+  const key = jobKey(c); let j = ls(key); if (!j) { j = hex(); if (a == 'use') ls(key, j); }
   try {
     const w = await fetch(B.wjson + '?t=' + Date.now(), { cache: 'no-store', signal: AbortSignal.timeout(10000) }).then(r => r.ok ? r.json() : null), u = String(w?.u || '');
     if (!/^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/.test(u)) return { ok: false, why: 'net' };
     const r = await fetch(u + '/w/vcode', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ a, c, v: devId(), j }), credentials: 'omit', signal: AbortSignal.timeout(15000) });
     if (r.status == 429) return { ok: false, why: 'dheere' }; if (!r.ok) return { ok: false, why: 'net' };
-    const o = await r.json(); if (o.why == 'purana') ls(jobKey(), null); return o;
+    const o = await r.json(); if (o.why == 'purana') ls(key, null); return o;
   } catch { return { ok: false, why: 'net' }; }
 }
 /** Video poora bana: is video ki pehchaan band, agla video nayi ginti */
-async function finish() { for (let i = 0; i < 4; i++) { const o = await ask('done'); if (o.ok) { ls(jobKey(), null); codeMsg(o); return; } await new Promise(r => setTimeout(r, 2500 * (i + 1))); } }
+async function finish(c) { for (let i = 0; i < 4; i++) { const o = await ask('done', c); if (o.ok) { ls(jobKey(c), null); if ($('code').value.trim() == c) codeMsg(o); return; } await new Promise(r => setTimeout(r, 2500 * (i + 1))); } }
 function codeMsg(o) {
   codeOk = !!o.ok; const m = $('cmsg'); m.className = o.ok ? '' : 'bad';
   m.textContent = o.ok ? (o.again ? 'Code sahi hai. Pichhla adhoora video dobara bana sakte hain, nayi ginti nahi hogi.' : o.left ? `Code sahi hai. ${o.max} mein se ${o.left} video baaki.` : 'Is code ke saare video ban gaye.') : 'Nahi chala: ' + WHY(o.why);
@@ -451,7 +451,7 @@ function codeMsg(o) {
 }
 /** Preview: code sahi ho tabhi bina logo; muft video me logo hamesha */
 function wmMode() { const c = $('mcode').checked; $('cbox').hidden = !c; $('byrow').hidden = !c; wm = !(c && codeOk); if (T) { setup(); draw(ctx, t); } }
-for (const i of ['mfree', 'mcode']) $(i).addEventListener('change', () => { if (!busy) wmMode(); });
+for (const i of ['mfree', 'mcode']) $(i).addEventListener('change', () => { if (busy) return; wmMode(); if (i == 'mcode') { $('code').focus({ preventScroll: true }); $('cbox').scrollIntoView({ block: 'center', behavior: 'smooth' }); } });
 $('code').addEventListener('input', () => { codeOk = false; $('cmsg').textContent = ''; wmMode(); });
 $('chk').onclick = async () => { if (busy) return; $('chk').disabled = true; $('cmsg').className = ''; $('cmsg').textContent = 'Jaancha ja raha hai…'; codeMsg(await ask('check')); $('chk').disabled = false; };
 if (!B.wjson) { $('mcode').disabled = true; $('nocode').hidden = false; }
@@ -486,14 +486,14 @@ function slow(fps, tick) {
 $('rec').onclick = async () => {
   if (!T || busy) return; play(false);
   if (blob?.paid && !blob.saved && !sure) { sure = true; $('rmsg').textContent = 'Bina watermark wala video abhi save nahi hua. Pehle use save kijiye. Naya banane ke liye button dobara dabaiye, purana hat jayega.'; return; }
-  sure = false; blob = null; drop(); cancel = false; const paid = $('mcode').checked; lock(true);
+  sure = false; blob = null; drop(); cancel = false; const paid = $('mcode').checked, code = $('code').value.trim(); lock(true);
   if (paid) { $('rmsg').textContent = 'Code jaancha ja raha hai…'; const j = await ask('use'); if (!j.ok) { lock(false); codeMsg(j); $('rmsg').textContent = 'Video nahi bana: ' + WHY(j.why); return; } codeMsg(j); }
   wm = !paid; $('rmsg').textContent = 'Video ban raha hai. Yeh tab khula rakhiye.'; const fps = 30, tick = v => { $('bar').value = v; };
   try {
     const c = await pick(cv.width, cv.height, fps); let b;
     try { b = c ? await fast(c[0], c[1], fps, tick) : await slow(fps, tick); } catch (e) { if (!c) throw e; console.error(e); b = await slow(fps, tick); }
     if (!b) { $('rmsg').textContent = 'Video rok diya gaya.' + (paid ? ' Dobara banaiye, usi ginti mein banega. Nayi ginti nahi lagegi.' : ''); }
-    else { blob = b; if (paid) { blob.paid = true; finish(); } const v = $('out'); if (v.src) URL.revokeObjectURL(v.src); v.src = URL.createObjectURL(b); v.hidden = false; $('save').hidden = !dl; $('rmsg').textContent = `Video taiyar hai, ${(b.size / 1048576).toFixed(1)} MB.` + (paid ? ' Ise abhi save kar lijiye.' : '') + (dl ? '' : ' Yahan save button nahi chalta, page ko claude.ai mein kholiye.'); }
+    else { blob = b; if (paid) { blob.paid = true; finish(code); } const v = $('out'); if (v.src) URL.revokeObjectURL(v.src); v.src = URL.createObjectURL(b); v.hidden = false; $('save').hidden = !dl; $('rmsg').textContent = `Video taiyar hai, ${(b.size / 1048576).toFixed(1)} MB.` + (paid ? ' Ise abhi save kar lijiye.' : '') + (dl ? '' : ' Yahan save button nahi chalta, page ko claude.ai mein kholiye.'); }
   } catch (e) { console.error(e); $('rmsg').textContent = 'Is browser mein video nahi ban paya. Naya Chrome ya Edge istemal kijiye.'; }
   lock(false); wmMode(); ui();
 };
