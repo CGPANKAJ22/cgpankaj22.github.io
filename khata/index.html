@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="hi-Latn" data-mode="app">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-UJCIeFH2044JDbOTc4BVh2UxnkkYVgh3y9dmB25ZIW0=' blob:; worker-src https://cgpankaj22.github.io/khata/sw.js; style-src 'unsafe-inline'; font-src data:; img-src data: blob: https://cgpankaj22.github.io/khata/; media-src data: blob: mediastream:; connect-src https://cgpankaj22.github.io/w.json https://cgpankaj22.github.io/l/ https://cgpankaj22.github.io/khata/ https://*.trycloudflare.com https://ntfy.sh data: blob:; frame-src data: blob:; manifest-src https://cgpankaj22.github.io/khata/; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PANKAJ CHOICE CENTER</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="PANKAJ CHOICE CENTER">
+<meta name="theme-color" content="#0f7a5c">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<link rel="manifest" href="app.webmanifest">
+<style>html,body{margin:0}
+#k-root,.k-sheet{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:20px;padding-bottom:calc(20px + env(safe-area-inset-bottom));font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;box-sizing:border-box}
+#k-root{background:#eef3f1}.k-sheet{background:rgba(8,20,16,.55);z-index:2147483200}
+.k-card{background:#fff;color:#14231d;border-radius:20px;box-shadow:0 10px 34px rgba(0,0,0,.14);padding:24px;width:100%;max-width:360px;text-align:center;box-sizing:border-box;max-height:88vh;overflow:auto}
+.k-card h1{font-size:21px;line-height:1.25;margin:10px 0 4px;color:#14231d}.k-card p{margin:6px 0 14px;color:#46574f;overflow-wrap:anywhere}
+.k-ic{font-size:44px;line-height:1.1}.k-img{max-width:100%;max-height:45vh;border-radius:10px}
+.k-card input{width:100%;box-sizing:border-box;font:600 22px/1.2 system-ui,sans-serif;text-align:center;letter-spacing:5px;padding:13px;border:2px solid #c6d3cd;border-radius:13px;background:#fff;color:#14231d}
+.k-card input:focus{outline:0;border-color:#0f7a5c}.k-card .k-err{color:#b42318;font-weight:600;margin:10px 0;min-height:1.2em}
+.k-btn{display:block;width:100%;box-sizing:border-box;border:0;border-radius:13px;background:#0f7a5c;color:#fff;font:600 16px/1.3 system-ui,sans-serif;padding:14px;margin-top:10px;text-decoration:none;text-align:center;cursor:pointer}
+.k-btn:disabled{opacity:.55}.k-2{background:#e3efea;color:#0b5a44}.k-3{background:transparent;color:#46574f}.k-red{background:#b42318;color:#fff}
+.k-spin{width:30px;height:30px;margin:16px auto;border:4px solid #d5e4de;border-top-color:#0f7a5c;border-radius:50%;animation:k-r 1s linear infinite}@keyframes k-r{to{transform:rotate(360deg)}}
+#k-tab{position:fixed;left:0;top:50%;z-index:2147482000;width:22px;height:54px;margin-top:-27px;padding:0;border:0;border-radius:0 12px 12px 0;background:#0f7a5c;color:#fff;font:700 20px/54px system-ui,sans-serif;opacity:.75;box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:pointer}
+#k-tab::after{content:"";position:absolute;inset:-4px -14px -4px 0}
+.k-play{border:0;border-radius:99px;background:#0f7a5c;color:#fff;font:600 14px/1 system-ui,sans-serif;padding:10px 14px;cursor:pointer}
+@media (max-width:560px){html[data-mode=dash] #subtitle{display:none}html[data-mode=dash] .top{flex-wrap:wrap}html[data-mode=dash] .top>:first-child{flex:1 0 100%}}
+@media print{#k-tab,#k-root,.k-sheet{display:none!important}}</style>
+</head>
+<body>
+<noscript>JavaScript chalu kijiye.</noscript>
+<script>
+(function launcher() {
+    var MODE = document.documentElement.getAttribute('data-mode') === 'dash' ? 'dash' : 'app';
+    var here = new URL('./', location.href).href; // .../khata/
+    var site = new URL('../', here).href;
+    var realFetch = window.fetch.bind(window);
+    var realOpen = window.open.bind(window);
+    var TUNNEL = /^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/;
+    var K_DB = 'khata:db', K_TOK = 'khata:tok', K_URL = 'khata:u', K_LINK = 'khata:link', UI_CACHE = 'khata-ui';
+    var cur = '', looking = null, failAt = 0, why = '', out = false, running = false, uiHashNow = '', retryTimer = 0;
+
+    function ls(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
+    function lsSet(k, v) { try { if (v) localStorage.setItem(k, v); else localStorage.removeItem(k); return true; } catch (e) { return false; } }
+    function el(tag, attrs, kids) {
+        var n = document.createElement(tag);
+        Object.keys(attrs || {}).forEach(function (k) { if (k === 'text') n.textContent = attrs[k]; else if (k.slice(0, 2) === 'on') n.addEventListener(k.slice(2), attrs[k]); else n.setAttribute(k, attrs[k]); });
+        (kids || []).forEach(function (c) { if (c) n.appendChild(c); });
+        return n;
+    }
+
+    // Koi doosra page ise apne andar (frame me) khol kar dhokhe se button na dabwa sake
+    if (window.top !== window.self) { document.body.textContent = 'Yeh page seedhe kholiye.'; return; }
+    if (MODE === 'app' && location.hash === '#dashboard') { location.replace('dashboard.html'); return; }
+
+    if (MODE === 'app') window.addEventListener('hashchange', function () { if (location.hash === '#dashboard') location.replace('dashboard.html'); });
+
+    // ---------- PC ka abhi ka link (bot restart par badalta hai) ----------
+    function timed(ms) { var c = new AbortController(); var t = setTimeout(function () { c.abort(); }, ms); return { signal: c.signal, done: function () { clearTimeout(t); } }; }
+    function readLink(u) {
+        var t = timed(8000);
+        return realFetch(u + '?t=' + Date.now(), { cache: 'no-store', credentials: 'omit', signal: t.signal }).then(function (r) {
+            if (!r.ok) return { net: true };
+            return r.json().then(function (j) { var x = String(j.u || j.url || ''); return { net: true, u: TUNNEL.test(x) ? x : '', at: Number(j.at) || 0 }; }, function () { return { net: true }; });
+        }, function () { return { net: false }; }).then(function (v) { t.done(); return v; });
+    }
+    function alive(u) {
+        var t = timed(9000);
+        return realFetch(u + '/app-version', { cache: 'no-store', credentials: 'omit', redirect: 'error', signal: t.signal })
+            .then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { return Boolean(j && typeof j.versionCode === 'number'); }, function () { return false; })
+            .then(function (v) { t.done(); return v; });
+    }
+    /** Chalu link dhoondho. '' = nahi mila (why: 'net' internet nahi, 'pc' PC band) */
+    function look(force) {
+        if (looking) return looking;
+        if (!force && Date.now() - failAt < 4000) return Promise.resolve('');
+        var link = ls(K_LINK);
+        looking = Promise.all([readLink(site + 'w.json'), link && link.indexOf(site) === 0 ? readLink(link) : { net: false }]).then(async function (got) {
+            var list = got.filter(function (x) { return x.u; }).sort(function (a, b) { return b.at - a.at; }).map(function (x) { return x.u; });
+            var last = ls(K_URL);
+            if (TUNNEL.test(last)) list.push(last);
+            list = list.filter(function (u, i) { return list.indexOf(u) === i; });
+            for (var i = 0; i < list.length; i++) {
+                if (await alive(list[i])) { cur = list[i]; lsSet(K_URL, cur); why = ''; failAt = 0; up(); return cur; }
+            }
+            cur = ''; failAt = Date.now(); why = got.some(function (x) { return x.net; }) ? 'pc' : 'net';
+            down();
+            return '';
+        }).finally(function () { looking = null; });
+        return looking;
+    }
+
+    var QUICK = /^\/(api\/(sync|ping|state|login|auth-state|customers|dashboard-ui)|app-ui|app-version)\b/;
+    /** PC ko request. Sirf GET naye link par khud dobara jaati hai; baaki nahi (paise ki entry do baar na chadh jaye) */
+    async function pc(method, path, body, token, again) {
+        var u = cur || await look();
+        if (!u) throw new TypeError('PC se connection nahi');
+        var h = {};
+        if (token) h.Authorization = 'Bearer ' + token;
+        var real = method === 'GET' ? 'GET' : 'POST';
+        if (real === 'POST') { h['Content-Type'] = 'application/json'; if (method !== 'POST') h['X-Method'] = method; }
+        var t = timed(QUICK.test(path) ? 25000 : 100000);
+        try {
+            var r = await realFetch(u + path, { method: real, headers: h, body: real === 'GET' ? undefined : (body || '{}'), credentials: 'omit', cache: 'no-store', redirect: 'error', referrerPolicy: 'no-referrer', signal: t.signal });
+            up();
+            return r;
+        } catch (e) {
+            if (cur === u) cur = '';
+            var n = await look(true);
+            if (!n || again || method !== 'GET') throw new TypeError('PC se connection nahi hua, dobara try kijiye');
+            return pc(method, path, body, token, true);
+        } finally { t.done(); }
+    }
+
+    // ---------- phone me rakhi screen ----------
+    async function uiGet() {
+        try {
+            var r = await (await caches.open(UI_CACHE)).match(here + 'ui-' + MODE);
+            return r ? { hash: r.headers.get('X-Hash') || '', html: await r.text() } : null;
+        } catch (e) { return null; }
+    }
+    async function uiPut(html, hash) {
+        try { await (await caches.open(UI_CACHE)).put(here + 'ui-' + MODE, new Response(html, { headers: { 'X-Hash': hash, 'Content-Type': 'text/plain' } })); } catch (e) { /* jagah nahi: agli baar PC se */ }
+    }
+    function uiOk(r) { return Boolean(r && r.html && r.hash && /<\/html>\s*$/.test(r.html)); }
+
+    // ---------- launcher ki apni screen ----------
+    function screen(kids) {
+        clearTimeout(retryTimer);
+        var box = document.getElementById('k-root');
+        if (!box) { box = el('div', { id: 'k-root' }); document.documentElement.appendChild(box); }
+        box.replaceChildren(el('div', { class: 'k-card' }, kids));
+        return box;
+    }
+    function unscreen() { clearTimeout(retryTimer); var b = document.getElementById('k-root'); if (b) b.remove(); }
+    function icon() { return el('div', { class: 'k-ic', text: MODE === 'dash' ? '🖥️' : '📒' }); }
+    function busy(text) { screen([icon(), el('div', { class: 'k-spin' }), el('p', { text: text })]); }
+    function offScreen(go) {
+        var net = why === 'net' || navigator.onLine === false;
+        screen([el('div', { class: 'k-ic', text: net ? '📡' : '💤' }),
+            el('h1', { text: net ? 'Internet nahi hai' : 'PC band hai' }),
+            el('p', { text: net ? 'Phone ka data ya Wi-Fi dekhiye. Judte hi yeh apne aap khul jayega.' : 'Dukaan ka PC ya bot abhi band lag raha hai. Abhi chalu kiya ho to 1-5 minute rukiye, yeh apne aap jud jayega.' }),
+            el('button', { class: 'k-btn', text: '🔄 Dobara try karein', onclick: function () { busy('Jud rahe hain…'); go(); } }),
+            MODE === 'dash' ? el('button', { class: 'k-btn k-2', text: '📒 Khata app kholein (PC band ho tab bhi)', onclick: function () { location.href = './'; } }) : null]);
+        retryTimer = setTimeout(go, 8000);
+    }
+    // Dashboard chalte-chalte PC chala gaya: upar parda (neeche likha hua waisa hi rahega)
+    function down() { if (running && MODE === 'dash' && !out) offScreen(function () { look(true); }); }
+    function up() { if (running && MODE === 'dash') unscreen(); }
+
+    function pinScreen(msg) {
+        var inp = el('input', { type: 'password', inputmode: 'numeric', autocomplete: 'current-password', 'aria-label': 'PIN', placeholder: 'PIN', maxlength: '12', required: '' });
+        var err = el('p', { class: 'k-err', role: 'alert', text: msg || '' });
+        var btn = el('button', { class: 'k-btn', text: 'Kholiye' });
+        var name = el('h1', { text: MODE === 'dash' ? 'Poora dashboard' : 'Khata app' });
+        var form = el('form', {}, [icon(), name, el('p', { text: 'Apna PIN daaliye (wahi jo dashboard ka hai). Is phone par ek hi baar.' }), inp, err, btn]);
+        form.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            btn.disabled = true; err.textContent = '';
+            try {
+                var r = await pc('POST', '/api/login', JSON.stringify({ pin: inp.value, device: true }), '');
+                var j = await r.json().catch(function () { return {}; });
+                if (r.ok && j.token) { lsSet(K_TOK, j.token); busy('Khul raha hai…'); return start(); }
+                err.textContent = j.error || 'Login nahi hua';
+            } catch (x) { err.textContent = why === 'net' ? 'Internet nahi hai' : 'PC se connection nahi hua, dobara dabaiye'; }
+            btn.disabled = false; inp.value = ''; inp.focus();
+        });
+        screen([form]);
+        inp.focus();
+        pc('GET', '/api/auth-state', '', '').then(function (r) { return r.json(); }).then(function (a) { if (a.shopName) name.textContent = a.shopName; if (a.pinSet === false) err.textContent = 'Pehle PC ke dashboard → Settings me PIN banaiye.'; }).catch(function () {});
+    }
+
+    // ---------- shuru ----------
+    async function start() {
+        var tok = ls(K_TOK), have = await uiGet();
+        if (tok && have && MODE === 'app') { look(true); return run(have); } // turant khule, PC band ho tab bhi
+        if (!await look(true)) return offScreen(start);
+        if (!tok) return pinScreen();
+        var r, j;
+        try {
+            r = await pc('GET', (MODE === 'dash' ? '/api/dashboard-ui' : '/app-ui') + '?have=' + encodeURIComponent(have ? have.hash : ''), '', tok);
+            if (r.status === 401) { lsSet(K_TOK, ''); return pinScreen('Dobara login kijiye.'); }
+            j = await r.json();
+        } catch (e) { return offScreen(start); }
+        if (r.ok && j.same && have) return run(have);
+        if (!r.ok || !uiOk(j)) { screen([icon(), el('h1', { text: 'Bot purana hai' }), el('p', { text: 'PC par bot ka naya update lagaiye, phir dobara kholiye.' }), el('button', { class: 'k-btn', text: '🔄 Dobara', onclick: start })]); return; }
+        await uiPut(j.html, j.hash);
+        return run(j);
+    }
+
+    /** PC se aayi screen yahin lagao. Script blob: se chalti hai, isliye CSP me 'unsafe-inline' nahi chahiye */
+    async function run(ui) {
+        if (running) return;
+        running = true; uiHashNow = ui.hash;
+        if (MODE === 'dash') dashShims(); else appShim();
+        var doc = new DOMParser().parseFromString(ui.html, 'text/html');
+        var scripts = Array.from(doc.querySelectorAll('script')).map(function (s) { s.remove(); return s.getAttribute('src') ? '' : s.textContent; });
+        var vp = doc.querySelector('meta[name=viewport]');
+        if (vp) document.querySelector('meta[name=viewport]').setAttribute('content', vp.getAttribute('content'));
+        Array.from(doc.documentElement.attributes).forEach(function (a) { document.documentElement.setAttribute(a.name, a.value); });
+        Array.from(doc.body.attributes).forEach(function (a) { document.body.setAttribute(a.name, a.value); });
+        doc.querySelectorAll('style').forEach(function (s) { document.head.appendChild(document.adoptNode(s)); });
+        document.body.replaceChildren.apply(document.body, Array.from(doc.body.childNodes).map(function (n) { return document.adoptNode(n); }));
+        unscreen();
+        handle();
+        for (var i = 0; i < scripts.length; i++) {
+            if (!scripts[i].trim()) continue;
+            await new Promise(function (ok) {
+                var u = URL.createObjectURL(new Blob([scripts[i]], { type: 'text/javascript' }));
+                var s = document.createElement('script');
+                s.onload = s.onerror = function () { URL.revokeObjectURL(u); s.remove(); ok(); };
+                s.src = u;
+                document.head.appendChild(s);
+            });
+        }
+    }
+
+    // ---------- app: Android/iPhone wale "Native" ki jagah ----------
+    function appShim() {
+        window.Native = {
+            load: function () {
+                var d = {};
+                try { d = JSON.parse(ls(K_DB) || '{}') || {}; } catch (e) { d = {}; }
+                if (!d.token) d.token = ls(K_TOK);
+                if (!d.server) d.server = cur || ls(K_URL) || 'https://pc.trycloudflare.com'; // asli link look() se; yeh sirf naam
+                if (!d.link) d.link = site + 'w.json';
+                return JSON.stringify(d);
+            },
+            save: function (json) {
+                if (out) return true; // logout ho raha hai: dobara mat likho
+                var t = /"token":"([a-f0-9]*)"/.exec(json), l = /"link":"(https:[^"\\]+\.json)"/.exec(json);
+                if (t) lsSet(K_TOK, t[1]);
+                if (l && /\/l\/[a-f0-9]+\.json$/.test(l[1])) lsSet(K_LINK, l[1]);
+                return lsSet(K_DB, json);
+            },
+            request: function (id, method, url, token, body) {
+                var done = function (st, tx) { window.__reply(id, st, tx || ''); };
+                var u;
+                try { u = new URL(url); } catch (e) { return void setTimeout(done, 0, 0); }
+                var job;
+                if (TUNNEL.test(u.origin)) job = pc(method, u.pathname + u.search, body, token);
+                else if (u.href.indexOf(site) === 0 && /\.json$/.test(u.pathname)) job = look(true).then(function (x) { return new Response(JSON.stringify({ url: x }), { status: x ? 200 : 503 }); }); // app naya link dhoondh rahi hai
+                else if (u.origin === 'https://ntfy.sh') job = realFetch(u.href, { method: method === 'GET' ? 'GET' : 'POST', body: method === 'GET' ? undefined : body, credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer' }); // taala-band phone-se-phone, token nahi
+                else if (/generate_204$/.test(u.pathname)) job = realFetch(here + 'app.webmanifest?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return new Response(null, { status: r.ok ? 204 : 500 }); }); // internet ping
+                else return void setTimeout(done, 0, 0); // Wi-Fi wale http pate: https page se nahi khulte
+                job.then(function (r) { return r.text().then(function (t) { done(r.status, t); }); }).catch(function () { done(0); });
+            },
+            saveUi: function (html, hash) { uiSaved = uiPut(html, hash); },
+            uiHash: function () { return uiHashNow; },
+            reloadUi: function () { uiSaved.then(function () { location.reload(); }); },
+        };
+        document.addEventListener('visibilitychange', function () { if (!document.hidden && window.onResumeApp) window.onResumeApp(); });
+    }
+    var uiSaved = Promise.resolve();
+
+    // ---------- poora dashboard: /api aur file wale raste PC tak ----------
+    var FILES = /^\/(media\/|bill\/|report\/|export\/|card\.png|shop-logo)/;
+    var isPath = function (u) { return typeof u === 'string' && /^\/(?!\/)/.test(u); };
+    var blobs = new Map(); // path -> blob link (baar-baar na mangaye)
+    var jobs = new Map(), slots = 0, waitq = [];
+    async function slot(fn) { if (slots >= 4) await new Promise(function (r) { waitq.push(r); }); slots++; try { return await fn(); } finally { slots--; var n = waitq.shift(); if (n) n(); } }
+    function fileOf(path) {
+        if (!/^\/card\.png/.test(path) && blobs.has(path)) return Promise.resolve(blobs.get(path));
+        if (jobs.has(path)) return jobs.get(path);
+        var p = slot(async function () {
+            var r = await pc('GET', '/api/file' + path, '', ls(K_TOK));
+            if (!r.ok) throw new Error(((await r.json().catch(function () { return {}; })).error) || 'File nahi mili');
+            var b = await r.blob(), cd = r.headers.get('Content-Disposition') || '', star = /filename\*=UTF-8''([^;]+)/.exec(cd), pl = /filename="([^"]+)"/.exec(cd);
+            var name = path.split('?')[0].split('/').pop();
+            try { name = star ? decodeURIComponent(star[1]) : pl ? pl[1] : name; } catch (e) { /* */ }
+            var f = { url: URL.createObjectURL(b), blob: b, name: name };
+            blobs.set(path, f);
+            if (blobs.size > 80) { var old = blobs.keys().next().value; URL.revokeObjectURL(blobs.get(old).url); blobs.delete(old); }
+            return f;
+        }).finally(function () { jobs.delete(path); });
+        jobs.set(path, p);
+        return p;
+    }
+    async function openFile(path) {
+        if (/^\/site-admin/.test(path)) return note('✎ Website Admin sirf dukaan ke PC par khulta hai.');
+        if (!FILES.test(path)) return note('Yeh page sirf dukaan ke PC par khulta hai.');
+        var box = sheet([el('div', { class: 'k-spin' }), el('p', { text: 'File aa rahi hai…' })]);
+        try {
+            var f = await fileOf(path), share = null;
+            try { share = new File([f.blob], f.name, { type: f.blob.type }); if (!navigator.canShare || !navigator.canShare({ files: [share] })) share = null; } catch (e) { share = null; }
+            box.replaceChildren(el('div', { class: 'k-card' }, [
+                /^image\//.test(f.blob.type) ? el('img', { src: f.url, alt: f.name, class: 'k-img' }) : el('div', { class: 'k-ic', text: '📄' }),
+                el('p', { text: f.name }),
+                share ? el('button', { class: 'k-btn', text: '🖨️ Print / Share', onclick: function () { navigator.share({ files: [share] }).catch(function () {}); } }) : null,
+                el('a', { class: 'k-btn' + (share ? ' k-2' : ''), href: f.url, target: '_blank', rel: 'noopener', text: '👁 Kholein' }),
+                el('a', { class: 'k-btn k-2', href: f.url, download: f.name, text: '⬇ Phone me save' }),
+                el('button', { class: 'k-btn k-3', text: 'Band karein', onclick: function () { box.remove(); } })]));
+        } catch (e) { box.remove(); note(e.message || 'File nahi mili'); }
+    }
+    function dashShims() {
+        window.fetch = async function (input, init) {
+            init = init || {};
+            if (!isPath(input)) return realFetch(input, init);
+            var path = FILES.test(input) ? '/api/file' + input : input, method = String(init.method || 'GET').toUpperCase(), body = init.body;
+            if (path === '/api/login') { var b = {}; try { b = JSON.parse(body); } catch (e) { /* */ } body = JSON.stringify(Object.assign(b, { device: true })); }
+            var r = await pc(method, path, body, ls(K_TOK));
+            if (path === '/api/login' && r.ok) { var j = await r.clone().json().catch(function () { return {}; }); if (j.token) lsSet(K_TOK, j.token); }
+            if (path === '/api/logout-all' && r.ok) lsSet(K_TOK, '');
+            return r;
+        };
+        window.open = function (u) { if (isPath(u)) { openFile(u); return null; } return realOpen.apply(null, arguments); };
+        document.addEventListener('click', function (e) {
+            var a = e.target.closest && e.target.closest('a[href^="/"]');
+            if (!a || !isPath(a.getAttribute('href'))) return;
+            e.preventDefault(); e.stopPropagation();
+            openFile(a.getAttribute('href'));
+        }, true);
+        // <img src="/media/..">: is page ki CSP use jaane nahi deti; yahan PC se token ke saath laakar lagate hain
+        var seen = window.IntersectionObserver ? new IntersectionObserver(function (list) { list.forEach(function (x) { if (x.isIntersecting) { seen.unobserve(x.target); fill(x.target); } }); }, { rootMargin: '300px' }) : null;
+        var fill = function (n) { var p = n.getAttribute('data-k'); return fileOf(p).then(function (f) { if (n.getAttribute('data-k') === p) n.src = f.url; }, function () { if (n.alt) n.alt = 'Photo nahi mili'; }); };
+        var fix = function (n) {
+            var p = n.getAttribute('src');
+            if (!isPath(p)) return;
+            n.removeAttribute('src'); n.setAttribute('data-k', p);
+            if (blobs.has(p) && !/^\/card\.png/.test(p)) { n.src = blobs.get(p).url; return; }
+            if (n.tagName === 'IMG') { if (seen) seen.observe(n); else fill(n); return; }
+            // Awaaz / video bhaari hoti hai: dabane par hi mangao
+            n.hidden = true;
+            var b = el('button', { type: 'button', class: 'k-play', text: n.tagName === 'AUDIO' ? '▶ Voice sunein' : '▶ Video dekhein' });
+            b.addEventListener('click', function (e) { e.stopPropagation(); b.textContent = 'Aa raha hai…'; fill(n).then(function () { n.hidden = false; b.remove(); if (n.src) n.play().catch(function () {}); }); });
+            n.after(b);
+        };
+        new MutationObserver(function (list) {
+            list.forEach(function (m) {
+                if (m.type === 'attributes') return fix(m.target);
+                m.addedNodes.forEach(function (n) { if (n.nodeType !== 1) return; if (n.matches('img,audio,video')) fix(n); n.querySelectorAll('img[src^="/"],audio[src^="/"],video[src^="/"]').forEach(fix); });
+            });
+        }).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['src'] });
+    }
+
+    // ---------- chhota button (⋮): app <-> dashboard, logout ----------
+    function sheet(kids) {
+        var box = el('div', { class: 'k-sheet' }, [el('div', { class: 'k-card' }, kids)]);
+        box.addEventListener('click', function (e) { if (e.target === box) box.remove(); });
+        document.documentElement.appendChild(box);
+        return box;
+    }
+    function note(text) { var b = sheet([el('p', { text: text }), el('button', { class: 'k-btn', text: 'Theek hai', onclick: function () { b.remove(); } })]); }
+    function handle() {
+        var b = el('button', { id: 'k-tab', type: 'button', 'aria-label': 'App / dashboard badlein, logout', text: '⋮' });
+        b.addEventListener('click', function () {
+            var box = sheet([
+                el('a', { class: 'k-btn', href: MODE === 'dash' ? './' : 'dashboard.html', text: MODE === 'dash' ? '📒 Khata app kholein' : '🖥️ Poora dashboard kholein' }),
+                el('button', { class: 'k-btn k-2', text: '🔄 Naya roop laayein', onclick: async function () { if (!await look(true)) { box.remove(); return note('PC se connection nahi, baad me try kijiye.'); } try { await (await caches.open(UI_CACHE)).delete(here + 'ui-' + MODE); } catch (e) { /* */ } location.reload(); } }),
+                el('button', { class: 'k-btn k-red', text: '🚪 Logout (is phone se)', onclick: function () { box.remove(); askLogout(); } }),
+                el('button', { class: 'k-btn k-3', text: 'Band karein', onclick: function () { box.remove(); } })]);
+        });
+        document.documentElement.appendChild(b);
+    }
+    function askLogout() {
+        var n = 0;
+        try { n = (JSON.parse(ls(K_DB) || '{}').queue || []).length; } catch (e) { /* */ }
+        var box = sheet([el('h1', { text: 'Logout karein?' }),
+            el('p', { class: n ? 'k-err' : '', text: n ? '⚠️ ' + n + ' entry abhi PC tak NAHI pahunchi. Logout karne par woh mit jayengi. Pehle PC chalu karke bhej lijiye.' : 'Is phone se khata aur login hat jayega. PC ka data waisa hi rahega.' }),
+            el('button', { class: 'k-btn k-red', text: n ? 'Phir bhi logout (entry mitayein)' : '🚪 Haan, logout', onclick: function () { box.replaceChildren(el('div', { class: 'k-card' }, [el('div', { class: 'k-spin' })])); logout(); } }),
+            el('button', { class: 'k-btn k-3', text: 'Nahi', onclick: function () { box.remove(); } })]);
+    }
+    async function logout() {
+        out = true;
+        var tok = ls(K_TOK), ok = false;
+        // PC par bhi yeh login radd (phone kho jaye ya token kisi ke paas ho to bhi bekaar)
+        try { ok = await Promise.race([pc('POST', '/api/logout', '{}', tok).then(function (r) { return r.ok || r.status === 401; }), new Promise(function (r) { setTimeout(r, 12000, false); })]); } catch (e) { ok = false; }
+        try { Object.keys(localStorage).forEach(function (k) { if (/^(khata:|pcc-)/.test(k)) localStorage.removeItem(k); }); } catch (e) { /* */ }
+        try { await caches.delete(UI_CACHE); } catch (e) { /* */ }
+        running = false;
+        if (ok) return location.replace('./');
+        screen([icon(), el('h1', { text: 'Logout ho gaya' }), el('p', { text: 'Is phone se sab hat gaya. PC band tha, isliye PC chalu hone par dashboard → Settings → "Sab phone logout karein" bhi daba dijiye.' }), el('a', { class: 'k-btn', href: './', text: 'Theek hai' })]);
+    }
+
+    window.addEventListener('online', function () { look(true); });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden && running && !cur) look(true); });
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
+    try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {}); } catch (e) { /* */ }
+    busy('Jud rahe hain…');
+    start();
+})();
+</script>
