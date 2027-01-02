@@ -2,7 +2,7 @@
 <html lang="hi-Latn" data-mode="dash">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-UJCIeFH2044JDbOTc4BVh2UxnkkYVgh3y9dmB25ZIW0=' blob:; worker-src https://cgpankaj22.github.io/khata/sw.js; style-src 'unsafe-inline'; font-src data:; img-src data: blob: https://cgpankaj22.github.io/khata/; media-src data: blob: mediastream:; connect-src https://cgpankaj22.github.io/w.json https://cgpankaj22.github.io/l/ https://cgpankaj22.github.io/khata/ https://*.trycloudflare.com https://ntfy.sh data: blob:; frame-src data: blob:; manifest-src https://cgpankaj22.github.io/khata/; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lbhJUPmkhC7Q/RlwyoyNoxmCZOmE470xEOthNNwcj7M=' blob:; worker-src https://cgpankaj22.github.io/khata/sw.js; style-src 'unsafe-inline'; font-src data:; img-src data: blob: https://cgpankaj22.github.io/khata/; media-src data: blob: mediastream:; connect-src https://cgpankaj22.github.io/w.json https://cgpankaj22.github.io/l/ https://cgpankaj22.github.io/khata/ https://*.trycloudflare.com https://ntfy.sh https://docs.google.com https://*.googleusercontent.com data: blob:; frame-src data: blob:; manifest-src https://cgpankaj22.github.io/khata/; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -247,6 +247,9 @@
                 if (TUNNEL.test(u.origin)) job = pc(method, u.pathname + u.search, body, token);
                 else if (u.href.indexOf(site) === 0 && /\.json$/.test(u.pathname)) job = look(true).then(function (x) { return new Response(JSON.stringify({ url: x }), { status: x ? 200 : 503 }); }); // app naya link dhoondh rahi hai
                 else if (u.origin === 'https://ntfy.sh') job = realFetch(u.href, { method: method === 'GET' ? 'GET' : 'POST', body: method === 'GET' ? undefined : body, credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer' }); // taala-band phone-se-phone, token nahi
+                // PC band: taala-band entry owni Google Sheet me (likhna: jawab padha nahi ja sakta, isliye chala gaya = 200)
+                else if (u.origin === 'https://docs.google.com' && method === 'GET' && u.pathname.indexOf('/forms/') === 0) job = realFetch(u.href, { mode: 'no-cors', credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer' }).then(function () { return new Response('', { status: 200 }); });
+                else if (u.origin === 'https://docs.google.com' && method === 'GET' && u.pathname.indexOf('/spreadsheets/') === 0) job = realFetch(u.href, { credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer' });
                 else if (/generate_204$/.test(u.pathname)) job = realFetch(here + 'app.webmanifest?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return new Response(null, { status: r.ok ? 204 : 500 }); }); // internet ping
                 else return void setTimeout(done, 0, 0); // Wi-Fi wale http pate: https page se nahi khulte
                 job.then(function (r) { return r.text().then(function (t) { done(r.status, t); }); }).catch(function () { done(0); });
