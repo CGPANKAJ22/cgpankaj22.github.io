@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dgmJQotPxrDhF4TQfPHaRg7TDqCXLhSN3tOS8qBXx/s=' 'sha256-zT6ziGpVqFFsg+PgFhMArwf2yvRrdmGykHwMKJupDr0=' 'sha256-M6zLAIivTVMpEoUudkxZ1DNtwihwWHGf6MuDkBRrXFE=' 'sha256-zbdNC45Pc2A1ZR6vfMdzdn0V+ZR8GSYRjSpNSdJZLNk=' 'sha256-bBWGHB4J/dIaHataeHi+5qhQ4ym+74ZmOd/NIO1YxEM=' 'sha256-dJSwhSBFaookbdsVVucPpBWb3hjJSkJZCqx6GKfacTk=' 'sha256-90ZhA0a0mTHs9iqv6f2jznSGi6DaU6RdZ4zULtzaZ0w='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://images.pexels.com; connect-src 'self' https://ntfy.sh https://*.trycloudflare.com https://docs.google.com https://abacus.jasoncameron.dev; frame-src https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+x/CfFbP7mTEidz84NbyEY1ud5CzwyNkKjtDtYFxrqs=' 'sha256-zT6ziGpVqFFsg+PgFhMArwf2yvRrdmGykHwMKJupDr0=' 'sha256-M6zLAIivTVMpEoUudkxZ1DNtwihwWHGf6MuDkBRrXFE=' 'sha256-zbdNC45Pc2A1ZR6vfMdzdn0V+ZR8GSYRjSpNSdJZLNk=' 'sha256-bBWGHB4J/dIaHataeHi+5qhQ4ym+74ZmOd/NIO1YxEM=' 'sha256-dJSwhSBFaookbdsVVucPpBWb3hjJSkJZCqx6GKfacTk=' 'sha256-90ZhA0a0mTHs9iqv6f2jznSGi6DaU6RdZ4zULtzaZ0w='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://images.pexels.com; connect-src 'self' https://ntfy.sh https://*.trycloudflare.com https://docs.google.com https://abacus.jasoncameron.dev; frame-src https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="format-detection" content="telephone=no">
 <title>PUC (Pollution Certificate) | PANKAJ CHOICE CENTER</title>
@@ -1603,7 +1603,7 @@ main.page-puc section { padding-bottom: 40px; }
     <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
     <div class="result" role="status" aria-live="polite"></div>
     <div class="submit"><button class="btn btn-call" type="submit">Send PUC request</button></div>
-  </form></div></div><script>(function(){var f=document.getElementById('f-puc'),M={"need":"Please check: ","name":"your name","phone":"a correct 10-digit WhatsApp number","vehicle":"vehicle number (e.g. CG16AB1234)","rc":"the 10-digit mobile number linked to the RC","date":"the day (today or within the next 120 days)","ok":"the consent box (please tick it)","busy":"Sending…","done":"✅ Your request has been sent. Your application number will come on WhatsApp, and the shop will fix the day and place and tell you there. On that day, please bring the vehicle, RC and the RC-linked mobile for the test.","fail":"Could not send right now. Please call or WhatsApp the shop."};if(!f)return;var out=f.querySelector('.result'),b=f.querySelector('button[type=submit]'),t=b.textContent,E=f.elements;
+  </form></div></div><script>(function(){var f=document.getElementById('f-puc'),M={"need":"Please check: ","name":"your name","phone":"a correct 10-digit WhatsApp number","vehicle":"the real vehicle number as on the number plate (e.g. CG16AB1234)","rc":"the 10-digit mobile number linked to the RC","date":"the day (today or within the next 120 days)","ok":"the consent box (please tick it)","busy":"Sending…","done":"✅ Your request has been sent. Your application number will come on WhatsApp, and the shop will fix the day and place and tell you there. On that day, please bring the vehicle, RC and the RC-linked mobile for the test.","fail":"Could not send right now. Please call or WhatsApp the shop."};if(!f)return;var out=f.querySelector('.result'),b=f.querySelector('button[type=submit]'),t=b.textContent,E=f.elements;
 function say(k,m){out.className='result '+k;out.textContent=m;}
 var n=document.createElement('span');n.className='puc-err';function clr(){if(n.parentNode){n.parentNode.removeChild(n);f.querySelector('[aria-invalid]').removeAttribute('aria-invalid');say('','');}}
 function bad(i,m){clr();say('err',M.need+m);n.textContent=M.need+m;i.setAttribute('aria-invalid','true');i.closest('label').appendChild(n);i.focus({preventScroll:true});i.closest('label').scrollIntoView({block:'center'});}
@@ -1611,7 +1611,7 @@ function end(k,m){say(k,m);out.scrollIntoView({block:'center'});}f.addEventListe
 function day(p){var d=new Date(),z=function(x){return(x<10?'0':'')+x;};d.setDate(d.getDate()+p);return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate());}E.date.min=day(0);E.date.max=day(120);
 f.addEventListener('submit',async function(e){e.preventDefault();var P=window.PCC;if(E.website.value)return;clr();if(!P){end('err',M.fail);return;}
 var v=E.vehicle.value.toUpperCase().replace(/[^A-Z0-9]/g,''),q={type:'puc',name:E.name.value.trim(),phone:P.phoneOk(E.phone.value),vehicle:v,rcMobile:P.phoneOk(E.rcMobile.value),vtype:E.vtype.value,fuel:E.fuel.value,date:E.date.value,text:E.text.value.trim()};
-var miss=!q.name?['name',M.name]:!q.phone?['phone',M.phone]:!/^([A-Z]{2}[0-9]{1,2}[A-Z]{0,3}[0-9]{1,4}|[0-9]{2}BH[0-9]{4}[A-Z]{1,2})$/.test(v)?['vehicle',M.vehicle]:!q.rcMobile?['rcMobile',M.rc]:E.date.validity.badInput||(q.date&&(q.date<day(0)||q.date>day(120)))?['date',M.date]:!E.consent.checked?['consent',M.ok]:null;
+var miss=!q.name?['name',M.name]:!q.phone?['phone',M.phone]:!/^([A-Z]{2}[0-9]{1,2}[A-Z]{0,3}[0-9]{1,4}|[0-9]{2}BH[0-9]{4}[A-Z]{1,2})$/.test(v)||/[A-Z]0+$/.test(v)||/^[A-Z]{2}0+[A-Z]/.test(v)?['vehicle',M.vehicle]:!q.rcMobile?['rcMobile',M.rc]:E.date.validity.badInput||(q.date&&(q.date<day(0)||q.date>day(120)))?['date',M.date]:!E.consent.checked?['consent',M.ok]:null;
 if(miss){bad(E[miss[0]],miss[1]);return;}say('','');
 b.disabled=true;b.textContent=M.busy;try{if(!(await P.send(q)))throw 0;f.reset();end('ok',M.done);}catch(x){end('err',M.fail);}b.disabled=false;b.textContent=t;});})();</script>
   <div class="puc-box"><h2>📅 How long is a PUC valid?</h2>
@@ -1624,7 +1624,7 @@ b.disabled=true;b.textContent=M.busy;try{if(!(await P.send(q)))throw 0;f.reset()
   <div class="puc-box puc-note"><h2>⚠️ Driving without a valid PUC</h2>
     <p>The fine can go up to ₹10,000. The amount depends on the state and the case.</p></div>
   <div class="puc-box puc-rem"><h2>🔔 We will remind you</h2>
-    <p>Give us your WhatsApp number when you get your PUC here. We will message you about 15 days before it expires.</p>
+    <p>Give us your WhatsApp number when you get your PUC here. We will message you about 45 days before it expires.</p>
     <div class="puc-btns"><a class="btn btn-call btn-sm" href="tel:+917771358028">📞 Call: 07771358028</a><a class="btn btn-wa btn-sm" href="https://wa.me/918770882942?text=Hello%2C%20I%20have%20a%20question%20about%20PUC" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a></div></div>
 </div></section><!--/noi18n-->
 </main>
@@ -1672,7 +1672,7 @@ b.disabled=true;b.textContent=M.busy;try{if(!(await P.send(q)))throw 0;f.reset()
   <div class="wrap f-bottom">
     <span>© <span id="yr">2027</span> PANKAJ CHOICE CENTER · Khadgawan, MCB / Jilda, Koriya</span>
     <span>🔒 No cookies or ad tracking · form messages are encrypted</span>
-    <!--noi18n--><span class="f-upd">🕒 Last updated: <time>2 Jan 2027, 7:05 pm</time></span><!--/noi18n-->
+    <!--noi18n--><span class="f-upd">🕒 Last updated: <time>2 Jan 2027, 8:20 pm</time></span><!--/noi18n-->
     <span class="visits" data-ns="pcc-cgpankaj22-cgpankaj22-github-io" data-base="10000" hidden>👁️ <b>10,000</b> visits</span>
     <div class="credit">Developed by Pankaj Jaiswal · <a href="tel:+917771358028">07771358028</a> ·</div>
   </div>
